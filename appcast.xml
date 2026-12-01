@@ -6,6 +6,28 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>1.0.26</title>
+      <description>
+        <![CDATA[
+<ul>
+  <li>Added an always-visible preview panel beside the history list. The popup widens to show the selected item in full, with its last copied time, copy count, and character or file count in a compact footer.</li>
+  <li>History rows now show the source app, time, content type, pin, and queue position at a glance.</li>
+  <li>Added an action menu for history items. Open it with ⌘K, →, or a right-click to paste, paste without formatting, pin, queue, reveal in Finder, or delete.</li>
+  <li>Added history items to the Queue Clipboard with ⌥Q. Queued items show their paste order, and a queue count chip opens the queue window.</li>
+</ul>
+        ]]>
+      </description>
+      <pubDate>Tue, 01 Dec 2026 15:32:28 +0900</pubDate>
+      <releaseNotesLink>https://github.com/gityeop/FlowClip/releases/tag/v1.0.26</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure
+        url="https://github.com/gityeop/FlowClip/releases/download/v1.0.26/FlowClip.zip"
+        sparkle:version="27"
+        sparkle:shortVersionString="1.0.26"
+        length="7249019"
+        type="application/octet-stream" />
+    </item>
+    <item>
       <title>1.0.25</title>
       <description>
         <![CDATA[
