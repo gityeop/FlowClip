@@ -56,3 +56,7 @@
 "fc_queue_position_help" = "큐에서 붙여넣을 순서";
 "fc_show_preview_panel" = "미리보기 패널 표시";
 "fc_show_item_details" = "항목 세부 정보 표시 (앱, 시간, 유형)";
+"fc_last_copied" = "마지막 복사";
+"fc_number_of_copies" = "복사 횟수";
+"fc_characters" = "글자 수";
+"fc_files" = "파일 수";

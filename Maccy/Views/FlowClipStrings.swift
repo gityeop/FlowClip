@@ -27,6 +27,11 @@ enum FlowClipStrings {
 
   static var justNow: String { string("fc_just_now", "Just now") }
 
+  static var lastCopied: String { string("fc_last_copied", "Last copied") }
+  static var numberOfCopies: String { string("fc_number_of_copies", "Copies") }
+  static var characters: String { string("fc_characters", "Characters") }
+  static var files: String { string("fc_files", "Files") }
+
   static var queue: String { string("fc_queue", "Queue") }
   static var queueChipHelp: String {
     string("fc_queue_chip_help", "Items waiting in the queue. Click to open the queue window.")

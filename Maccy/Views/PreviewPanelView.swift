@@ -28,21 +28,21 @@ private struct PreviewPanelContent: View {
   let item: HistoryItemDecorator
 
   @Default(.showItemDetails) private var showItemDetails
+  @State private var characterCount = 0
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       content
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
-      if !showItemDetails {
-        Divider()
+      Divider()
 
-        metadata
-      }
+      metadata
     }
     .padding(.horizontal, 10)
     .padding(.vertical, 8)
     .task {
+      characterCount = item.item.previewableText.count
       guard item.item.hasImageData else { return }
       // Wait a moment so arrowing quickly through images doesn't decode every one.
       try? await Task.sleep(for: .milliseconds(120))
@@ -109,21 +109,73 @@ private struct PreviewPanelContent: View {
     }
   }
 
-  // Only shown when rows hide their details; otherwise the selected row already says this.
+  // Facts the list row doesn't show, as icons instead of labels.
   private var metadata: some View {
-    HStack(spacing: 6) {
-      if let application = item.application {
-        Image(nsImage: item.applicationImage.nsImage)
-          .resizable()
-          .frame(width: 14, height: 14)
-        Text(verbatim: application)
+    HStack(spacing: 10) {
+      if !showItemDetails, let application = item.application {
+        HStack(spacing: 4) {
+          Image(nsImage: item.applicationImage.nsImage)
+            .resizable()
+            .frame(width: 12, height: 12)
+          Text(verbatim: application)
+            .lineLimit(1)
+        }
+      }
+
+      Label {
+        Text(verbatim: item.item.lastCopiedAt.formatted(date: .abbreviated, time: .shortened))
+      } icon: {
+        Image(systemName: "clock")
+      }
+      .help(FlowClipStrings.lastCopied)
+
+      if item.item.numberOfCopies > 1 {
+        Label {
+          Text(verbatim: String(item.item.numberOfCopies))
+        } icon: {
+          Image(systemName: "arrow.triangle.2.circlepath")
+        }
+        .help(FlowClipStrings.numberOfCopies)
+      }
+
+      if item.item.fileURLs.count > 1 {
+        Label {
+          Text(verbatim: String(item.item.fileURLs.count))
+        } icon: {
+          Image(systemName: "doc.on.doc")
+        }
+        .help(FlowClipStrings.files)
+      } else if item.kind == .text || item.kind == .link {
+        Label {
+          Text(verbatim: characterCount.formatted())
+        } icon: {
+          Image(systemName: "textformat.abc")
+        }
+        .help(FlowClipStrings.characters)
+      }
+
+      Spacer(minLength: 8)
+
+      if let enterAction {
+        Text(verbatim: "↵ \(enterAction.title(for: item))")
           .lineLimit(1)
       }
-      Spacer(minLength: 8)
-      Text(verbatim: RelativeTime.string(for: item.item.lastCopiedAt))
-        .help(item.item.lastCopiedAt.formatted(date: .abbreviated, time: .shortened))
     }
+    .labelStyle(CompactLabelStyle())
     .font(.caption)
     .foregroundStyle(.secondary)
+  }
+
+  private var enterAction: ItemAction? {
+    ItemAction.available(for: item).first { $0.shortcut == "↵" }
+  }
+}
+
+private struct CompactLabelStyle: LabelStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    HStack(spacing: 3) {
+      configuration.icon
+      configuration.title
+    }
   }
 }
