@@ -18,7 +18,6 @@ enum FlowClipStrings {
   static var actionUnpin: String { string("fc_action_unpin", "Unpin") }
   static var actionRevealInFinder: String { string("fc_action_reveal_in_finder", "Show in Finder") }
   static var actionDelete: String { string("fc_action_delete", "Delete") }
-  static var actions: String { string("fc_actions", "Actions") }
 
   static var kindText: String { string("fc_kind_text", "Text") }
   static var kindLink: String { string("fc_kind_link", "Link") }
@@ -27,13 +26,6 @@ enum FlowClipStrings {
   static var kindImage: String { string("fc_kind_image", "Image") }
 
   static var justNow: String { string("fc_just_now", "Just now") }
-  static var noSelection: String { string("fc_no_selection", "Select an item to preview it") }
-  static var application: String { string("fc_application", "App") }
-  static var lastCopied: String { string("fc_last_copied", "Last copied") }
-  static var firstCopied: String { string("fc_first_copied", "First copied") }
-  static var numberOfCopies: String { string("fc_number_of_copies", "Copies") }
-  static var characters: String { string("fc_characters", "Characters") }
-  static var files: String { string("fc_files", "Files") }
 
   static var queue: String { string("fc_queue", "Queue") }
   static var queueChipHelp: String {

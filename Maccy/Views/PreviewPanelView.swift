@@ -1,4 +1,5 @@
 import AppKit
+import Defaults
 import SwiftHEXColors
 import SwiftUI
 
@@ -13,16 +14,10 @@ struct PreviewPanelView: View {
         PreviewPanelContent(item: item)
           .id(item.id)
       } else {
-        VStack(spacing: 6) {
-          Image(systemName: "text.viewfinder")
-            .font(.title2)
-          Text(verbatim: FlowClipStrings.noSelection)
-            .font(.caption)
-            .multilineTextAlignment(.center)
-        }
-        .foregroundStyle(.tertiary)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding()
+        Image(systemName: "text.viewfinder")
+          .font(.title2)
+          .foregroundStyle(.tertiary)
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
       }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -32,14 +27,18 @@ struct PreviewPanelView: View {
 private struct PreviewPanelContent: View {
   let item: HistoryItemDecorator
 
+  @Default(.showItemDetails) private var showItemDetails
+
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       content
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
-      Divider()
+      if !showItemDetails {
+        Divider()
 
-      metadata
+        metadata
+      }
     }
     .padding(.horizontal, 10)
     .padding(.vertical, 8)
@@ -110,71 +109,21 @@ private struct PreviewPanelContent: View {
     }
   }
 
+  // Only shown when rows hide their details; otherwise the selected row already says this.
   private var metadata: some View {
-    Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 3) {
+    HStack(spacing: 6) {
       if let application = item.application {
-        GridRow {
-          label(FlowClipStrings.application)
-          HStack(spacing: 4) {
-            Image(nsImage: item.applicationImage.nsImage)
-              .resizable()
-              .frame(width: 12, height: 12)
-            Text(verbatim: application)
-              .lineLimit(1)
-          }
-        }
-      }
-
-      GridRow {
-        label(FlowClipStrings.lastCopied)
-        Text(verbatim: "\(RelativeTime.string(for: item.item.lastCopiedAt)) · "
-          + item.item.lastCopiedAt.formatted(date: .abbreviated, time: .shortened))
+        Image(nsImage: item.applicationImage.nsImage)
+          .resizable()
+          .frame(width: 14, height: 14)
+        Text(verbatim: application)
           .lineLimit(1)
       }
-
-      if item.item.numberOfCopies > 1 {
-        GridRow {
-          label(FlowClipStrings.numberOfCopies)
-          Text(verbatim: String(item.item.numberOfCopies))
-        }
-      }
-
-      if item.item.fileURLs.count > 1 {
-        GridRow {
-          label(FlowClipStrings.files)
-          Text(verbatim: String(item.item.fileURLs.count))
-        }
-      } else if item.kind == .text || item.kind == .link {
-        GridRow {
-          label(FlowClipStrings.characters)
-          Text(verbatim: item.characterCount.formatted())
-        }
-      }
-
-      GridRow {
-        label(FlowClipStrings.actions)
-        Text(verbatim: hints)
-          .lineLimit(1)
-      }
-      .foregroundStyle(.secondary)
+      Spacer(minLength: 8)
+      Text(verbatim: RelativeTime.string(for: item.item.lastCopiedAt))
+        .help(item.item.lastCopiedAt.formatted(date: .abbreviated, time: .shortened))
     }
     .font(.caption)
-  }
-
-  private var hints: String {
-    let enter = ItemAction.available(for: item).first { $0.shortcut == "↵" }
-    var parts: [String] = []
-    if let enter {
-      parts.append("↵ \(enter.title(for: item))")
-    }
-    parts.append("⌘K \(FlowClipStrings.actions)")
-    parts.append("\(ItemAction.addToQueueShortcut) \(FlowClipStrings.queue)")
-    return parts.joined(separator: "  ·  ")
-  }
-
-  private func label(_ text: String) -> some View {
-    Text(verbatim: text)
-      .foregroundStyle(.secondary)
-      .gridColumnAlignment(.leading)
+    .foregroundStyle(.secondary)
   }
 }

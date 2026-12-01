@@ -92,18 +92,6 @@ class HistoryItemDecorator: Identifiable, Hashable { // swiftlint:disable:this t
     return kind
   }
 
-  @ObservationIgnored
-  private var cachedCharacterCount: Int?
-  var characterCount: Int {
-    if let cachedCharacterCount {
-      return cachedCharacterCount
-    }
-
-    let count = item.previewableText.count
-    cachedCharacterCount = count
-    return count
-  }
-
   private func detectKind() -> ContentKind {
     if item.hasImageData {
       return .image

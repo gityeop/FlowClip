@@ -17,22 +17,6 @@ struct ActionPanelView: View {
         }
 
       VStack(alignment: .leading, spacing: 0) {
-        HStack(spacing: 6) {
-          Image(systemName: item.kind.systemImage)
-          Text(verbatim: item.title.isEmpty ? item.kind.label : item.title)
-            .lineLimit(1)
-            .truncationMode(.middle)
-        }
-        .font(.caption)
-        .foregroundStyle(.secondary)
-        .padding(.horizontal, 12)
-        .padding(.top, 9)
-        .padding(.bottom, 6)
-
-        Divider()
-          .padding(.horizontal, 6)
-          .padding(.bottom, 4)
-
         ForEach(Array(actions.enumerated()), id: \.element) { index, action in
           if action == .delete {
             Divider()
@@ -55,7 +39,7 @@ struct ActionPanelView: View {
           }
         }
       }
-      .padding(.bottom, 5)
+      .padding(.vertical, 5)
       .frame(width: 270)
       .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
       .overlay {
