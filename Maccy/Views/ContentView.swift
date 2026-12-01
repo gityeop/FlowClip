@@ -2,38 +2,6 @@ import Defaults
 import SwiftData
 import SwiftUI
 
-private enum PreviewPanelLayout: Equatable {
-  case hidden
-  case side(listWidth: CGFloat)
-  case bottom(height: CGFloat)
-
-  static let sideMinimumWidth: CGFloat = 640
-  static let bottomHeight: CGFloat = 150
-  static let bottomMinimumWindowHeight: CGFloat = 380
-
-  init(size: CGSize, enabled: Bool) {
-    guard enabled else {
-      self = .hidden
-      return
-    }
-
-    if size.width >= Self.sideMinimumWidth {
-      self = .side(listWidth: min(max(300, size.width * 0.45), 460))
-    } else if size.height >= Self.bottomMinimumWindowHeight {
-      self = .bottom(height: Self.bottomHeight)
-    } else {
-      self = .hidden
-    }
-  }
-
-  var bottomPanelHeight: CGFloat {
-    if case .bottom(let height) = self {
-      return height
-    }
-    return 0
-  }
-}
-
 struct ContentView: View {
   @State private var appState = AppState.shared
   @State private var modifierFlags = ModifierFlags()
@@ -53,28 +21,18 @@ struct ContentView: View {
       }
 
       GeometryReader { geometry in
-        let layout = PreviewPanelLayout(size: geometry.size, enabled: showPreviewPanel)
-
         KeyHandlingView(searchQuery: $appState.history.searchQuery, searchFocused: $searchFocused) {
           Group {
-            switch layout {
-            case .side(let listWidth):
+            if showPreviewPanel {
+              // The window is widened by the preview column on open, so the list keeps its saved width.
               HStack(spacing: 0) {
                 mainColumn
-                  .frame(width: listWidth)
                 Divider()
                   .padding(.vertical, 6)
                 PreviewPanelView()
+                  .frame(width: previewColumnWidth(windowWidth: geometry.size.width))
               }
-            case .bottom(let height):
-              VStack(spacing: 0) {
-                mainColumn
-                Divider()
-                  .padding(.horizontal, 10)
-                PreviewPanelView()
-                  .frame(height: height)
-              }
-            case .hidden:
+            } else {
               mainColumn
             }
           }
@@ -87,9 +45,6 @@ struct ContentView: View {
             }
           }
           .animation(.easeOut(duration: 0.12), value: appState.actionPanelItem?.id)
-        }
-        .task(id: layout.bottomPanelHeight) {
-          appState.popup.previewPanelHeight = layout.bottomPanelHeight
         }
       }
       .onAppear {
@@ -147,6 +102,11 @@ struct ContentView: View {
       FooterView(footer: appState.footer)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+  }
+
+  // Fits a popup opened before the setting was turned on by giving the preview at most half of it.
+  private func previewColumnWidth(windowWidth: CGFloat) -> CGFloat {
+    min(Popup.previewColumnWidth - Popup.horizontalPadding, windowWidth / 2)
   }
 
   private var usesLightMockupBackground: Bool {

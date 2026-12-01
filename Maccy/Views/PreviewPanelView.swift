@@ -2,8 +2,8 @@ import AppKit
 import SwiftHEXColors
 import SwiftUI
 
-// Always-visible preview of the selected item, shown beside the list in a wide popup
-// or under it in a narrow one. Replaces waiting for the hover popover.
+// Always-visible preview of the selected item, shown beside the list.
+// Replaces waiting for the hover popover.
 struct PreviewPanelView: View {
   @Environment(AppState.self) private var appState
 

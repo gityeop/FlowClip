@@ -16,6 +16,10 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
   var isPresented: Bool = false
   var statusBarButton: NSStatusBarButton?
   var closeOnResignKey: Bool = true
+  // Width added beside the persisted size, e.g. the preview column of the history popup.
+  // The persisted size keeps meaning the list part only.
+  var extraWidthProvider: (() -> CGFloat)?
+  private var appliedExtraWidth: CGFloat = 0
   let onClose: () -> Void
   let onEndLiveResize: (() -> Void)?
   let sizePersistenceKey: Defaults.Key<NSSize>
@@ -94,12 +98,20 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
 
   func open(height: CGFloat, at popupPosition: PopupPosition = Defaults[.popupPosition], makeKey: Bool = true) {
     currentPopupPosition = popupPosition
-    setContentSize(NSSize(width: frame.width, height: min(height, Defaults[sizePersistenceKey].height)))
-    setFrameOrigin(popupPosition.origin(
+    appliedExtraWidth = extraWidthProvider?() ?? 0
+    if extraWidthProvider != nil {
+      contentMinSize.width = appliedExtraWidth + Self.minimumPersistedWidth
+    }
+    let savedSize = Defaults[sizePersistenceKey]
+    isProgrammaticallyResizing = true
+    setContentSize(NSSize(width: savedSize.width + appliedExtraWidth, height: min(height, savedSize.height)))
+    let origin = popupPosition.origin(
       size: frame.size,
       statusBarButton: statusBarButton,
       positionPersistenceKey: positionPersistenceKey
-    ))
+    )
+    setFrameOrigin(originKeptOnScreen(origin, size: frame.size))
+    isProgrammaticallyResizing = false
     orderFrontRegardless()
     if makeKey {
       self.makeKey()
@@ -135,7 +147,10 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
   }
 
   func saveWindowFrame(frame: NSRect) {
-    Defaults[sizePersistenceKey] = frame.size
+    Defaults[sizePersistenceKey] = NSSize(
+      width: max(frame.width - appliedExtraWidth, Self.minimumPersistedWidth),
+      height: frame.height
+    )
     saveWindowPosition()
   }
 
@@ -201,6 +216,27 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
     }
 
     super.sendEvent(event)
+  }
+
+  private static var minimumPersistedWidth: CGFloat { 200 }
+
+  // Shifts a frame that would cross the visible frame of its screen back inside it.
+  private func originKeptOnScreen(_ origin: NSPoint, size: NSSize) -> NSPoint {
+    let frame = NSRect(origin: origin, size: size)
+    let screen = NSScreen.screens.first { $0.frame.contains(NSPoint(x: frame.minX, y: frame.maxY)) }
+    guard let visibleFrame = (screen ?? NSScreen.main)?.visibleFrame else {
+      return origin
+    }
+
+    var result = origin
+    if frame.maxX > visibleFrame.maxX {
+      result.x = visibleFrame.maxX - size.width
+    }
+    result.x = max(result.x, visibleFrame.minX)
+    if frame.minY < visibleFrame.minY {
+      result.y = visibleFrame.minY
+    }
+    return result
   }
 
   private func suppressStandardWindowButtons() {

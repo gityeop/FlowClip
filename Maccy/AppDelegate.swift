@@ -435,6 +435,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       ContentView()
     }
     panel.isMovableByWindowBackground = false
+    panel.extraWidthProvider = { Defaults[.showPreviewPanel] ? Popup.previewColumnWidth : 0 }
 
     queuePanel = FloatingPanel(
       contentRect: NSRect(origin: .zero, size: Defaults[.queueWindowSize]),
