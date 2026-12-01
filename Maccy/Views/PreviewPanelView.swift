@@ -27,6 +27,8 @@ struct PreviewPanelView: View {
 private struct PreviewPanelContent: View {
   let item: HistoryItemDecorator
 
+  @Environment(AppState.self) private var appState
+
   @Default(.showItemDetails) private var showItemDetails
   @State private var characterCount = 0
 
@@ -160,6 +162,18 @@ private struct PreviewPanelContent: View {
         Text(verbatim: "↵ \(enterAction.title(for: item))")
           .lineLimit(1)
       }
+
+      Button {
+        appState.openActionPanel(for: item)
+      } label: {
+        HStack(spacing: 3) {
+          Text(verbatim: "⌘K")
+          Image(systemName: "ellipsis.circle")
+        }
+        .fixedSize()
+      }
+      .buttonStyle(.plain)
+      .help(FlowClipStrings.actions)
     }
     .labelStyle(CompactLabelStyle())
     .font(.caption)
@@ -177,5 +191,7 @@ private struct CompactLabelStyle: LabelStyle {
       configuration.icon
       configuration.title
     }
+    .lineLimit(1)
+    .fixedSize()
   }
 }

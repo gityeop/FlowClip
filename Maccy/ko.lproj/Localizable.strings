@@ -60,3 +60,4 @@
 "fc_number_of_copies" = "복사 횟수";
 "fc_characters" = "글자 수";
 "fc_files" = "파일 수";
+"fc_actions" = "작업";
