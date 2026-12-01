@@ -29,6 +29,10 @@ enum KeyChord: CaseIterable {
   case moveToPrevious
   case moveToFirst
   case openPreferences
+  case openActions
+  case moveRight
+  case moveLeft
+  case addToQueue
   case pinOrUnpin
   case selectCurrentItem
   case close
@@ -59,7 +63,8 @@ enum KeyChord: CaseIterable {
     self.init(key, modifierFlags)
   }
 
-  init(_ key: Key, _ modifierFlags: NSEvent.ModifierFlags) { // swiftlint:disable:this cyclomatic_complexity
+  // swiftlint:disable:next cyclomatic_complexity function_body_length
+  init(_ key: Key, _ modifierFlags: NSEvent.ModifierFlags) {
     switch (key, modifierFlags) {
     case (.delete, [.command, .option]):
       self = .clearHistory
@@ -95,6 +100,14 @@ enum KeyChord: CaseIterable {
       self = .moveToFirst
     case (KeyChord.pinKey, KeyChord.pinModifiers):
       self = .pinOrUnpin
+    case (.k, [.command]):
+      self = .openActions
+    case (.rightArrow, []):
+      self = .moveRight
+    case (.leftArrow, []):
+      self = .moveLeft
+    case (.q, [.option]):
+      self = .addToQueue
     case (.comma, [.command]):
       self = .openPreferences
     case (.return, _),

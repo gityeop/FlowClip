@@ -43,6 +43,7 @@ class Popup {
   var headerHeight: CGFloat = 0
   var pinnedItemsHeight: CGFloat = 0
   var footerHeight: CGFloat = 0
+  var previewPanelHeight: CGFloat = 0
 
   private var eventsMonitor: Any?
   @ObservationIgnored
@@ -142,6 +143,7 @@ class Popup {
     let searchHeight = headerHeight
       + (Popup.itemHeight * CGFloat(Popup.searchVisibleItemCount))
       + footerHeight
+      + previewPanelHeight
       + (Popup.verticalPadding * 2)
     let searchSessionHeight = min(searchHeight, Defaults[.windowSize].height)
     self.searchSessionHeight = searchSessionHeight

@@ -25,7 +25,30 @@ struct KeyHandlingView<Content: View>: View {
           }
         }
 
-        switch KeyChord(NSApp.currentEvent) {
+        let chord = KeyChord(NSApp.currentEvent)
+
+        if let item = appState.actionPanelItem {
+          return handleActionPanel(chord, item: item)
+        }
+
+        switch chord {
+        case .openActions:
+          appState.openActionPanel()
+          return .handled
+        case .moveRight:
+          // → only opens actions when it can't move the cursor in the search field.
+          guard searchQuery.isEmpty, appState.history.selectedItem != nil else {
+            return .ignored
+          }
+          appState.openActionPanel()
+          return .handled
+        case .moveLeft:
+          return .ignored
+        case .addToQueue:
+          if let item = appState.history.selectedItem {
+            ItemAction.toggleQueue.perform(on: item)
+          }
+          return .handled
         case .clearHistory:
           if let item = appState.footer.items.first(where: { $0.title == "clear" }),
              item.confirmation != nil,
@@ -135,5 +158,39 @@ struct KeyHandlingView<Content: View>: View {
 
         return .ignored
       }
+  }
+
+  // swiftlint:disable:next cyclomatic_complexity
+  private func handleActionPanel(_ chord: KeyChord, item: HistoryItemDecorator) -> KeyPress.Result {
+    let actions = ItemAction.available(for: item)
+    let lastIndex = max(actions.count - 1, 0)
+
+    switch chord {
+    case .moveToNext:
+      appState.actionPanelSelection = min(appState.actionPanelSelection + 1, lastIndex)
+    case .moveToPrevious:
+      appState.actionPanelSelection = max(appState.actionPanelSelection - 1, 0)
+    case .moveToFirst:
+      appState.actionPanelSelection = 0
+    case .moveToLast:
+      appState.actionPanelSelection = lastIndex
+    case .selectCurrentItem:
+      if actions.indices.contains(appState.actionPanelSelection) {
+        actions[appState.actionPanelSelection].perform(on: item)
+      }
+    case .pinOrUnpin:
+      ItemAction.togglePin.perform(on: item)
+    case .deleteCurrentItem:
+      ItemAction.delete.perform(on: item)
+    case .addToQueue:
+      ItemAction.toggleQueue.perform(on: item)
+    case .close, .moveLeft, .openActions:
+      appState.closeActionPanel()
+    default:
+      // Keep typing from reaching the search field while the panel is open.
+      break
+    }
+
+    return .handled
   }
 }

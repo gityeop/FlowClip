@@ -1,5 +1,38 @@
+import Defaults
 import SwiftData
 import SwiftUI
+
+private enum PreviewPanelLayout: Equatable {
+  case hidden
+  case side(listWidth: CGFloat)
+  case bottom(height: CGFloat)
+
+  static let sideMinimumWidth: CGFloat = 640
+  static let bottomHeight: CGFloat = 150
+  static let bottomMinimumWindowHeight: CGFloat = 380
+
+  init(size: CGSize, enabled: Bool) {
+    guard enabled else {
+      self = .hidden
+      return
+    }
+
+    if size.width >= Self.sideMinimumWidth {
+      self = .side(listWidth: min(max(300, size.width * 0.45), 460))
+    } else if size.height >= Self.bottomMinimumWindowHeight {
+      self = .bottom(height: Self.bottomHeight)
+    } else {
+      self = .hidden
+    }
+  }
+
+  var bottomPanelHeight: CGFloat {
+    if case .bottom(let height) = self {
+      return height
+    }
+    return 0
+  }
+}
 
 struct ContentView: View {
   @State private var appState = AppState.shared
@@ -7,6 +40,8 @@ struct ContentView: View {
   @State private var scenePhase: ScenePhase = .background
 
   @FocusState private var searchFocused: Bool
+
+  @Default(.showPreviewPanel) private var showPreviewPanel
 
   var body: some View {
     ZStack {
@@ -17,24 +52,46 @@ struct ContentView: View {
         VisualEffectView()
       }
 
-      VStack(alignment: .leading, spacing: 0) {
+      GeometryReader { geometry in
+        let layout = PreviewPanelLayout(size: geometry.size, enabled: showPreviewPanel)
+
         KeyHandlingView(searchQuery: $appState.history.searchQuery, searchFocused: $searchFocused) {
-          HeaderView(
-            searchFocused: $searchFocused,
-            searchQuery: $appState.history.searchQuery
-          )
-
-          HistoryListView(
-            searchQuery: $appState.history.searchQuery,
-            searchFocused: $searchFocused
-          )
-
-          FooterView(footer: appState.footer)
+          Group {
+            switch layout {
+            case .side(let listWidth):
+              HStack(spacing: 0) {
+                mainColumn
+                  .frame(width: listWidth)
+                Divider()
+                  .padding(.vertical, 6)
+                PreviewPanelView()
+              }
+            case .bottom(let height):
+              VStack(spacing: 0) {
+                mainColumn
+                Divider()
+                  .padding(.horizontal, 10)
+                PreviewPanelView()
+                  .frame(height: height)
+              }
+            case .hidden:
+              mainColumn
+            }
+          }
+          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+          .padding(.vertical, Popup.verticalPadding)
+          .padding(.horizontal, Popup.horizontalPadding)
+          .overlay {
+            if let item = appState.actionPanelItem {
+              ActionPanelView(item: item)
+            }
+          }
+          .animation(.easeOut(duration: 0.12), value: appState.actionPanelItem?.id)
+        }
+        .task(id: layout.bottomPanelHeight) {
+          appState.popup.previewPanelHeight = layout.bottomPanelHeight
         }
       }
-      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-      .padding(.vertical, Popup.verticalPadding)
-      .padding(.horizontal, Popup.horizontalPadding)
       .onAppear {
         searchFocused = true
       }
@@ -73,6 +130,23 @@ struct ContentView: View {
         popover.behavior = .semitransient
       }
     }
+  }
+
+  private var mainColumn: some View {
+    VStack(alignment: .leading, spacing: 0) {
+      HeaderView(
+        searchFocused: $searchFocused,
+        searchQuery: $appState.history.searchQuery
+      )
+
+      HistoryListView(
+        searchQuery: $appState.history.searchQuery,
+        searchFocused: $searchFocused
+      )
+
+      FooterView(footer: appState.footer)
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }
 
   private var usesLightMockupBackground: Bool {

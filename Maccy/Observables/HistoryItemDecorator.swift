@@ -1,12 +1,12 @@
-import AppKit.NSScreen
-import AppKit.NSWorkspace
+import AppKit
 import Defaults
 import Foundation
 import Observation
 import Sauce
+import SwiftHEXColors
 
 @Observable
-class HistoryItemDecorator: Identifiable, Hashable {
+class HistoryItemDecorator: Identifiable, Hashable { // swiftlint:disable:this type_body_length
   static func == (lhs: HistoryItemDecorator, rhs: HistoryItemDecorator) -> Bool {
     return lhs.id == rhs.id
   }
@@ -27,6 +27,11 @@ class HistoryItemDecorator: Identifiable, Hashable {
   var isSelected: Bool = false {
     didSet {
       if isSelected {
+        // The preview panel already shows the selected item, so skip the hover popover.
+        guard !Defaults[.showPreviewPanel] else {
+          return
+        }
+
         Self.previewThrottler.throttle {
           Self.previewThrottler.minimumDelay = 0.2
           self.showPreview = true
@@ -47,7 +52,93 @@ class HistoryItemDecorator: Identifiable, Hashable {
   var shortcuts: [KeyShortcut] = []
   var showPreview: Bool = false
 
+  enum ContentKind {
+    case text
+    case link
+    case color
+    case file
+    case image
+
+    var systemImage: String {
+      switch self {
+      case .text: return "text.alignleft"
+      case .link: return "link"
+      case .color: return "paintpalette"
+      case .file: return "doc"
+      case .image: return "photo"
+      }
+    }
+
+    var label: String {
+      switch self {
+      case .text: return FlowClipStrings.kindText
+      case .link: return FlowClipStrings.kindLink
+      case .color: return FlowClipStrings.kindColor
+      case .file: return FlowClipStrings.kindFile
+      case .image: return FlowClipStrings.kindImage
+      }
+    }
+  }
+
+  @ObservationIgnored
+  private var cachedKind: ContentKind?
+  var kind: ContentKind {
+    if let cachedKind {
+      return cachedKind
+    }
+
+    let kind = detectKind()
+    cachedKind = kind
+    return kind
+  }
+
+  @ObservationIgnored
+  private var cachedCharacterCount: Int?
+  var characterCount: Int {
+    if let cachedCharacterCount {
+      return cachedCharacterCount
+    }
+
+    let count = item.previewableText.count
+    cachedCharacterCount = count
+    return count
+  }
+
+  private func detectKind() -> ContentKind {
+    if item.hasImageData {
+      return .image
+    }
+    if !item.fileURLs.isEmpty {
+      return .file
+    }
+
+    let text = item.previewableText.trimmingCharacters(in: .whitespacesAndNewlines)
+    if text.hasPrefix("#"), text.count <= 9, NSColor(hexString: text) != nil {
+      return .color
+    }
+    let lowercased = text.lowercased()
+    if lowercased.hasPrefix("http://") || lowercased.hasPrefix("https://"),
+       !text.contains(where: \.isWhitespace),
+       URL(string: text) != nil {
+      return .link
+    }
+
+    return .text
+  }
+
+  @ObservationIgnored
+  private var cachedApplication: String??
   var application: String? {
+    if let cachedApplication {
+      return cachedApplication
+    }
+
+    let application = resolveApplication()
+    cachedApplication = .some(application)
+    return application
+  }
+
+  private func resolveApplication() -> String? {
     if item.universalClipboard {
       return "iCloud"
     }

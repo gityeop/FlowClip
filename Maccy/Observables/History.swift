@@ -347,21 +347,31 @@ class History { // swiftlint:disable:this type_body_length
         Clipboard.shared.paste()
       }
     } else {
-      switch HistoryItemAction(modifierFlags) {
-      case .copy:
-        AppState.shared.popup.close()
-        Clipboard.shared.copy(item.item)
-      case .paste:
-        AppState.shared.popup.close()
-        Clipboard.shared.copy(item.item)
-        Clipboard.shared.paste()
-      case .pasteWithoutFormatting:
-        AppState.shared.popup.close()
-        Clipboard.shared.copy(item.item, removeFormatting: true)
-        Clipboard.shared.paste()
-      case .unknown:
-        return
-      }
+      perform(HistoryItemAction(modifierFlags), on: item)
+      return
+    }
+
+    Task {
+      searchQuery = ""
+    }
+  }
+
+  @MainActor
+  func perform(_ action: HistoryItemAction, on item: HistoryItemDecorator) {
+    switch action {
+    case .copy:
+      AppState.shared.popup.close()
+      Clipboard.shared.copy(item.item)
+    case .paste:
+      AppState.shared.popup.close()
+      Clipboard.shared.copy(item.item)
+      Clipboard.shared.paste()
+    case .pasteWithoutFormatting:
+      AppState.shared.popup.close()
+      Clipboard.shared.copy(item.item, removeFormatting: true)
+      Clipboard.shared.paste()
+    case .unknown:
+      return
     }
 
     Task {

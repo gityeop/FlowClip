@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		3E9C1BB2396F90D9777CA0BA /* FlowClipStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8629C6E28AB96E57CB0B3628 /* FlowClipStrings.swift */; };
+		937C55E5CAF4F15E4B25D6AC /* ItemActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51135F8F5876DBC3D66E24B9 /* ItemActions.swift */; };
+		EDF9734A370131CA973AC3BD /* ActionPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6876FF0A49CE4A1F1B45F44 /* ActionPanelView.swift */; };
+		9774BA17D802391AC95707E6 /* PreviewPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5396E744D85EACA55DAC19EF /* PreviewPanelView.swift */; };
 		0ABDD5122BB47F1E0054963B /* NSWorkspace+ApplicationName.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ABDD5112BB47F1E0054963B /* NSWorkspace+ApplicationName.swift */; };
 		2F12271E2E5C932200A1592A /* Logging in Frameworks */ = {isa = PBXBuildFile; productRef = 2F12271D2E5C932200A1592A /* Logging */; };
 		2F1A79C02C6DFB7800C98EBD /* SearchVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F1A79BF2C6DFB7800C98EBD /* SearchVisibility.swift */; };
@@ -160,6 +164,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		8629C6E28AB96E57CB0B3628 /* FlowClipStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowClipStrings.swift; sourceTree = "<group>"; };
+		51135F8F5876DBC3D66E24B9 /* ItemActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemActions.swift; sourceTree = "<group>"; };
+		F6876FF0A49CE4A1F1B45F44 /* ActionPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionPanelView.swift; sourceTree = "<group>"; };
+		5396E744D85EACA55DAC19EF /* PreviewPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewPanelView.swift; sourceTree = "<group>"; };
 		088F4DA628BECBC40003AD19 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0ABDD5112BB47F1E0054963B /* NSWorkspace+ApplicationName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSWorkspace+ApplicationName.swift"; sourceTree = "<group>"; };
 		1180C7372826B6140086870C /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -649,6 +657,10 @@
 				DA1969172C3F327500258481 /* SearchFieldView.swift */,
 				DAA072D02C4089D3006DDFD2 /* VisualEffectView.swift */,
 				DA555F112CF155A2009608BD /* WrappingTextView.swift */,
+				8629C6E28AB96E57CB0B3628 /* FlowClipStrings.swift */,
+				51135F8F5876DBC3D66E24B9 /* ItemActions.swift */,
+				F6876FF0A49CE4A1F1B45F44 /* ActionPanelView.swift */,
+				5396E744D85EACA55DAC19EF /* PreviewPanelView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1051,6 +1063,10 @@
 				DAA5ACCA2C1BEE8A00B58513 /* SoftwareUpdater.swift in Sources */,
 				DAA5ACB22C1B3F8800B58513 /* GeneralSettingsPane.swift in Sources */,
 				DA1969122C3F0DD200258481 /* HistoryItemView.swift in Sources */,
+				3E9C1BB2396F90D9777CA0BA /* FlowClipStrings.swift in Sources */,
+				937C55E5CAF4F15E4B25D6AC /* ItemActions.swift in Sources */,
+				EDF9734A370131CA973AC3BD /* ActionPanelView.swift in Sources */,
+				9774BA17D802391AC95707E6 /* PreviewPanelView.swift in Sources */,
 				DA0EF1881E444B2A00E58577 /* Clipboard.swift in Sources */,
 				DA3F1B452C90084600267632 /* Sauce+KeyboardShortcuts.swift in Sources */,
 				DA689FCC2C1D1D510009B887 /* MenuIcon.swift in Sources */,

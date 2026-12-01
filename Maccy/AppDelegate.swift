@@ -4,6 +4,7 @@ import Sparkle
 import SwiftUI
 import Sauce
 import Observation
+import SwiftData
 import UniformTypeIdentifiers
 
 private struct QueueControlDividerMidpointsPreferenceKey: PreferenceKey {
@@ -22,13 +23,52 @@ class QueueClipboard {
     let id = UUID()
     let item: HistoryItem
     var isPasted: Bool = false
+    // The history item this was added from, so the history list can show its queue position.
+    var sourceID: PersistentIdentifier?
   }
 
   private(set) var items: [QueueItem] = []
   var isModeActive: Bool = false
 
-  func add(_ item: HistoryItem) {
-    items.append(QueueItem(item: item))
+  func add(_ item: HistoryItem, sourceID: PersistentIdentifier? = nil) {
+    items.append(QueueItem(item: item, sourceID: sourceID))
+  }
+
+  var pendingCount: Int {
+    items.filter { !$0.isPasted }.count
+  }
+
+  func contains(_ historyItem: HistoryItem) -> Bool {
+    let id = historyItem.persistentModelID
+    return items.contains { $0.sourceID == id }
+  }
+
+  // 1-based position in paste order among items not pasted yet.
+  func pendingPosition(of historyItem: HistoryItem) -> Int? {
+    let id = historyItem.persistentModelID
+    let pending = items.filter { !$0.isPasted }
+    guard let index = pending.firstIndex(where: { $0.sourceID == id }) else {
+      return nil
+    }
+
+    return Defaults[.queuePasteLifo] ? pending.count - index : index + 1
+  }
+
+  // Adds a copy of a history item, or removes it if it's already queued. The queue owns
+  // and later deletes its items' stored files, so it never holds the history's own item.
+  func toggle(_ historyItem: HistoryItem) {
+    let id = historyItem.persistentModelID
+    if let existing = items.first(where: { $0.sourceID == id }) {
+      remove(id: existing.id)
+      return
+    }
+
+    let copy = HistoryItem(contents: historyItem.contents.map { content in
+      HistoryItemContent(type: content.type, value: content.resolvedValue)
+    })
+    copy.application = historyItem.application
+    copy.title = historyItem.title
+    add(copy, sourceID: id)
   }
 
   func addFromClipboard(_ item: HistoryItem) {
@@ -460,6 +500,17 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     DispatchQueue.main.async {
       Accessibility.shared.checkAndPresentIfNeeded()
     }
+  }
+
+  @MainActor
+  func toggleQueuePanel() {
+    toggleQueue()
+  }
+
+  @MainActor
+  func openQueuePanelIfNeeded() {
+    guard !queuePanel.isPresented else { return }
+    toggleQueue()
   }
 
   @MainActor

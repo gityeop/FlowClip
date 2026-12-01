@@ -23,6 +23,7 @@ struct HistoryListView: View {
   @Default(.pinTo) private var pinTo
   @Default(.previewDelay) private var previewDelay
   @Default(.showApplicationIcons) private var showApplicationIcons
+  @Default(.showItemDetails) private var showItemDetails
 
   private static let inlineImageTypes = Set([
     NSPasteboard.PasteboardType.tiff.rawValue,
@@ -113,6 +114,7 @@ struct HistoryListView: View {
         } else {
           modifierFlags.flags = []
           appState.isKeyboardNavigating = true
+          appState.closeActionPanel()
           clearPinnedDragState()
         }
       }
@@ -306,7 +308,11 @@ struct HistoryListView: View {
   private func estimatedHeight(for item: HistoryItemDecorator) -> CGFloat {
     if displaysThumbnail(for: item) {
       let thumbnailHeight = item.thumbnailImage?.size.height ?? CGFloat(imageMaxHeight)
-      return max(Popup.itemHeight, thumbnailHeight + 10)
+      return max(Popup.itemHeight, thumbnailHeight + (showItemDetails ? 26 : 10))
+    }
+
+    if showItemDetails {
+      return max(Popup.itemHeight, 40)
     }
 
     if showApplicationIcons {

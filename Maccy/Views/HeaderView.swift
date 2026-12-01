@@ -10,6 +10,8 @@ struct HeaderView: View {
 
   @Default(.showTitle) private var showTitle
 
+  private var queue: QueueClipboard { QueueClipboard.shared }
+
   var body: some View {
     HStack {
       if showTitle {
@@ -27,6 +29,27 @@ struct HeaderView: View {
         }
         // Only reliable way to disable the cursor. allowsHitTesting() does not work
         .offset(y: appState.searchVisible ? 0 : -Popup.itemHeight)
+
+      if queue.pendingCount > 0 || queue.isModeActive {
+        Button {
+          appState.appDelegate?.toggleQueuePanel()
+        } label: {
+          HStack(spacing: 3) {
+            Image(systemName: "tray.full")
+            Text(verbatim: String(queue.pendingCount))
+              .monospacedDigit()
+          }
+          .font(.caption.weight(.medium))
+          .foregroundStyle(Color.accentColor)
+          .padding(.horizontal, 7)
+          .frame(height: 21)
+          .background(Capsule().fill(Color.accentColor.opacity(queue.isModeActive ? 0.22 : 0.12)))
+          .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .help(FlowClipStrings.queueChipHelp)
+        .offset(y: appState.searchVisible ? 0 : -Popup.itemHeight)
+      }
     }
     .frame(height: appState.searchVisible ? Popup.itemHeight + 3 : 0)
     .opacity(appState.searchVisible ? 1 : 0)

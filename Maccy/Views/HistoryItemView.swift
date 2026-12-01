@@ -5,6 +5,7 @@ struct HistoryItemView: View {
   @Bindable var item: HistoryItemDecorator
 
   @Environment(AppState.self) private var appState
+  @Default(.showItemDetails) private var showItemDetails
 
   var body: some View {
     ListItemView(
@@ -14,9 +15,22 @@ struct HistoryItemView: View {
       accessoryImage: item.thumbnailImage != nil ? nil : ColorImage.from(item.title),
       attributedTitle: item.attributedTitle,
       shortcuts: item.shortcuts,
-      isSelected: item.isSelected
+      isSelected: item.isSelected,
+      details: showItemDetails ? ListItemDetails(item: item) : nil
     ) {
-      Text(verbatim: item.title)
+      Text(verbatim: item.title.isEmpty ? item.kind.label : item.title)
+    }
+    .contextMenu {
+      ForEach(ItemAction.available(for: item)) { action in
+        if action == .delete {
+          Divider()
+        }
+        Button(role: action.isDestructive ? .destructive : nil) {
+          action.perform(on: item)
+        } label: {
+          Label(action.title(for: item), systemImage: action.systemImage(for: item))
+        }
+      }
     }
     .onAppear {
       item.ensureThumbnailImage()

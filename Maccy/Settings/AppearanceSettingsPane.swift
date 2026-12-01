@@ -163,6 +163,12 @@ struct AppearanceSettingsPane: View {
         Defaults.Toggle(key: .showApplicationIcons) {
           Text("ShowApplicationIcons", tableName: "AppearanceSettings")
         }
+        Defaults.Toggle(key: .showItemDetails) {
+          Text(verbatim: FlowClipStrings.showItemDetails)
+        }
+        Defaults.Toggle(key: .showPreviewPanel) {
+          Text(verbatim: FlowClipStrings.showPreviewPanel)
+        }
 
         Defaults.Toggle(key: .showFooter) {
           Text("ShowFooter", tableName: "AppearanceSettings")

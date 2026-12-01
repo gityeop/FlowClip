@@ -31,6 +31,21 @@ class AppState: Sendable {
     }
   }
 
+  // Item whose action panel (⌘K / →) is open, and the highlighted row in it.
+  var actionPanelItem: HistoryItemDecorator?
+  var actionPanelSelection: Int = 0
+
+  func openActionPanel(for item: HistoryItemDecorator? = nil) {
+    guard let item = item ?? history.selectedItem else { return }
+
+    actionPanelSelection = 0
+    actionPanelItem = item
+  }
+
+  func closeActionPanel() {
+    actionPanelItem = nil
+  }
+
   var hoverSelectionWhileKeyboardNavigating: UUID?
   var isKeyboardNavigating: Bool = true {
     didSet {
