@@ -49,6 +49,11 @@ enum ItemAction: Identifiable {
     }
   }
 
+  // Short enough for the preview footer, where the full title gets truncated.
+  func shortTitle(for item: HistoryItemDecorator) -> String {
+    self == .pasteWithoutFormatting ? FlowClipStrings.actionPasteWithoutFormattingShort : title(for: item)
+  }
+
   func systemImage(for item: HistoryItemDecorator) -> String {
     switch self {
     case .copy:

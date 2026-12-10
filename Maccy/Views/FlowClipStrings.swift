@@ -12,6 +12,10 @@ enum FlowClipStrings {
   static var actionPasteWithoutFormatting: String {
     string("fc_action_paste_without_formatting", "Paste Without Formatting")
   }
+  // The preview footer shares one line with the item facts, so it needs the short form.
+  static var actionPasteWithoutFormattingShort: String {
+    string("fc_action_paste_without_formatting_short", "Paste Plain")
+  }
   static var actionAddToQueue: String { string("fc_action_add_to_queue", "Add to Queue") }
   static var actionRemoveFromQueue: String { string("fc_action_remove_from_queue", "Remove from Queue") }
   static var actionPin: String { string("fc_action_pin", "Pin") }

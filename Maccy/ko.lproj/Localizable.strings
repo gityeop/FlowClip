@@ -39,6 +39,7 @@
 "fc_action_copy" = "복사";
 "fc_action_paste" = "붙여넣기";
 "fc_action_paste_without_formatting" = "서식 없이 붙여넣기";
+"fc_action_paste_without_formatting_short" = "서식 없이";
 "fc_action_add_to_queue" = "큐에 추가";
 "fc_action_remove_from_queue" = "큐에서 빼기";
 "fc_action_pin" = "고정";

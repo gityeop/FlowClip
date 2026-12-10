@@ -159,8 +159,16 @@ private struct PreviewPanelContent: View {
       Spacer(minLength: 8)
 
       if let enterAction {
-        Text(verbatim: "↵ \(enterAction.title(for: item))")
-          .lineLimit(1)
+        // Falls back to the action's icon when the facts leave no room for its name.
+        ViewThatFits(in: .horizontal) {
+          Text(verbatim: "↵ \(enterAction.shortTitle(for: item))")
+          HStack(spacing: 3) {
+            Text(verbatim: "↵")
+            Image(systemName: enterAction.systemImage(for: item))
+          }
+        }
+        .lineLimit(1)
+        .help(enterAction.title(for: item))
       }
 
       Button {
