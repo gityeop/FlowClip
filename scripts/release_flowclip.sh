@@ -134,6 +134,8 @@ require_command gh
 require_command git
 require_command sed
 require_command awk
+require_command xcrun
+require_command /usr/bin/ditto
 
 echo "==> Setting version/build in Info.plist to $VERSION ($BUILD)"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$PLIST_PATH"
@@ -149,6 +151,20 @@ if [[ ! -f "$ZIP_PATH" ]]; then
   exit 1
 fi
 
+# The shipped ZIP must contain the stapled app: notarize.sh zips only after
+# `stapler staple`. Check the archive itself so a stale pre-staple ZIP
+# (e.g. with --skip-notarize) never reaches appcast, GitHub, or Homebrew.
+echo "==> Validating stapled ticket inside $ZIP_PATH"
+ZIP_CHECK_DIR="$(mktemp -d)"
+/usr/bin/ditto -x -k "$ZIP_PATH" "$ZIP_CHECK_DIR"
+if ! xcrun stapler validate "$ZIP_CHECK_DIR/FlowClip.app"; then
+  rm -rf "$ZIP_CHECK_DIR"
+  echo "error: $ZIP_PATH does not contain a stapled FlowClip.app; rerun ./scripts/notarize.sh" >&2
+  exit 1
+fi
+rm -rf "$ZIP_CHECK_DIR"
+
+# Hash and size the exact file uploaded below, after the ZIP is final.
 SHA256="$(shasum -a 256 "$ZIP_PATH" | awk '{print $1}')"
 SIZE_BYTES="$(stat -f%z "$ZIP_PATH")"
 TAG="v$VERSION"
