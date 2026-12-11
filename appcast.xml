@@ -6,6 +6,27 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>1.0.27</title>
+      <description>
+        <![CDATA[
+<ul>
+  <li>The preview footer no longer truncates. The source app, the Return action, and ⌘K now show as fixed-size icons, with their full names in tooltips.</li>
+  <li>The last copied time shows the year only for items copied in an earlier year. The character count is gone, since the preview already shows the text.</li>
+  <li>The downloaded FlowClip.zip now carries the stapled notarization ticket, so Gatekeeper can verify the app on first launch without a network connection.</li>
+</ul>
+        ]]>
+      </description>
+      <pubDate>Fri, 11 Dec 2026 12:29:35 +0900</pubDate>
+      <releaseNotesLink>https://github.com/gityeop/FlowClip/releases/tag/v1.0.27</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure
+        url="https://github.com/gityeop/FlowClip/releases/download/v1.0.27/FlowClip.zip"
+        sparkle:version="28"
+        sparkle:shortVersionString="1.0.27"
+        length="7255242"
+        type="application/octet-stream" />
+    </item>
+    <item>
       <title>1.0.26</title>
       <description>
         <![CDATA[
