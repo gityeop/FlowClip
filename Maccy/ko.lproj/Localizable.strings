@@ -58,6 +58,5 @@
 "fc_show_item_details" = "항목 세부 정보 표시 (앱, 시간, 유형)";
 "fc_last_copied" = "마지막 복사";
 "fc_number_of_copies" = "복사 횟수";
-"fc_characters" = "글자 수";
 "fc_files" = "파일 수";
 "fc_actions" = "작업";

@@ -29,7 +29,6 @@ enum FlowClipStrings {
 
   static var lastCopied: String { string("fc_last_copied", "Last copied") }
   static var numberOfCopies: String { string("fc_number_of_copies", "Copies") }
-  static var characters: String { string("fc_characters", "Characters") }
   static var files: String { string("fc_files", "Files") }
   static var actions: String { string("fc_actions", "Actions") }
 
