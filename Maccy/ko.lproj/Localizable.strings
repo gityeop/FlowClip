@@ -39,7 +39,6 @@
 "fc_action_copy" = "복사";
 "fc_action_paste" = "붙여넣기";
 "fc_action_paste_without_formatting" = "서식 없이 붙여넣기";
-"fc_action_paste_without_formatting_short" = "서식 없이";
 "fc_action_add_to_queue" = "큐에 추가";
 "fc_action_remove_from_queue" = "큐에서 빼기";
 "fc_action_pin" = "고정";
@@ -59,6 +58,5 @@
 "fc_show_item_details" = "항목 세부 정보 표시 (앱, 시간, 유형)";
 "fc_last_copied" = "마지막 복사";
 "fc_number_of_copies" = "복사 횟수";
-"fc_characters" = "글자 수";
 "fc_files" = "파일 수";
 "fc_actions" = "작업";

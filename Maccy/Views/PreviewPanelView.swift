@@ -30,7 +30,6 @@ private struct PreviewPanelContent: View {
   @Environment(AppState.self) private var appState
 
   @Default(.showItemDetails) private var showItemDetails
-  @State private var characterCount = 0
 
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
@@ -44,7 +43,6 @@ private struct PreviewPanelContent: View {
     .padding(.horizontal, 10)
     .padding(.vertical, 8)
     .task {
-      characterCount = item.item.previewableText.count
       guard item.item.hasImageData else { return }
       // Wait a moment so arrowing quickly through images doesn't decode every one.
       try? await Task.sleep(for: .milliseconds(120))
@@ -111,21 +109,20 @@ private struct PreviewPanelContent: View {
     }
   }
 
-  // Facts the list row doesn't show, as icons instead of labels.
+  // Facts the list row doesn't show, as fixed-size icons so nothing truncates.
+  // Names live in tooltips and accessibility labels, not on screen.
   private var metadata: some View {
     HStack(spacing: 10) {
       if !showItemDetails, let application = item.application {
-        HStack(spacing: 4) {
-          Image(nsImage: item.applicationImage.nsImage)
-            .resizable()
-            .frame(width: 12, height: 12)
-          Text(verbatim: application)
-            .lineLimit(1)
-        }
+        Image(nsImage: item.applicationImage.nsImage)
+          .resizable()
+          .frame(width: 12, height: 12)
+          .help(application)
+          .accessibilityLabel(application)
       }
 
       Label {
-        Text(verbatim: item.item.lastCopiedAt.formatted(date: .abbreviated, time: .shortened))
+        Text(verbatim: lastCopiedText)
       } icon: {
         Image(systemName: "clock")
       }
@@ -147,45 +144,45 @@ private struct PreviewPanelContent: View {
           Image(systemName: "doc.on.doc")
         }
         .help(FlowClipStrings.files)
-      } else if item.kind == .text || item.kind == .link {
-        Label {
-          Text(verbatim: characterCount.formatted())
-        } icon: {
-          Image(systemName: "textformat.abc")
-        }
-        .help(FlowClipStrings.characters)
       }
 
       Spacer(minLength: 8)
 
       if let enterAction {
-        // Falls back to the action's icon when the facts leave no room for its name.
-        ViewThatFits(in: .horizontal) {
-          Text(verbatim: "↵ \(enterAction.shortTitle(for: item))")
-          HStack(spacing: 3) {
-            Text(verbatim: "↵")
-            Image(systemName: enterAction.systemImage(for: item))
-          }
+        HStack(spacing: 3) {
+          Image(systemName: "return")
+          Image(systemName: enterAction.systemImage(for: item))
         }
-        .lineLimit(1)
+        .fixedSize()
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isImage)
+        .accessibilityLabel(enterAction.title(for: item))
         .help(enterAction.title(for: item))
       }
 
       Button {
         appState.openActionPanel(for: item)
       } label: {
-        HStack(spacing: 3) {
-          Text(verbatim: "⌘K")
-          Image(systemName: "ellipsis.circle")
-        }
-        .fixedSize()
+        Text(verbatim: "⌘K")
+          .fixedSize()
       }
       .buttonStyle(.plain)
       .help(FlowClipStrings.actions)
+      .accessibilityLabel(FlowClipStrings.actions)
     }
     .labelStyle(CompactLabelStyle())
     .font(.caption)
     .foregroundStyle(.secondary)
+  }
+
+  // The year only matters for items copied before this one.
+  private var lastCopiedText: String {
+    let date = item.item.lastCopiedAt
+    let sameYear = Calendar.current.isDate(date, equalTo: .now, toGranularity: .year)
+    let style: Date.FormatStyle = sameYear
+      ? .dateTime.month(.abbreviated).day().hour().minute()
+      : .dateTime.year().month(.abbreviated).day().hour().minute()
+    return date.formatted(style)
   }
 
   private var enterAction: ItemAction? {
