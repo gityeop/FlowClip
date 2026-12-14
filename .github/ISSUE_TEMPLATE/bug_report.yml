@@ -14,12 +14,12 @@ body:
       options:
         - label: I have verified that there isn't already an issue reporting the same bug to prevent duplication.
           required: false
-        - label: I have seen the [FAQ](https://github.com/p0deje/Maccy?tab=readme-ov-file#faq).
+        - label: I have removed private clipboard content from this report and any attachments.
           required: false
   - type: input
     attributes:
-      label: Maccy Version (see 'About' window)
-      placeholder: e.g. 0.29.0
+      label: FlowClip Version (see 'About' window)
+      placeholder: e.g. 1.0.27
     validations:
       required: false
   - type: input
@@ -30,9 +30,8 @@ body:
       required: false
   - type: textarea
     attributes:
-      label: Maccy Settings
-      description: Provide the output from running 'defaults read org.p0deje.Maccy' in Terminal.app.
-      render: Shell
+      label: Relevant FlowClip settings
+      description: List only relevant options such as paste order, separator or shortcut.
     validations:
       required: false
   - type: textarea
@@ -46,8 +45,7 @@ body:
     attributes:
       label: Steps to Reproduce
       description: |
-        Provide the steps to consistently reproduce the issue. If possible, record a screen video
-        demonstrating the problem using QuickTime.app.
+        Provide the steps to consistently reproduce the issue. Use sample text in an empty document.
       placeholder: |
         1. Navigate to …
         2. Click on …

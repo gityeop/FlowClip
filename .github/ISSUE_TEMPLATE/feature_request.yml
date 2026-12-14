@@ -9,7 +9,7 @@ body:
       options:
         - label: Check that there isn't already a similar feature request to avoid creating a duplicate.
           required: false
-        - label: I have seen the [FAQ](https://github.com/p0deje/Maccy?tab=readme-ov-file#faq).
+        - label: I have removed private clipboard content from this report and any attachments.
           required: false
   - type: textarea
     attributes:

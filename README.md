@@ -1,33 +1,41 @@
 # FlowClip
- 
-[![Downloads](https://img.shields.io/github/downloads/gityeop/FlowClip/total.svg)](https://github.com/gityeop/FlowClip/releases/latest)
-[![Version](https://img.shields.io/github/v/release/gityeop/FlowClip)](https://github.com/gityeop/FlowClip/releases/latest)
- 
-<img align="left" width="128" height="128" src="docs/icon_readme.png" alt="FlowClip Icon">
 
-**FlowClip** allows you to keep the existing powerful features of Maccy while leveraging the new **Queue Clipboard** capability. With FlowClip, you can easily perform batch operations.
+[![Release](https://img.shields.io/github/v/release/gityeop/FlowClip)](https://github.com/gityeop/FlowClip/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/gityeop/FlowClip/total)](https://github.com/gityeop/FlowClip/releases)
+[![License](https://img.shields.io/github/license/gityeop/FlowClip)](LICENSE)
 
-FlowClip is a fork of [Maccy](https://maccy.app), keeping it lightweight, fast, and open-source.
+<img align="left" width="96" height="96" src="docs/icon_readme.png" alt="">
+
+**FlowClip** is a clipboard manager for macOS 14 and later. Copy several items, then paste them one at a time into a form or join them into a single block of text.
+
+[Roadmap](https://github.com/gityeop/FlowClip/issues/6) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 <br clear="left"/>
 
-## ✨ Key Features
+## From history to a queue
 
-### 🚀 Queue Clipboard (New!)
-Copy multiple items one after another and paste them sequentially or all at once.
+FlowClip is a fork of [Maccy](https://github.com/p0deje/Maccy). The history stores what you copied. The queue controls what gets pasted next.
 
-- **Batch Copy**: Copy text or images multiple times to build a queue.
-- **Sequential Paste**: Paste items in the order they were queued (FIFO).
-- **Custom Separators**: When pasting all items, choose to separate them with a space, new line, comma, or any custom character.
-- **Visual Queue**: View and manage your queued items in a dedicated floating window.
+| Task | History inherited from Maccy | FlowClip queue |
+| --- | --- | --- |
+| Reuse a snippet | Search with ⇧⌘C and select an item | Queue several items for repeated pastes |
+| Fill a form | Pick a value from history for each field | Choose oldest or newest first, then paste once per field |
+| Collect a list | Retrieve individual entries | Join text with a newline, a comma or a custom separator |
 
-> [!IMPORTANT]
-> **To use Queue Clipboard:** You must grant **Accessibility permissions** to FlowClip in System Settings. Please **restart the app** after granting permission.
+## Try it with two fields
 
-### Core Features (inherited from Maccy)
-- Lightweight & Fast
-- Keyboard-first navigation
-- Secure & Private
-- Native UI (macOS standard)
+Grant FlowClip Accessibility access in System Settings → Privacy & Security, then restart the app. Use a blank document for this example.
+
+1. Open the queue with **⌥⇧V**. Start with an empty queue.
+2. Copy `Seoul` and then `Busan` separately with **⌘C**.
+3. Press **⌘V** twice, moving to a new line between pastes. The default order is newest first, so you get `Busan` then `Seoul`. Choose oldest first to follow the original copy order.
+
+For a list, assign a shortcut to paste all items in Settings and choose a separator. **⌥⇧Delete** clears the queue.
+
+## Recent changes
+
+- [1.0.26](https://github.com/gityeop/FlowClip/releases/tag/v1.0.26) added a preview beside the history list. [1.0.27](https://github.com/gityeop/FlowClip/releases/tag/v1.0.27) compacted its footer.
+- [1.0.25](https://github.com/gityeop/FlowClip/releases/tag/v1.0.25) keeps clipboard history visible when many items are pinned.
 
 ## Install
 
@@ -40,24 +48,13 @@ brew tap gityeop/flowclip
 brew install --cask flowclip
 ```
 
-## Usage
+## History shortcuts
 
-1. **General**: <kbd>SHIFT (⇧)</kbd> + <kbd>COMMAND (⌘)</kbd> + <kbd>C</kbd> to popup FlowClip.
-2. **Queue Mode**: 
-   - Toggle Queue Window: <kbd>OPTION (⌥)</kbd> + <kbd>SHIFT (⇧)</kbd> + <kbd>V</kbd>
-   - Copy items normally using <kbd>COMMAND (⌘)</kbd> + <kbd>C</kbd> while Queue Mode is active.
-   - Use the Queue Window to manage or clear items.
-   
-3. **Select & Paste**:
-   - Type to search.
-   - <kbd>ENTER</kbd> to copy.
-   - <kbd>OPTION (⌥)</kbd> + <kbd>ENTER</kbd> to paste.
-
-For advanced usage and configuration, please refer to the application preferences.
+Open history with **⇧⌘C**, then type to search. With the default shortcuts, Return copies the selection and Option–Return pastes it. Check Settings if you have changed the default action.
 
 ## License
 
-MIT License.
+[MIT License](LICENSE).
 
 Based on [Maccy](https://github.com/p0deje/Maccy) by Alex Rodionov.
 Copyright (c) 2026 Sang Yeop Lim (FlowClip)
