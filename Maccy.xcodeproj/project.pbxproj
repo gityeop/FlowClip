@@ -131,6 +131,10 @@
 		DAFE2DDA268A521B00990986 /* String+Shortened.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFE2DD9268A521A00990986 /* String+Shortened.swift */; };
 		DAFE2DE9268A9B1B00990986 /* HistoryItemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFE2DE8268A9B1B00990986 /* HistoryItemTests.swift */; };
 		DAFEF0B8249D7DEE006029E8 /* KeyboardShortcuts.Name+Shortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFEF0B7249D7DEE006029E8 /* KeyboardShortcuts.Name+Shortcuts.swift */; };
+		440D7D63ACEAA93DD9898B9B /* QueueClipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC9601AB39DD43352071FA6 /* QueueClipboard.swift */; };
+		3344045C821CA4B3EA5644B5 /* QueueTextSplitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDD4B187F1A2EB9C9E45B3D1 /* QueueTextSplitter.swift */; };
+		A33B2638D0709A6C868B020B /* QueueClipboardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8A693A85D1F2E424A08AD86 /* QueueClipboardManager.swift */; };
+		81A58E2EA5C0B3E025CD0D3F /* QueueContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87AC7274BBB413A603E85128 /* QueueContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -526,6 +530,10 @@
 		DAFE2DD9268A521A00990986 /* String+Shortened.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Shortened.swift"; sourceTree = "<group>"; };
 		DAFE2DE8268A9B1B00990986 /* HistoryItemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryItemTests.swift; sourceTree = "<group>"; };
 		DAFEF0B7249D7DEE006029E8 /* KeyboardShortcuts.Name+Shortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "KeyboardShortcuts.Name+Shortcuts.swift"; sourceTree = "<group>"; };
+		9AC9601AB39DD43352071FA6 /* QueueClipboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueClipboard.swift; sourceTree = "<group>"; };
+		CDD4B187F1A2EB9C9E45B3D1 /* QueueTextSplitter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueTextSplitter.swift; sourceTree = "<group>"; };
+		E8A693A85D1F2E424A08AD86 /* QueueClipboardManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueClipboardManager.swift; sourceTree = "<group>"; };
+		87AC7274BBB413A603E85128 /* QueueContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueContentView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -615,6 +623,17 @@
 				DA0EE7B8204657830025FC60 /* MaccyUITests.swift */,
 			);
 			path = MaccyUITests;
+			sourceTree = "<group>";
+		};
+		DBA0EE75243ACA7704772BE2 /* Queue */ = {
+			isa = PBXGroup;
+			children = (
+				9AC9601AB39DD43352071FA6 /* QueueClipboard.swift */,
+				CDD4B187F1A2EB9C9E45B3D1 /* QueueTextSplitter.swift */,
+				E8A693A85D1F2E424A08AD86 /* QueueClipboardManager.swift */,
+				87AC7274BBB413A603E85128 /* QueueContentView.swift */,
+			);
+			path = Queue;
 			sourceTree = "<group>";
 		};
 		DA181178247D150B00066D55 /* Settings */ = {
@@ -767,6 +786,7 @@
 				DA68F91F28BD819E007E2F25 /* Intents */,
 				DA05B50F2C234C1C006980FE /* Models */,
 				DA3BCB902C3EEC1000B01BC1 /* Observables */,
+				DBA0EE75243ACA7704772BE2 /* Queue */,
 				DA181178247D150B00066D55 /* Settings */,
 				DA21AD3C249E85BD003E7C98 /* Sounds */,
 				DA19690C2C3EEF9300258481 /* Views */,
@@ -1063,6 +1083,10 @@
 				DAA5ACCA2C1BEE8A00B58513 /* SoftwareUpdater.swift in Sources */,
 				DAA5ACB22C1B3F8800B58513 /* GeneralSettingsPane.swift in Sources */,
 				DA1969122C3F0DD200258481 /* HistoryItemView.swift in Sources */,
+				440D7D63ACEAA93DD9898B9B /* QueueClipboard.swift in Sources */,
+				3344045C821CA4B3EA5644B5 /* QueueTextSplitter.swift in Sources */,
+				A33B2638D0709A6C868B020B /* QueueClipboardManager.swift in Sources */,
+				81A58E2EA5C0B3E025CD0D3F /* QueueContentView.swift in Sources */,
 				3E9C1BB2396F90D9777CA0BA /* FlowClipStrings.swift in Sources */,
 				937C55E5CAF4F15E4B25D6AC /* ItemActions.swift in Sources */,
 				EDF9734A370131CA973AC3BD /* ActionPanelView.swift in Sources */,
