@@ -1,453 +1,211 @@
 import Defaults
 import SwiftUI
-import UniformTypeIdentifiers
-
-private struct QueueControlDividerMidpointsPreferenceKey: PreferenceKey {
-  static var defaultValue: [CGFloat] = []
-
-  static func reduce(value: inout [CGFloat], nextValue: () -> [CGFloat]) {
-    value.append(contentsOf: nextValue())
-  }
-}
 
 struct QueueContentView: View {
-  @State var queue = QueueClipboard.shared
-  @Default(.queueCyclePaste) var queueCyclePaste
-  @Default(.queuePasteLifo) var queuePasteLifo
-  @Default(.queueAutoSplitText) var queueAutoSplitText
-  @Default(.queueSeparator) var queueSeparator
-  @Default(.queueSeparatorPresets) var queueSeparatorPresets
-  @Default(.queueActiveSeparatorPresetIndex) var queueActiveSeparatorPresetIndex
-  @State private var isHoveringClose = false
-  @State private var draggingQueueItemID: UUID?
+  static let coordinateSpace = "queue-window"
 
-  private func toggleCyclePaste() {
-    queueCyclePaste.toggle()
-    NSSound.playMorseFeedback()
-  }
+  let model: QueueWindowModel
+  let onHeightChange: (CGFloat) -> Void
 
-  private func togglePasteOrder() {
-    queuePasteLifo.toggle()
-    NSSound.playMorseFeedback()
-  }
+  @State private var queue = QueueClipboard.shared
+  // Read here so the window redraws when any of them changes.
+  @Default(.queuePasteLifo) private var newestFirst
+  @Default(.queueCyclePaste) private var repeats
+  @Default(.queueSeparator) private var separator
+  @Default(.customQueueSeparator) private var customSeparator
 
-  private func toggleAutoSplitText() {
-    queueAutoSplitText.toggle()
-    NSSound.playMorseFeedback()
-  }
+  @Environment(\.colorScheme) private var colorScheme
+  @Environment(\.colorSchemeContrast) private var contrast
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-  private func cycleSeparatorPreset() {
-    queueActiveSeparatorPresetIndex = QueueSeparator.cycleCurrentPreset()
-    NSSound.playMorseFeedback()
-  }
-
-  private var separatorPresetPreview: String {
-    QueueSeparator.currentPresetPreview()
+  private var palette: QueuePalette {
+    QueuePalette(isDark: colorScheme == .dark, hasIncreasedContrast: contrast == .increased)
   }
 
   var body: some View {
-    ZStack {
-      VStack(alignment: .leading, spacing: 0) {
-        // Header
-        ZStack {
-          QueueWindowDragHandleView()
-            .frame(maxWidth: .infinity)
-            .frame(height: 22)
+    GeometryReader { proxy in
+      content(width: proxy.size.width)
+    }
+    .background(QueueWindowBackground(palette: palette))
+    .coordinateSpace(name: Self.coordinateSpace)
+  }
 
-          Text("Queue Clipboard")
-            .font(.system(size: 13, weight: .semibold))
-            .frame(maxWidth: .infinity, alignment: .center)
-            .allowsHitTesting(false)
-            
-          HStack {
-            Button(action: { AppState.shared.appDelegate?.queuePanel.close() }) {
-              Image(systemName: isHoveringClose ? "xmark.circle.fill" : "circle.fill")
-                .font(.system(size: 14))
-                .foregroundColor(.red)
-            }
-            .buttonStyle(.plain)
-            .onHover { inside in
-              isHoveringClose = inside
-              if inside {
-                NSCursor.pointingHand.push()
-              } else {
-                NSCursor.pop()
-              }
-            }
-            
-            Spacer()
-          }
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .background(Color(NSColor.windowBackgroundColor).opacity(0.5))
+  private var arrangement: QueueArrangement {
+    _ = (newestFirst, repeats, separator, customSeparator)
+    return queue.arrangement
+  }
 
-        // List
-        if queue.items.isEmpty {
-          Spacer()
-          Text("Empty Queue")
-            .foregroundColor(.secondary)
-            .font(.system(size: 12))
-            .frame(maxWidth: .infinity, alignment: .center)
-          Spacer()
-        } else {
-          ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0) {
-              ForEach(queue.items) { queueItem in
-                QueueItemView(queueItem: queueItem)
-                  .onDrag {
-                    draggingQueueItemID = queueItem.id
-                    return NSItemProvider(object: queueItem.id.uuidString as NSString)
-                  }
-                  .onDrop(
-                    of: [UTType.text],
-                    delegate: QueueItemReorderDropDelegate(
-                      targetItemID: queueItem.id,
-                      queue: queue,
-                      draggingQueueItemID: $draggingQueueItemID
-                    )
-                  )
-              }
+  private func content(width: CGFloat) -> some View {
+    let arrangement = arrangement
+    let shown = model.shown(arrangement)
+    let flow = QueueFlow(shown, width: width, maximumHeight: model.maximumHeight)
+    let isPreview = shown != arrangement
+    // Never shrink away from a pointer that is still removing pieces.
+    let heldHeight = model.hold.map { QueueWindowModel.removeButtonFrame($0.removeButton).maxY } ?? 0
 
-              Color.clear
-                .frame(height: 16)
-                .onDrop(
-                  of: [UTType.text],
-                  delegate: QueueReorderToEndDropDelegate(
-                    queue: queue,
-                    draggingQueueItemID: $draggingQueueItemID
-                  )
-                )
-            }
-            .padding(.bottom, 60)
-          }
-          .scrollIndicators(.hidden)
-        }
+    return ZStack(alignment: .topLeading) {
+      QueueHeaderView(model: model, palette: palette)
+        .frame(height: QueueFlow.headerHeight)
+
+      QueuePiecesView(
+        flow: flow,
+        arrangement: shown,
+        model: model,
+        palette: palette
+      )
+      .frame(height: flow.viewportHeight)
+      .offset(y: QueueFlow.headerHeight)
+      .opacity(isPreview ? 0.62 : 1)
+      .animation(.linear(duration: 0.18), value: isPreview)
+
+      if flow.hasFooter, let ghost = flow.ghost, let returning = shown.returning {
+        QueueGhostView(item: returning, size: ghost.size, palette: palette)
+          .offset(x: ghost.minX, y: ghost.minY)
+          .opacity(isPreview ? 0.62 : 1)
+          .transition(.opacity.animation(.linear(duration: 0.2)))
+          .accessibilityHidden(true)
       }
-      
-      // Floating Controls (Bottom)
-      VStack {
-        Spacer()
-        HStack {
-          // Left Group: Cycle + LIFO/FIFO
-          HStack(spacing: 12) {
-            Button(action: toggleCyclePaste) {
-              Image(systemName: "arrow.triangle.2.circlepath")
-                .font(.system(size: 14))
-                .foregroundColor(queueCyclePaste ? .accentColor : .primary)
-            }
-            .buttonStyle(.plain)
-            .help("Cycle Paste")
 
-            Divider()
-              .frame(height: 12)
-              .background {
-                GeometryReader { proxy in
-                  Color.clear.preference(
-                    key: QueueControlDividerMidpointsPreferenceKey.self,
-                    value: [proxy.frame(in: .named("queue-control-space")).midX]
-                  )
-                }
-              }
+      pasteAllButton(isEnabled: !arrangement.bulk.isEmpty)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
 
-            Button(action: toggleAutoSplitText) {
-              Image(systemName: "list.bullet.indent")
-                .font(.system(size: 14))
-                .foregroundColor(queueAutoSplitText ? .accentColor : .primary)
-            }
-            .buttonStyle(.plain)
-            .help("Auto-Split Queue Items")
-
-            Divider()
-              .frame(height: 12)
-              .background {
-                GeometryReader { proxy in
-                  Color.clear.preference(
-                    key: QueueControlDividerMidpointsPreferenceKey.self,
-                    value: [proxy.frame(in: .named("queue-control-space")).midX]
-                  )
-                }
-              }
-
-            Button(action: togglePasteOrder) {
-              Text(queuePasteLifo ? "LIFO" : "FIFO")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundColor(.accentColor)
-            }
-            .buttonStyle(.plain)
-            .frame(width: 30) // Fixed width to prevent jitter
-            .help("Toggle Paste Order")
-
-            Divider()
-              .frame(height: 12)
-              .background {
-                GeometryReader { proxy in
-                  Color.clear.preference(
-                    key: QueueControlDividerMidpointsPreferenceKey.self,
-                    value: [proxy.frame(in: .named("queue-control-space")).midX]
-                  )
-                }
-              }
-
-            Button(action: cycleSeparatorPreset) {
-              Text(separatorPresetPreview)
-                .font(.system(size: 10, weight: .semibold, design: .monospaced))
-                .lineLimit(1)
-                .minimumScaleFactor(0.85)
-                .foregroundColor(.accentColor)
-            }
-            .buttonStyle(.plain)
-            .frame(width: 42)
-            .help("Cycle Separator Preset")
-          }
-          .padding(.horizontal, 12)
-          .padding(.vertical, 8)
-          .coordinateSpace(name: "queue-control-space")
-          .background(.regularMaterial, in: Capsule())
-          .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 2)
-          .overlayPreferenceValue(QueueControlDividerMidpointsPreferenceKey.self) { points in
-            GeometryReader { proxy in
-              let sortedPoints = points.sorted()
-              let firstDividerX = sortedPoints.first ?? proxy.size.width / 4
-              let secondDividerX = sortedPoints.count > 1 ? sortedPoints[1] : proxy.size.width / 2
-              let thirdDividerX = sortedPoints.count > 2 ? sortedPoints[2] : proxy.size.width * 3 / 4
-
-              HStack(spacing: 0) {
-                Color.clear
-                  .frame(width: max(0, firstDividerX))
-                  .contentShape(Rectangle())
-                  .onTapGesture(perform: toggleCyclePaste)
-
-                Color.clear
-                  .frame(width: max(0, secondDividerX - firstDividerX))
-                  .contentShape(Rectangle())
-                  .onTapGesture(perform: toggleAutoSplitText)
-
-                Color.clear
-                  .frame(width: max(0, thirdDividerX - secondDividerX))
-                  .contentShape(Rectangle())
-                  .onTapGesture(perform: togglePasteOrder)
-
-                Color.clear
-                  .frame(maxWidth: .infinity)
-                  .contentShape(Rectangle())
-                  .onTapGesture(perform: cycleSeparatorPreset)
-              }
-            }
-          }
-          .overlay(
-            Capsule()
-              .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
-          )
-          
-          Spacer()
-          
-          // Right Button: Clear
-          Button(action: {
-            queue.clear()
-            NSSound.playMorseFeedback()
-          }) {
-            Image(systemName: "trash")
-              .font(.system(size: 14))
-              .foregroundColor(.red.opacity(0.8))
-          }
-          .buttonStyle(.plain)
-          .padding(8)
-          .background(.regularMaterial, in: Circle())
-          .shadow(color: .black.opacity(0.1), radius: 4, x: 0, y: 2)
-          .overlay(
-            Circle()
-              .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
-          )
-          .help("Clear Queue")
+      if let center = model.removeButtonCenter(in: flow), let hovered = model.hoveredItem {
+        QueueRemoveButton(center: center, palette: palette) {
+          remove(hovered, from: flow)
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
       }
     }
-    .frame(minWidth: 260, minHeight: 360)
-    .background(
-      ZStack {
-        VisualEffectView()
+    .frame(width: width, alignment: .topLeading)
+    .frame(maxHeight: .infinity, alignment: .top)
+    .background {
+      QueuePointerTracker { point in
+        model.pointerMoved(to: point, in: flow)
       }
-      .ignoresSafeArea()
-    )
-    .clipShape(RoundedRectangle(cornerRadius: 12))
-  }
-}
-
-private struct QueueWindowDragHandleView: NSViewRepresentable {
-  func makeNSView(context: Context) -> QueueWindowDragHandleNSView {
-    QueueWindowDragHandleNSView()
+    }
+    .onChange(of: max(flow.windowHeight, heldHeight), initial: true) { _, height in
+      onHeightChange(height)
+    }
   }
 
-  func updateNSView(_ nsView: QueueWindowDragHandleNSView, context: Context) {}
-}
-
-private final class QueueWindowDragHandleNSView: NSView {
-  override func mouseDown(with event: NSEvent) {
-    window?.performDrag(with: event)
+  private func pasteAllButton(isEnabled: Bool) -> some View {
+    Button {
+      QueueClipboardManager.shared.pasteAll()
+      model.pressed(.pasteAll)
+    } label: {
+      QueueGlyph(kind: .pasteAll)
+        .foregroundStyle(model.previewedControl == .pasteAll && isEnabled ? palette.next : palette.secondary)
+        .frame(width: QueueFlow.pasteAllSize, height: QueueFlow.pasteAllSize)
+        .background {
+          Circle()
+            .fill(palette.piece)
+            .shadow(color: palette.isDark ? .clear : palette.pieceShadow, radius: 1.25, y: 1)
+            .overlay(Circle().strokeBorder(palette.pieceEdge, lineWidth: 0.5))
+        }
+        .contentShape(Circle())
+    }
+    .buttonStyle(QueuePressStyle())
+    .queueControl(.pasteAll, name: FlowClipStrings.queuePasteAll, model: model)
+    .disabled(!isEnabled)
+    .opacity(isEnabled ? 1 : 0.45)
+    .padding(.trailing, QueueFlow.pasteAllInset.width)
+    .padding(.bottom, QueueFlow.pasteAllInset.height)
   }
-}
 
-private struct QueueItemReorderDropDelegate: DropDelegate {
-  let targetItemID: UUID
-  let queue: QueueClipboard
-  @Binding var draggingQueueItemID: UUID?
-
-  func validateDrop(info: DropInfo) -> Bool {
-    draggingQueueItemID != nil
-  }
-
-  func dropEntered(info: DropInfo) {
-    guard let draggingQueueItemID else {
+  private func remove(_ id: UUID, from flow: QueueFlow) {
+    if NSEvent.modifierFlags.contains(.option) {
+      queue.clearWithUndo()
       return
     }
-
-    queue.move(itemWithID: draggingQueueItemID, beforeItemWithID: targetItemID)
-  }
-
-  func dropUpdated(info: DropInfo) -> DropProposal? {
-    DropProposal(operation: .move)
-  }
-
-  func performDrop(info: DropInfo) -> Bool {
-    draggingQueueItemID = nil
-    return true
+    model.removed(id, from: flow)
+    queue.removeWithUndo(id: id)
   }
 }
 
-private struct QueueReorderToEndDropDelegate: DropDelegate {
-  let queue: QueueClipboard
-  @Binding var draggingQueueItemID: UUID?
+private struct QueueRemoveButton: View {
+  let center: CGPoint
+  let palette: QueuePalette
+  let action: () -> Void
 
-  func validateDrop(info: DropInfo) -> Bool {
-    draggingQueueItemID != nil
-  }
-
-  func dropEntered(info: DropInfo) {
-    guard let draggingQueueItemID else {
-      return
-    }
-
-    queue.moveToEnd(itemWithID: draggingQueueItemID)
-  }
-
-  func dropUpdated(info: DropInfo) -> DropProposal? {
-    DropProposal(operation: .move)
-  }
-
-  func performDrop(info: DropInfo) -> Bool {
-    draggingQueueItemID = nil
-    return true
-  }
-}
-
-struct QueueItemView: View {
-  let queueItem: QueueClipboard.QueueItem
-  @State private var isHovering = false
-  @State private var thumbnailImage: NSImage?
-
-  private static let thumbnailSize = NSSize(width: 80, height: 45)
+  @State private var isVisible = false
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
-    ZStack(alignment: .trailing) {
-      HStack(alignment: .top, spacing: 10) {
-        VStack(alignment: .leading, spacing: 2) {
-          if let image = thumbnailImage {
-            Image(nsImage: image)
-              .resizable()
-              .aspectRatio(contentMode: .fit)
-              .frame(width: Self.thumbnailSize.width, height: Self.thumbnailSize.height)
-              .cornerRadius(4)
-          } else if queueItem.item.hasImageData {
-            ProgressView()
-              .frame(width: Self.thumbnailSize.width, height: Self.thumbnailSize.height)
-          }
-          Text(queueItem.item.title)
-            .font(.system(size: 12, weight: .medium))
-            .lineLimit(2)
-            .multilineTextAlignment(.leading)
+    let frame = QueueWindowModel.removeButtonFrame(center)
+
+    Button(action: action) {
+      Circle()
+        .fill(palette.badge)
+        .shadow(color: .black.opacity(0.22), radius: 2, y: 1)
+        .overlay {
+          QueueGlyph(kind: .remove, size: 8, lineWidth: 2.4)
+            .foregroundStyle(palette.badgeInk)
         }
-        Spacer()
-      }
-      .padding(.horizontal, 10)
-      .padding(.vertical, 8)
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .background(isHovering ? Color.primary.opacity(0.08) : Color.clear)
-      .contentShape(Rectangle())
-      .onTapGesture {
-        // 1. Ensure focus goes back to the previous app
-        NSApp.deactivate()
-        
-        // 2. Prepare for internal paste bypass
-        QueueClipboardManager.shared.isInternalPaste = true
-        
-        // 3. Copy the item
-        Clipboard.shared.copy(queueItem.item, removeFormatting: Defaults[.removeFormattingByDefault])
-        
-        // 4. Paste with a slight delay to allow focus switch
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-          Clipboard.shared.paste()
-        }
-      }
-      
-      if isHovering {
-        Button(action: {
-          QueueClipboard.shared.remove(id: queueItem.id)
-        }) {
-          Image(systemName: "xmark")
-            .foregroundColor(.secondary)
-            .font(.system(size: 9, weight: .bold))
-        }
-        .buttonStyle(.plain)
-        .transition(.opacity)
-        .padding(.trailing, 10)
+        .frame(width: QueueWindowModel.removeButtonSize, height: QueueWindowModel.removeButtonSize)
+        .offset(x: center.x - frame.midX)
+        .frame(width: frame.width, height: frame.height)
+        .contentShape(Rectangle())
+    }
+    .buttonStyle(QueueRemoveStyle())
+    .help(FlowClipStrings.queueRemove)
+    .opacity(isVisible ? 1 : 0)
+    .scaleEffect(isVisible || reduceMotion ? 1 : 0.55)
+    .offset(x: frame.minX, y: frame.minY)
+    .onAppear {
+      withAnimation(QueueMotion.spring(reduceMotion).speed(1.6)) {
+        isVisible = true
       }
     }
-    .opacity(queueItem.isPasted ? 0.3 : 1.0)
-    .onHover { hovering in
-      withAnimation(.easeInOut(duration: 0.1)) {
-        isHovering = hovering
-      }
-    }
-    .task(id: queueItem.id) {
-      await generateThumbnailIfNeeded()
-    }
-    .onDisappear {
-      thumbnailImage?.recache()
-      thumbnailImage = nil
-    }
+    // Every piece offers the same action to VoiceOver.
+    .accessibilityHidden(true)
+  }
+}
+
+private struct QueueRemoveStyle: ButtonStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .scaleEffect(configuration.isPressed ? 0.86 : 1)
+      .animation(.linear(duration: 0.05), value: configuration.isPressed)
+  }
+}
+
+// Follows the pointer whether or not FlowClip is the active app, which SwiftUI's hover doesn't promise.
+private struct QueuePointerTracker: NSViewRepresentable {
+  let onMove: (CGPoint?) -> Void
+
+  func makeNSView(context: Context) -> TrackingView {
+    TrackingView()
   }
 
-  @MainActor
-  private func generateThumbnailIfNeeded() async {
-    guard thumbnailImage == nil, queueItem.item.hasImageData else {
-      return
+  func updateNSView(_ view: TrackingView, context: Context) {
+    view.onMove = onMove
+  }
+
+  final class TrackingView: NSView {
+    var onMove: ((CGPoint?) -> Void)?
+
+    override var isFlipped: Bool { true }
+
+    // One area for good: it follows the view's size, and replacing it would report the pointer as gone.
+    override init(frame: NSRect) {
+      super.init(frame: frame)
+      addTrackingArea(NSTrackingArea(
+        rect: .zero,
+        options: [.activeAlways, .mouseMoved, .mouseEnteredAndExited, .inVisibleRect],
+        owner: self
+      ))
     }
 
-    let item = queueItem.item
-    let thumbnailImage: NSImage?
-    if let imageSourceURL = item.imageSourceURL {
-      thumbnailImage = await Task.detached(priority: .utility) {
-        autoreleasepool {
-          NSImage.downsampled(contentsOf: imageSourceURL, to: Self.thumbnailSize)
-        }
-      }.value
-    } else if let imageData = item.imageData {
-      thumbnailImage = await Task.detached(priority: .utility) {
-        autoreleasepool {
-          NSImage.downsampled(data: imageData, to: Self.thumbnailSize)
-        }
-      }.value
-    } else {
-      thumbnailImage = nil
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+      fatalError("init(coder:) is not supported")
     }
 
-    guard !Task.isCancelled else {
-      return
-    }
+    override func mouseEntered(with event: NSEvent) { move(event) }
+    override func mouseMoved(with event: NSEvent) { move(event) }
+    override func mouseExited(with event: NSEvent) { onMove?(nil) }
 
-    self.thumbnailImage = thumbnailImage
+    private func move(_ event: NSEvent) {
+      onMove?(convert(event.locationInWindow, from: nil))
+    }
   }
 }

@@ -5,7 +5,7 @@ import SwiftUI
 
 class AppDelegate: NSObject, NSApplicationDelegate {
   var panel: FloatingPanel<ContentView>!
-  var queuePanel: FloatingPanel<QueueContentView>!
+  var queuePanel: QueuePanel!
 
   @objc
   private lazy var statusItem: NSStatusItem = {
@@ -118,44 +118,22 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     panel.isMovableByWindowBackground = false
     panel.extraWidthProvider = { Defaults[.showPreviewPanel] ? Popup.previewColumnWidth : 0 }
 
-    queuePanel = FloatingPanel(
-      contentRect: NSRect(origin: .zero, size: Defaults[.queueWindowSize]),
-      identifier: (Bundle.main.bundleIdentifier ?? "org.p0deje.Maccy") + ".queue",
-      statusBarButton: statusItem.button,
-      sizePersistenceKey: .queueWindowSize,
-      positionPersistenceKey: .queueWindowPosition,
-      onClose: {
-        QueueClipboard.shared.isModeActive = false
-        QueueClipboardManager.shared.stopMonitoring()
-      }
-    ) {
-      QueueContentView()
+    queuePanel = QueuePanel(statusBarButton: statusItem.button) {
+      QueueClipboard.shared.isModeActive = false
+      QueueClipboardManager.shared.stopMonitoring()
     }
-    queuePanel.level = NSWindow.Level.floating // Ensure it's always on top
-    queuePanel.isMovableByWindowBackground = false
-    queuePanel.isMovableExternally = true
-    queuePanel.closeOnResignKey = false // Keep open when focus is lost
-    queuePanel.hidesOnDeactivate = false
 
     KeyboardShortcuts.onKeyDown(for: .queue) { [weak self] in
       self?.toggleQueue()
     }
     
     KeyboardShortcuts.onKeyDown(for: .queueClear) {
-      QueueClipboard.shared.clear()
+      QueueClipboard.shared.clearWithUndo()
       NSSound.playMorseFeedback()
     }
-    
+
     KeyboardShortcuts.onKeyDown(for: .queuePasteAll) {
-       guard !QueueClipboard.shared.items.isEmpty else { return }
-       
-       let separator = Defaults[.queueSeparator].value ?? ""
-       let itemsToPaste = Defaults[.queuePasteLifo] ? QueueClipboard.shared.items.reversed() : QueueClipboard.shared.items
-       let itemsText = itemsToPaste.compactMap { $0.item.previewableText }.joined(separator: separator) + separator
-       
-       QueueClipboardManager.shared.isInternalPaste = true
-       Clipboard.shared.copy(itemsText, fromMaccy: true)
-       Clipboard.shared.paste()
+      QueueClipboardManager.shared.pasteAll()
     }
 
     KeyboardShortcuts.onKeyDown(for: .queueToggleSplit) {
@@ -164,7 +142,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     KeyboardShortcuts.onKeyDown(for: .queueTogglePasteOrder) {
-      Defaults[.queuePasteLifo].toggle()
+      QueueClipboard.shared.reverseOrder()
       NSSound.playMorseFeedback()
     }
 
@@ -206,7 +184,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     } else {
       QueueClipboard.shared.isModeActive = true
       QueueClipboardManager.shared.startMonitoring()
-      queuePanel.open(height: Defaults[.queueWindowSize].height, at: Defaults[.queuePopupPosition], makeKey: false)
+      queuePanel.open(at: Defaults[.queuePopupPosition])
     }
   }
 
@@ -220,12 +198,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   func applicationWillTerminate(_ notification: Notification) {
+    QueueClipboard.shared.discardRemovals()
     if Defaults[.clearOnQuit] {
       AppState.shared.history.clear()
     }
   }
 
   private func migrateUserDefaults() {
+    let isExistingInstall = Defaults[.migrations]["2024-07-01-version-2"] == true
+
     if Defaults[.migrations]["2024-07-01-version-2"] != true {
       // Start 2.x from scratch.
       Defaults.reset(.migrations)
@@ -240,6 +221,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
       Defaults[.migrations]["2024-07-01-version-2"] = true
     }
+
+    QueueDefaultsMigration.run(isExistingInstall: isExistingInstall)
 
     if Defaults[.migrations]["2026-02-23-queue-separator-presets"] != true {
       var presets = QueueSeparator.normalizedPresetSlots(Defaults[.queueSeparatorPresets])

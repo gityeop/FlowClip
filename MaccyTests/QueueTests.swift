@@ -1,0 +1,445 @@
+import AppKit
+import Defaults
+import XCTest
+@testable import FlowClip
+
+class QueueTestCase: XCTestCase {
+  private let saved: [() -> Void] = {
+    func keep<Value>(_ key: Defaults.Key<Value>) -> () -> Void {
+      let value = Defaults[key]
+      return { Defaults[key] = value }
+    }
+    return [
+      keep(.queuePasteLifo), keep(.queueCyclePaste), keep(.queueSeparator), keep(.customQueueSeparator),
+      keep(.queueCommaHasSpace), keep(.queueSeparatorPresets), keep(.queueSeparatorPresetModes),
+      keep(.queueActiveSeparatorPresetIndex), keep(.queueWindowSize), keep(.migrations)
+    ]
+  }()
+
+  let queue = QueueClipboard()
+  let app: pid_t = 100
+
+  override func setUp() {
+    super.setUp()
+    Defaults[.queuePasteLifo] = false
+    Defaults[.queueCyclePaste] = false
+    Defaults[.queueCommaHasSpace] = true
+    use(", ")
+  }
+
+  override func tearDown() {
+    queue.clear()
+    saved.forEach { $0() }
+    super.tearDown()
+  }
+
+  func use(_ separator: String) {
+    Defaults[.queueSeparator] = .custom
+    Defaults[.customQueueSeparator] = separator
+  }
+
+  func text(_ value: String) -> HistoryItem {
+    HistoryItem(contents: [
+      HistoryItemContent(type: NSPasteboard.PasteboardType.string.rawValue, value: Data(value.utf8))
+    ])
+  }
+
+  func image(bytes: Int = 8) -> HistoryItem {
+    HistoryItem(contents: [
+      HistoryItemContent(type: NSPasteboard.PasteboardType.tiff.rawValue, value: Data(repeating: 1, count: bytes))
+    ])
+  }
+
+  func add(_ values: String...) {
+    values.forEach { queue.add(text($0)) }
+  }
+
+  func id(_ value: String) -> UUID {
+    queue.items.first { $0.content.text == value }!.id
+  }
+
+  var order: [String] { queue.items.map { $0.content.kind == .image ? "image" : $0.content.text } }
+  var waiting: [String] { queue.items.filter { !$0.isPasted }.map(\.content.text) }
+
+  // Presses ⌘V and returns everything that lands in the document.
+  @discardableResult
+  func paste(in app: pid_t? = nil) -> String? {
+    queue.takeNext(for: app ?? self.app).map { paste in
+      (paste.leadingSeparator ?? "") + (paste.item.text ?? "") + (paste.trailingSeparator ?? "")
+    }
+  }
+}
+
+final class QueueTests: QueueTestCase {
+  // MARK: - Order
+
+  func testPastesInCopyOrder() {
+    add("a", "b", "c")
+
+    XCTAssertEqual([paste(), paste(), paste(), paste()], ["a, ", "b, ", "c", nil])
+    XCTAssertEqual(queue.refusals, 1)
+  }
+
+  func testNewestFirstPutsNewItemsInFrontOfWaitingOnes() {
+    Defaults[.queuePasteLifo] = true
+    add("a", "b", "c")
+    XCTAssertEqual(order, ["c", "b", "a"])
+
+    paste()
+    add("d")
+
+    XCTAssertEqual(order, ["c", "d", "b", "a"])
+    XCTAssertEqual(paste(), "d, ")
+  }
+
+  func testReverseOrderOnlyTouchesWaitingItems() {
+    add("a", "b", "c", "d")
+    paste()
+
+    queue.reverseOrder()
+
+    XCTAssertTrue(Defaults[.queuePasteLifo])
+    XCTAssertEqual(order, ["a", "d", "c", "b"])
+    XCTAssertEqual(paste(), "d, ")
+    queue.reverseOrder()
+    XCTAssertEqual(order, ["a", "d", "b", "c"])
+  }
+
+  func testReversingKeepsManualOrder() {
+    add("a", "b", "c")
+    queue.move(itemWithID: id("c"), beforeItemWithID: id("a"))
+    XCTAssertEqual(order, ["c", "a", "b"])
+
+    queue.reverseOrder()
+
+    XCTAssertEqual(order, ["b", "a", "c"])
+  }
+
+  func testMoveStaysAmongWaitingItems() {
+    add("a", "b", "c")
+    paste()
+
+    queue.move(itemWithID: id("c"), beforeItemWithID: id("a"))
+    queue.move(itemWithID: id("a"), beforeItemWithID: id("c"))
+    queue.moveToEnd(itemWithID: id("a"))
+    XCTAssertEqual(order, ["a", "b", "c"])
+
+    queue.moveToEnd(itemWithID: id("b"))
+    XCTAssertEqual(order, ["a", "c", "b"])
+  }
+
+  func testStartPastingContinuesFromThatItem() {
+    add("a", "b", "c")
+
+    queue.startPasting(from: id("b"))
+    XCTAssertEqual(waiting, ["b", "c"])
+
+    queue.startPasting(from: id("a"))
+    XCTAssertEqual(waiting, ["a", "b", "c"])
+  }
+
+  // MARK: - Separator
+
+  func testNoSeparatorPastesItemsOnly() {
+    Defaults[.queueSeparator] = .none
+    add("a", "b")
+
+    XCTAssertEqual([paste(), paste()], ["a", "b"])
+  }
+
+  func testItemAddedAfterTheLastPasteIsStillSeparated() {
+    add("a")
+    XCTAssertEqual(paste(), "a")
+
+    add("b", "c")
+
+    XCTAssertEqual([paste(), paste()], [", b, ", "c"])
+  }
+
+  func testOwedSeparatorIsDroppedInAnotherApp() {
+    add("a")
+    paste()
+    add("b", "c")
+
+    XCTAssertEqual(paste(in: 200), "b, ")
+  }
+
+  func testOwedSeparatorIsDroppedOnceTheInsertionPointMoves() {
+    add("a")
+    paste()
+    queue.insertionPointMoved(in: 200)
+    XCTAssertTrue(queue.isSeparatorOwed)
+
+    queue.insertionPointMoved(in: app)
+    add("b")
+
+    XCTAssertEqual(paste(), "b")
+  }
+
+  func testOwedSeparatorIsDroppedWhenTheQueueIsCleared() {
+    add("a")
+    paste()
+    queue.clearWithUndo()
+    add("b")
+
+    XCTAssertEqual(paste(), "b")
+  }
+
+  func testOwedSeparatorIsDroppedWhenTheQueueCloses() {
+    queue.isModeActive = true
+    add("a")
+    paste()
+
+    queue.isModeActive = false
+    add("b")
+
+    XCTAssertEqual(paste(), "b")
+  }
+
+  func testChoiceFollowsTheTextThatIsPasted() {
+    let expected: [(String, QueueSeparatorChoice)] = [
+      (", ", .comma), (",", .comma), (" ", .space), ("\\t", .tab), ("\\n", .newline), ("", .none), (" / ", .custom)
+    ]
+    for (text, choice) in expected {
+      use(text)
+      XCTAssertEqual(QueueSeparatorChoice(QueueSeparator.currentValue), choice, text)
+      XCTAssertEqual(QueueSeparatorChoice.customValue != nil, choice == .custom, text)
+    }
+  }
+
+  func testChoosingBuiltInKeepsTheCustomSeparator() {
+    use(" / ")
+
+    QueueSeparatorChoice.tab.select()
+    XCTAssertEqual(QueueSeparator.currentValue, "\t")
+    XCTAssertEqual(QueueSeparatorChoice.customValue, " / ")
+
+    QueueSeparatorChoice.custom.select()
+    XCTAssertEqual(QueueSeparator.currentValue, " / ")
+  }
+
+  func testCommaTypedWithoutSpaceStaysWithoutSpace() {
+    use(",")
+    QueueSeparatorChoice.space.select()
+    QueueSeparatorChoice.comma.select()
+    XCTAssertEqual(QueueSeparator.currentValue, ",")
+
+    use("")
+    QueueSeparatorChoice.space.select()
+    QueueSeparatorChoice.comma.select()
+    XCTAssertEqual(QueueSeparator.currentValue, ", ")
+  }
+
+  func testTypingACustomSeparatorLeavesTheChoiceToTheWindow() {
+    Defaults[.queueSeparatorPresets] = QueueSeparator.defaultPresetSlots
+    Defaults[.queueSeparatorPresetModes] = QueueSeparator.defaultPresetModes
+    Defaults[.queueActiveSeparatorPresetIndex] = 0
+    Defaults[.queueSeparator] = .space
+
+    QueueSeparator.savePreset(" / ", at: 2)
+    XCTAssertEqual(QueueSeparator.currentValue, " ")
+    XCTAssertEqual(QueueSeparatorChoice.customValue, " / ")
+
+    QueueSeparator.offerPreset(at: 5)
+    XCTAssertEqual(QueueSeparatorChoice.customValue, " / ")
+
+    QueueSeparator.deletePreset(at: 2)
+    XCTAssertNil(QueueSeparatorChoice.customValue)
+    XCTAssertEqual(QueueSeparator.currentValue, " ")
+  }
+
+  func testPresetSavedAsBuiltInShowsItsText() {
+    Defaults[.queueSeparatorPresets] = QueueSeparator.defaultPresetSlots
+    Defaults[.queueSeparatorPresetModes] = [QueueSeparator.newline.rawValue] + QueueSeparator.defaultPresetModes.dropFirst()
+
+    XCTAssertEqual(QueueSeparator.presetText(at: 0), "\\n")
+  }
+
+  // MARK: - Repeat
+
+  func testRepeatStartsOverAndSeparatesEveryItem() {
+    Defaults[.queueCyclePaste] = true
+    add("a", "b")
+
+    XCTAssertEqual([paste(), paste(), paste()], ["a, ", "b, ", "a, "])
+    XCTAssertEqual(waiting, ["b"])
+    XCTAssertFalse(queue.isSeparatorOwed)
+  }
+
+  func testTurningRepeatOnAfterTheEndStartsOver() {
+    add("a", "b")
+    paste()
+    paste()
+    Defaults[.queueCyclePaste] = true
+
+    XCTAssertEqual(paste(), ", a, ")
+  }
+
+  func testRepeatWithNothingQueuedIsRefused() {
+    Defaults[.queueCyclePaste] = true
+
+    XCTAssertNil(paste())
+    XCTAssertNil(queue.takeAll(for: app))
+    XCTAssertEqual(queue.refusals, 2)
+  }
+
+  // MARK: - Paste all
+
+  func testPasteAllPastesOnlyWhatIsLeft() {
+    add("a", "b", "c")
+    paste()
+
+    XCTAssertEqual(queue.takeAll(for: app), "b, c")
+    XCTAssertEqual(waiting, [])
+    XCTAssertNil(queue.takeAll(for: app))
+  }
+
+  func testPasteAllLeavesImagesWaiting() {
+    add("a")
+    queue.add(image())
+    add("b")
+    XCTAssertEqual(queue.arrangement.bulk.map(\.content.text), ["a", "b"])
+
+    XCTAssertEqual(queue.takeAll(for: app), "a, b")
+
+    XCTAssertEqual(order, ["a", "b", "image"])
+    XCTAssertEqual(queue.pendingCount, 1)
+    XCTAssertNil(queue.takeAll(for: app))
+  }
+
+  func testPasteAllWithRepeatEndsWithSeparatorAndStartsOver() {
+    Defaults[.queueCyclePaste] = true
+    add("a", "b", "c")
+    paste()
+
+    XCTAssertEqual(queue.takeAll(for: app), "b, c, ")
+    XCTAssertEqual(waiting, ["a", "b", "c"])
+  }
+
+  func testPasteAllOwesASeparatorToo() {
+    add("a", "b")
+    XCTAssertEqual(queue.takeAll(for: app), "a, b")
+
+    add("c", "d")
+
+    XCTAssertEqual(queue.takeAll(for: app), ", c, d")
+  }
+
+  // MARK: - Removing
+
+  func testUndoPutsItemsBackWhereTheyWere() {
+    add("a", "b", "c", "d")
+    queue.removeWithUndo(id: id("b"))
+    queue.removeWithUndo(id: id("c"))
+    XCTAssertEqual(order, ["a", "d"])
+
+    queue.undoRemoval()
+    XCTAssertEqual(order, ["a", "c", "d"])
+    queue.undoRemoval()
+    XCTAssertEqual(order, ["a", "b", "c", "d"])
+    XCTAssertFalse(queue.canUndoRemoval)
+  }
+
+  func testUndoRestoresTheFirstItemAndAClearedQueue() {
+    add("a", "b", "c")
+    paste()
+    queue.removeWithUndo(id: id("b"))
+    queue.undoRemoval()
+    XCTAssertEqual(order, ["a", "b", "c"])
+
+    queue.clearWithUndo()
+    XCTAssertEqual(order, [])
+    queue.undoRemoval()
+
+    XCTAssertEqual(order, ["a", "b", "c"])
+    XCTAssertEqual(waiting, ["b", "c"])
+  }
+
+  func testUndoAfterReversingFindsTheMirroredPlace() {
+    add("a", "b", "c")
+    queue.removeWithUndo(id: id("b"))
+    queue.reverseOrder()
+
+    queue.undoRemoval()
+
+    XCTAssertEqual(order, ["c", "b", "a"])
+  }
+
+  func testUndoClearedQueueAfterReversing() {
+    add("a", "b", "c")
+    queue.clearWithUndo()
+    queue.reverseOrder()
+
+    queue.undoRemoval()
+
+    XCTAssertEqual(order, ["c", "b", "a"])
+  }
+
+  func testUndoKeepsPastedItemsInFront() {
+    add("a", "b", "c")
+    queue.removeWithUndo(id: id("a"))
+    paste()
+
+    queue.undoRemoval()
+
+    XCTAssertEqual(order, ["b", "a", "c"])
+    XCTAssertEqual(waiting, ["a", "c"])
+  }
+
+  func testStoredFilesLiveUntilTheRemovalIsFinal() throws {
+    queue.add(image(bytes: HistoryItemContent.externalStorageThreshold + 1))
+    let item = try XCTUnwrap(queue.items.first)
+    let content = try XCTUnwrap(item.item.contents.first)
+    XCTAssertNotNil(content.valueFileName)
+    XCTAssertNotNil(content.resolvedValue)
+
+    queue.removeWithUndo(id: item.id)
+    XCTAssertNotNil(content.resolvedValue)
+
+    queue.undoRemoval()
+    XCTAssertNotNil(content.resolvedValue)
+
+    queue.removeWithUndo(id: item.id)
+    queue.discardRemovals()
+    XCTAssertNil(content.resolvedValue)
+    XCTAssertFalse(queue.canUndoRemoval)
+  }
+
+  // MARK: - Pointer
+
+  func testRemoveButtonStaysPutForRepeatedRemovals() {
+    let model = QueueWindowModel()
+    add("wide first item", "b", "c")
+    func flow() -> QueueFlow { QueueFlow(queue.arrangement, width: 344, maximumHeight: 310) }
+
+    let first = flow().pieces[0].frame
+    let corner = CGPoint(x: first.minX - 4, y: first.minY + QueueFlow.headerHeight)
+    model.pointerMoved(to: corner, in: flow())
+    XCTAssertEqual(model.hoveredItem, id("wide first item"))
+    XCTAssertEqual(model.removeButtonCenter(in: flow()), corner)
+
+    for expected in ["b", "c"] {
+      let before = flow()
+      let hovered = model.hoveredItem!
+      model.removed(hovered, from: before)
+      queue.removeWithUndo(id: hovered)
+      XCTAssertEqual(model.hoveredItem, id(expected))
+      XCTAssertEqual(model.removeButtonCenter(in: flow()), corner)
+    }
+  }
+
+  func testHoveringAControlShowsItsResultUntilPressed() {
+    let model = QueueWindowModel()
+    add("a", "b")
+    let flow = QueueFlow(queue.arrangement, width: 344, maximumHeight: 310)
+    model.controlFrames[.order] = CGRect(x: 270, y: 10, width: 30, height: 28)
+
+    model.pointerMoved(to: CGPoint(x: 280, y: 20), in: flow)
+    XCTAssertEqual(model.shown(queue.arrangement).items.map(\.content.text), ["b", "a"])
+    XCTAssertEqual(order, ["a", "b"])
+
+    queue.reverseOrder()
+    model.pressed(.order)
+    XCTAssertEqual(model.shown(queue.arrangement), queue.arrangement)
+  }
+}

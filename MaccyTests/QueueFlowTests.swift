@@ -1,0 +1,105 @@
+import Defaults
+import XCTest
+@testable import FlowClip
+
+final class QueueFlowTests: QueueTestCase {
+  private func flow(maximumHeight: CGFloat = 310, width: CGFloat = 344) -> QueueFlow {
+    QueueFlow(queue.arrangement, width: width, maximumHeight: maximumHeight)
+  }
+
+  func testNewlineBreaksTheLine() {
+    use(", ")
+    add("a", "b", "c")
+    XCTAssertEqual(Set(flow().pieces.map(\.frame.midY)).count, 1)
+    XCTAssertEqual(flow().marks.map(\.text), [",", ","])
+
+    use("\\n")
+    let pieces = flow().pieces
+    XCTAssertEqual(Set(pieces.map(\.frame.minX)).count, 1)
+    XCTAssertEqual(pieces.map(\.frame.minY), pieces.map(\.frame.minY).sorted())
+    XCTAssertEqual(Set(pieces.map(\.frame.minY)).count, 3)
+  }
+
+  func testRepeatShowsTheFirstItemAgain() {
+    add("a", "b")
+    XCTAssertNil(flow().ghost)
+
+    Defaults[.queueCyclePaste] = true
+
+    XCTAssertEqual(queue.arrangement.returning?.content.text, "a")
+    XCTAssertNotNil(flow().ghost)
+    XCTAssertEqual(flow().marks.count, 2)
+  }
+
+  func testNothingIsCutOffForAnyCombination() {
+    let long = String(repeating: "아주 긴 한국어 문장입니다 ", count: 12)
+    for count in [1, 2, 5, 12, 40] {
+      queue.clear()
+      for index in 0..<count {
+        queue.add(index % 5 == 3 ? image() : text(index % 7 == 1 ? long : index % 4 == 2 ? "줄 1\n줄 2" : "항목 \(index)"))
+      }
+      for separator in [", ", " ", "\\t", "\\n", "", " / ", "-\\n-"] {
+        for repeats in [false, true] {
+          use(separator)
+          Defaults[.queueCyclePaste] = repeats
+          let flow = flow()
+          let name = "\(count) \(separator) \(repeats)"
+          let button = CGRect(x: 344 - 12 - 32, y: flow.windowHeight - 10 - 32, width: 32, height: 32)
+
+          XCTAssertLessThanOrEqual(flow.windowHeight, 310, name)
+          for piece in flow.pieces {
+            XCTAssertGreaterThanOrEqual(piece.frame.minX, 16, name)
+            XCTAssertLessThanOrEqual(piece.frame.maxX, 344 - 16 + 0.5, name)
+            XCTAssertLessThanOrEqual(piece.frame.maxY, flow.contentHeight, name)
+          }
+          for (piece, next) in zip(flow.pieces, flow.pieces.dropFirst()) {
+            XCTAssertFalse(piece.frame.intersects(next.frame), name)
+          }
+
+          XCTAssertEqual(flow.ghost != nil, repeats, name)
+          if let ghost = flow.ghost {
+            // Pinned to the bottom of the window when there is a footer, inside the content otherwise.
+            let shown = flow.hasFooter ? ghost : ghost.offsetBy(dx: 0, dy: QueueFlow.headerHeight)
+            XCTAssertLessThanOrEqual(shown.maxY, flow.windowHeight, name)
+            XCTAssertLessThanOrEqual(shown.maxX, 344 - 16 + 0.5, name)
+            XCTAssertFalse(shown.intersects(button), name)
+          }
+          if !flow.hasFooter {
+            for piece in flow.pieces {
+              XCTAssertFalse(piece.frame.offsetBy(dx: 0, dy: QueueFlow.headerHeight).intersects(button), name)
+            }
+          }
+        }
+      }
+    }
+  }
+
+  func testWindowGrowsWithContentUpToTheMaximum() {
+    let empty = flow().windowHeight
+    add("a")
+    XCTAssertEqual(flow().windowHeight, empty)
+
+    use("\\n")
+    (0..<4).forEach { add("item \($0)") }
+    XCTAssertGreaterThan(flow().windowHeight, empty)
+    XCTAssertFalse(flow().hasFooter)
+
+    (0..<20).forEach { add("more \($0)") }
+    XCTAssertEqual(flow().windowHeight, 310)
+    XCTAssertTrue(flow().hasFooter)
+    XCTAssertGreaterThan(flow().contentHeight, flow().viewportHeight)
+  }
+
+  // Without this the height chosen by dragging is forgotten.
+  func testPanelHearsAboutResizing() {
+    XCTAssertTrue(QueuePanel.instancesRespond(to: #selector(NSWindowDelegate.windowWillStartLiveResize(_:))))
+  }
+
+  func testFindsThePieceUnderThePointer() {
+    add("a", "b")
+    let frame = flow().pieces[1].frame
+
+    XCTAssertEqual(flow().piece(at: CGPoint(x: frame.midX, y: frame.midY))?.id, id("b"))
+    XCTAssertNil(flow().piece(at: CGPoint(x: frame.maxX + 60, y: frame.midY)))
+  }
+}
