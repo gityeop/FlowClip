@@ -28,3 +28,24 @@
 "paste_modifiers_config" = "• Pasirinkite paspaudę %@, kad nukopijuotumėte ir įklijuotumėte elementą.";
 "accessibility_alert_comment" = "Suteikite prieigą šiai programai {pane}, esančiai {settings}.\n\nSpustelėjimas + mygtukas, pasirinkite Maccy ir pažymėkite šalia esantį žymimąjį langelį.";
 "clear_alert_confirm" = "Išvalyti";
+
+"fc_queue_close" = "Uždaryti";
+"fc_queue_undo" = "Atšaukti";
+"fc_queue_order" = "Apversti tvarką";
+"fc_queue_newest_first" = "Pirma naujausi";
+"fc_queue_oldest_first" = "Pirma seniausi";
+"fc_queue_repeat" = "Kartoti";
+"fc_queue_paste_all" = "Įklijuoti viską";
+"fc_queue_remove" = "Pašalinti";
+"fc_queue_paste_from_here" = "Įklijuoti nuo čia";
+"fc_queue_move_earlier" = "Perkelti anksčiau";
+"fc_queue_move_later" = "Perkelti vėliau";
+"fc_queue_next" = "Kitas";
+"fc_queue_pasted" = "Įklijuota";
+"fc_queue_empty" = "Eilė tuščia";
+"fc_queue_separator" = "Skirtukas";
+"fc_queue_separator_comma" = "Kablelis";
+"fc_queue_separator_space" = "Tarpas";
+"fc_queue_separator_tab" = "Tabuliatorius";
+"fc_queue_separator_newline" = "Nauja eilutė";
+"fc_queue_separator_none" = "Nėra";

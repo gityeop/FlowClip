@@ -28,3 +28,24 @@
 "system_settings_pane" = "தனியுரிமை மற்றும் பாதுகாப்பு அமைப்புகள்";
 "system_preferences_name" = "கணினி விருப்பத்தேர்வுகள்";
 "system_preferences_pane" = "பாதுகாப்பு மற்றும் தனியுரிமை விருப்பத்தேர்வுகள்";
+
+"fc_queue_close" = "மூடு";
+"fc_queue_undo" = "செயல்தவிர்";
+"fc_queue_order" = "வரிசையைத் தலைகீழாக்கு";
+"fc_queue_newest_first" = "புதியது முதலில்";
+"fc_queue_oldest_first" = "பழையது முதலில்";
+"fc_queue_repeat" = "மீண்டும் செய்";
+"fc_queue_paste_all" = "அனைத்தையும் ஒட்டு";
+"fc_queue_remove" = "அகற்று";
+"fc_queue_paste_from_here" = "இங்கிருந்து ஒட்டு";
+"fc_queue_move_earlier" = "முன்னதாக நகர்த்து";
+"fc_queue_move_later" = "பின்னதாக நகர்த்து";
+"fc_queue_next" = "அடுத்தது";
+"fc_queue_pasted" = "ஒட்டப்பட்டது";
+"fc_queue_empty" = "வரிசை காலியாக உள்ளது";
+"fc_queue_separator" = "பிரிப்பான்";
+"fc_queue_separator_comma" = "காற்புள்ளி";
+"fc_queue_separator_space" = "இடைவெளி";
+"fc_queue_separator_tab" = "தத்தல்";
+"fc_queue_separator_newline" = "புதிய வரி";
+"fc_queue_separator_none" = "எதுவுமில்லை";

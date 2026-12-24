@@ -28,3 +28,24 @@
 "system_settings_pane" = "Privatnost i sigurnost";
 "system_preferences_name" = "Postavki sustava";
 "system_preferences_pane" = "Sigurnost i privatnost";
+
+"fc_queue_close" = "Zatvori";
+"fc_queue_undo" = "Poništi";
+"fc_queue_order" = "Obrni redoslijed";
+"fc_queue_newest_first" = "Prvo najnovije";
+"fc_queue_oldest_first" = "Prvo najstarije";
+"fc_queue_repeat" = "Ponavljaj";
+"fc_queue_paste_all" = "Zalijepi sve";
+"fc_queue_remove" = "Ukloni";
+"fc_queue_paste_from_here" = "Zalijepi odavde";
+"fc_queue_move_earlier" = "Pomakni ranije";
+"fc_queue_move_later" = "Pomakni kasnije";
+"fc_queue_next" = "Sljedeće";
+"fc_queue_pasted" = "Zalijepljeno";
+"fc_queue_empty" = "Red je prazan";
+"fc_queue_separator" = "Razdjelnik";
+"fc_queue_separator_comma" = "Zarez";
+"fc_queue_separator_space" = "Razmak";
+"fc_queue_separator_tab" = "Tabulator";
+"fc_queue_separator_newline" = "Novi redak";
+"fc_queue_separator_none" = "Ništa";

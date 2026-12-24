@@ -28,3 +28,24 @@
 "about" = "O aplikaci";
 "copy_modifiers_config" = "• Vyber se stisknutím %@ pro zkopírování položky.";
 "format_modifiers_config" = "• Vyber se stisknutím %@ pro zkopírování, odstranění formátování a vložení položky.";
+
+"fc_queue_close" = "Zavřít";
+"fc_queue_undo" = "Zpět";
+"fc_queue_order" = "Obrátit pořadí";
+"fc_queue_newest_first" = "Nejdříve nejnovější";
+"fc_queue_oldest_first" = "Nejdříve nejstarší";
+"fc_queue_repeat" = "Opakovat";
+"fc_queue_paste_all" = "Vložit vše";
+"fc_queue_remove" = "Odstranit";
+"fc_queue_paste_from_here" = "Vkládat odtud";
+"fc_queue_move_earlier" = "Posunout dříve";
+"fc_queue_move_later" = "Posunout později";
+"fc_queue_next" = "Další";
+"fc_queue_pasted" = "Vloženo";
+"fc_queue_empty" = "Prázdná fronta";
+"fc_queue_separator" = "Oddělovač";
+"fc_queue_separator_comma" = "Čárka";
+"fc_queue_separator_space" = "Mezera";
+"fc_queue_separator_tab" = "Tabulátor";
+"fc_queue_separator_newline" = "Nový řádek";
+"fc_queue_separator_none" = "Žádný";

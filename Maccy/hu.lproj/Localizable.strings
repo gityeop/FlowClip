@@ -28,3 +28,24 @@
 "screen" = "Képernyő";
 "system_settings_pane" = "Adatvédelem és biztonság";
 "system_preferences_name" = "Rendszerbeállítások";
+
+"fc_queue_close" = "Bezárás";
+"fc_queue_undo" = "Visszavonás";
+"fc_queue_order" = "Sorrend megfordítása";
+"fc_queue_newest_first" = "Legújabb elöl";
+"fc_queue_oldest_first" = "Legrégebbi elöl";
+"fc_queue_repeat" = "Ismétlés";
+"fc_queue_paste_all" = "Összes beillesztése";
+"fc_queue_remove" = "Eltávolítás";
+"fc_queue_paste_from_here" = "Beillesztés innen";
+"fc_queue_move_earlier" = "Mozgatás előrébb";
+"fc_queue_move_later" = "Mozgatás hátrébb";
+"fc_queue_next" = "Következő";
+"fc_queue_pasted" = "Beillesztve";
+"fc_queue_empty" = "Üres várólista";
+"fc_queue_separator" = "Elválasztó";
+"fc_queue_separator_comma" = "Vessző";
+"fc_queue_separator_space" = "Szóköz";
+"fc_queue_separator_tab" = "Tabulátor";
+"fc_queue_separator_newline" = "Új sor";
+"fc_queue_separator_none" = "Nincs";

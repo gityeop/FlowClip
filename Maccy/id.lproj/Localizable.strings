@@ -28,3 +28,24 @@
 "system_settings_pane" = "Pengaturan Privasi & Keamanan";
 "system_preferences_name" = "Preferensi Sistem";
 "system_preferences_pane" = "Preferensi Keamanan & Privasi";
+
+"fc_queue_close" = "Tutup";
+"fc_queue_undo" = "Urungkan";
+"fc_queue_order" = "Balik Urutan";
+"fc_queue_newest_first" = "Terbaru Dahulu";
+"fc_queue_oldest_first" = "Terlama Dahulu";
+"fc_queue_repeat" = "Ulangi";
+"fc_queue_paste_all" = "Tempel Semua";
+"fc_queue_remove" = "Hapus";
+"fc_queue_paste_from_here" = "Tempel dari Sini";
+"fc_queue_move_earlier" = "Pindahkan Lebih Awal";
+"fc_queue_move_later" = "Pindahkan Lebih Akhir";
+"fc_queue_next" = "Berikutnya";
+"fc_queue_pasted" = "Sudah Ditempel";
+"fc_queue_empty" = "Antrean Kosong";
+"fc_queue_separator" = "Pemisah";
+"fc_queue_separator_comma" = "Koma";
+"fc_queue_separator_space" = "Spasi";
+"fc_queue_separator_tab" = "Tab";
+"fc_queue_separator_newline" = "Baris Baru";
+"fc_queue_separator_none" = "Tidak Ada";

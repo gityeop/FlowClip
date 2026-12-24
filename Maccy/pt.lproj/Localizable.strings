@@ -28,3 +28,24 @@
 "system_settings_pane" = "Privacidade e Segurança";
 "system_preferences_name" = "Preferências do Sistema";
 "system_preferences_pane" = "Configurações de Privacidade e Segurança";
+
+"fc_queue_close" = "Fechar";
+"fc_queue_undo" = "Desfazer";
+"fc_queue_order" = "Inverter ordem";
+"fc_queue_newest_first" = "Mais recentes primeiro";
+"fc_queue_oldest_first" = "Mais antigos primeiro";
+"fc_queue_repeat" = "Repetir";
+"fc_queue_paste_all" = "Colar tudo";
+"fc_queue_remove" = "Remover";
+"fc_queue_paste_from_here" = "Colar a partir daqui";
+"fc_queue_move_earlier" = "Mover para antes";
+"fc_queue_move_later" = "Mover para depois";
+"fc_queue_next" = "Seguinte";
+"fc_queue_pasted" = "Colado";
+"fc_queue_empty" = "Fila vazia";
+"fc_queue_separator" = "Separador";
+"fc_queue_separator_comma" = "Vírgula";
+"fc_queue_separator_space" = "Espaço";
+"fc_queue_separator_tab" = "Tabulação";
+"fc_queue_separator_newline" = "Nova linha";
+"fc_queue_separator_none" = "Nenhum";

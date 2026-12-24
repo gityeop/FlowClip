@@ -28,3 +28,24 @@
 "clear_alert_message" = "আপনি কি নিশ্চিত আপনি ইতিহাস মুছে ফেলতে চান?";
 "system_settings_name" = "সিস্টেম সেটিংস";
 "screen" = "স্ক্রিন";
+
+"fc_queue_close" = "বন্ধ করুন";
+"fc_queue_undo" = "পূর্বাবস্থায় ফেরান";
+"fc_queue_order" = "ক্রম উল্টান";
+"fc_queue_newest_first" = "নতুনটি আগে";
+"fc_queue_oldest_first" = "পুরোনোটি আগে";
+"fc_queue_repeat" = "পুনরাবৃত্তি";
+"fc_queue_paste_all" = "সব পেস্ট করুন";
+"fc_queue_remove" = "সরান";
+"fc_queue_paste_from_here" = "এখান থেকে পেস্ট করুন";
+"fc_queue_move_earlier" = "আগে সরান";
+"fc_queue_move_later" = "পরে সরান";
+"fc_queue_next" = "পরবর্তী";
+"fc_queue_pasted" = "পেস্ট করা হয়েছে";
+"fc_queue_empty" = "সারি খালি";
+"fc_queue_separator" = "বিভাজক";
+"fc_queue_separator_comma" = "কমা";
+"fc_queue_separator_space" = "স্পেস";
+"fc_queue_separator_tab" = "ট্যাব";
+"fc_queue_separator_newline" = "নতুন লাইন";
+"fc_queue_separator_none" = "কিছু নয়";

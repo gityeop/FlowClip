@@ -28,3 +28,24 @@
 "paste_modifiers_config" = "• Elekti premante %@ por kopii kaj alglui la eron.";
 "format_modifiers_config" = "• Elekti premante %@ por kopii, forigi tekstaranĝon, alglui la eron.";
 "accessibility_alert_comment" = "Donu aliron al la aplikaĵo en {pane}, trovebla en {settings}.\n\nAlklaku la butonon +, elektu Maccy, kaj ŝaltu la elektobutonon apud ĝi.";
+
+"fc_queue_close" = "Fermi";
+"fc_queue_undo" = "Malfari";
+"fc_queue_order" = "Inversigi la ordon";
+"fc_queue_newest_first" = "Plej novaj unue";
+"fc_queue_oldest_first" = "Plej malnovaj unue";
+"fc_queue_repeat" = "Ripeti";
+"fc_queue_paste_all" = "Alglui ĉion";
+"fc_queue_remove" = "Forigi";
+"fc_queue_paste_from_here" = "Alglui de ĉi tie";
+"fc_queue_move_earlier" = "Movi pli frue";
+"fc_queue_move_later" = "Movi pli malfrue";
+"fc_queue_next" = "Sekva";
+"fc_queue_pasted" = "Algluita";
+"fc_queue_empty" = "Malplena vico";
+"fc_queue_separator" = "Disigilo";
+"fc_queue_separator_comma" = "Komo";
+"fc_queue_separator_space" = "Spaco";
+"fc_queue_separator_tab" = "Tabo";
+"fc_queue_separator_newline" = "Nova linio";
+"fc_queue_separator_none" = "Neniu";

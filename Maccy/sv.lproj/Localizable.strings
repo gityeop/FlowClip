@@ -28,3 +28,24 @@
 "system_settings_pane" = "";
 "system_preferences_name" = "";
 "system_preferences_pane" = "";
+
+"fc_queue_close" = "Stäng";
+"fc_queue_undo" = "Ångra";
+"fc_queue_order" = "Vänd ordningen";
+"fc_queue_newest_first" = "Nyaste först";
+"fc_queue_oldest_first" = "Äldsta först";
+"fc_queue_repeat" = "Upprepa";
+"fc_queue_paste_all" = "Klistra in alla";
+"fc_queue_remove" = "Ta bort";
+"fc_queue_paste_from_here" = "Klistra in härifrån";
+"fc_queue_move_earlier" = "Flytta tidigare";
+"fc_queue_move_later" = "Flytta senare";
+"fc_queue_next" = "Nästa";
+"fc_queue_pasted" = "Inklistrat";
+"fc_queue_empty" = "Tom kö";
+"fc_queue_separator" = "Avgränsare";
+"fc_queue_separator_comma" = "Kommatecken";
+"fc_queue_separator_space" = "Mellanslag";
+"fc_queue_separator_tab" = "Tabb";
+"fc_queue_separator_newline" = "Ny rad";
+"fc_queue_separator_none" = "Ingen";

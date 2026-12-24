@@ -28,3 +28,24 @@
 "format_modifiers_config" = "• %@ दबाकर आइटम को कॉपी, फॉर्मेटिंग साफ़ करें और पेस्ट करने के लिए चुनें।";
 "paste_modifiers_config" = "• %@ दबाकर आइटम को कॉपी और पेस्ट करने के लिए चुनें।";
 "accessibility_alert_comment" = "इस एप्लिकेशन को {pane} में, जो कि {settings} में स्थित है, एक्सेस दें।\n\n+ बटन पर क्लिक करें, मैकी का चयन करें, और उसके बगल में स्थित चेकबॉक्स को सक्रिय करें।";
+
+"fc_queue_close" = "बंद करें";
+"fc_queue_undo" = "पूर्ववत् करें";
+"fc_queue_order" = "क्रम उलटें";
+"fc_queue_newest_first" = "नवीनतम पहले";
+"fc_queue_oldest_first" = "सबसे पुराना पहले";
+"fc_queue_repeat" = "दोहराएँ";
+"fc_queue_paste_all" = "सभी पेस्ट करें";
+"fc_queue_remove" = "हटाएँ";
+"fc_queue_paste_from_here" = "यहाँ से पेस्ट करें";
+"fc_queue_move_earlier" = "पहले ले जाएँ";
+"fc_queue_move_later" = "बाद में ले जाएँ";
+"fc_queue_next" = "अगला";
+"fc_queue_pasted" = "पेस्ट किया गया";
+"fc_queue_empty" = "कतार ख़ाली है";
+"fc_queue_separator" = "विभाजक";
+"fc_queue_separator_comma" = "अल्पविराम";
+"fc_queue_separator_space" = "स्पेस";
+"fc_queue_separator_tab" = "टैब";
+"fc_queue_separator_newline" = "नई लाइन";
+"fc_queue_separator_none" = "कोई नहीं";

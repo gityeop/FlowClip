@@ -36,3 +36,24 @@
 "AccessibilityPermissionGrantedMessage" = "FlowClip can now paste items.";
 "OpenSystemSettings" = "Open System Settings";
 "Cancel" = "Cancel";
+
+"fc_queue_close" = "Close";
+"fc_queue_undo" = "Undo";
+"fc_queue_order" = "Reverse Order";
+"fc_queue_newest_first" = "Newest First";
+"fc_queue_oldest_first" = "Oldest First";
+"fc_queue_repeat" = "Repeat";
+"fc_queue_paste_all" = "Paste All";
+"fc_queue_remove" = "Remove";
+"fc_queue_paste_from_here" = "Paste from Here";
+"fc_queue_move_earlier" = "Move Earlier";
+"fc_queue_move_later" = "Move Later";
+"fc_queue_next" = "Next";
+"fc_queue_pasted" = "Pasted";
+"fc_queue_empty" = "Empty Queue";
+"fc_queue_separator" = "Separator";
+"fc_queue_separator_comma" = "Comma";
+"fc_queue_separator_space" = "Space";
+"fc_queue_separator_tab" = "Tab";
+"fc_queue_separator_newline" = "New Line";
+"fc_queue_separator_none" = "None";
