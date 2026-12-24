@@ -1,7 +1,7 @@
 import AppKit
 import Defaults
 
-enum QueueSeparator: String, CaseIterable, Identifiable, CustomStringConvertible, Defaults.Serializable {
+enum QueueSeparator: String, CaseIterable, Identifiable, Defaults.Serializable {
   case none
   case space
   case tab
@@ -14,23 +14,6 @@ enum QueueSeparator: String, CaseIterable, Identifiable, CustomStringConvertible
   static let defaultPresetModes = Array(repeating: QueueSeparator.custom.rawValue, count: presetCount)
 
   var id: Self { self }
-
-  var description: String {
-    switch self {
-    case .none:
-      return NSLocalizedString("None", tableName: "GeneralSettings", comment: "")
-    case .space:
-      return NSLocalizedString("Space", tableName: "GeneralSettings", comment: "")
-    case .tab:
-      return NSLocalizedString("Tab", tableName: "GeneralSettings", comment: "")
-    case .newline:
-      return NSLocalizedString("Newline", tableName: "GeneralSettings", comment: "")
-    case .comma:
-      return NSLocalizedString("Comma", tableName: "GeneralSettings", comment: "")
-    case .custom:
-      return NSLocalizedString("Custom", tableName: "GeneralSettings", comment: "")
-    }
-  }
 
   var value: String? {
     Self.effectiveValue(for: self, rawPresetValue: Defaults[.customQueueSeparator])

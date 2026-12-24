@@ -150,6 +150,7 @@
 		66062BC25A169CB9BEB44D9E /* QueueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285D3B95975C771BD3C283DB /* QueueTests.swift */; };
 		4DB537EA8BF8E09790283431 /* QueueFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A6233B460122B8D9B40A4F /* QueueFlowTests.swift */; };
 		E87D4F1A2B86DF80D8A8A244 /* QueueDefaultsMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08DABB6A73D4C15562E22A6B /* QueueDefaultsMigrationTests.swift */; };
+		FEE34D5210D988DFB80F9C41 /* QueueSeparatorSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 082CE32D1235509C6C9674C5 /* QueueSeparatorSettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -564,6 +565,7 @@
 		285D3B95975C771BD3C283DB /* QueueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueTests.swift; sourceTree = "<group>"; };
 		E7A6233B460122B8D9B40A4F /* QueueFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueFlowTests.swift; sourceTree = "<group>"; };
 		08DABB6A73D4C15562E22A6B /* QueueDefaultsMigrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueDefaultsMigrationTests.swift; sourceTree = "<group>"; };
+		082CE32D1235509C6C9674C5 /* QueueSeparatorSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueSeparatorSettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -686,6 +688,7 @@
 				DA689FC32C1CF0F00009B887 /* AppearanceSettingsPane.swift */,
 				DA689FCD2C1DEE570009B887 /* AppearanceSettings.strings */,
 				DAA5ACB12C1B3F8800B58513 /* GeneralSettingsPane.swift */,
+				082CE32D1235509C6C9674C5 /* QueueSeparatorSettingsView.swift */,
 				DAA5ACB32C1B803000B58513 /* GeneralSettings.strings */,
 				DA9C3C632C20E1E80056795D /* IgnoreSettingsPane */,
 				DA9C3C442C207AF80056795D /* IgnoreSettingsPane.swift */,
@@ -1147,6 +1150,7 @@
 				20A9AFBCA48EA0103896D908 /* QueuePiecesView.swift in Sources */,
 				415AB1377C8A32687ECBB2EF /* QueueHeaderView.swift in Sources */,
 				9EF7DA434510DCE2F605BC3A /* QueuePanel.swift in Sources */,
+				FEE34D5210D988DFB80F9C41 /* QueueSeparatorSettingsView.swift in Sources */,
 				3E9C1BB2396F90D9777CA0BA /* FlowClipStrings.swift in Sources */,
 				937C55E5CAF4F15E4B25D6AC /* ItemActions.swift in Sources */,
 				EDF9734A370131CA973AC3BD /* ActionPanelView.swift in Sources */,
