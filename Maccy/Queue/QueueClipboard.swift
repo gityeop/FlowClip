@@ -41,11 +41,11 @@ class QueueClipboard {
   private(set) var lastAddedID: UUID?
   // Counts pastes that had nothing to paste, so the window can shake its head.
   private(set) var refusals = 0
+  // Keys and clicks are only followed while the window is open, so what is owed doesn't outlive
+  // a switch. "Paste all" also works with the window closed.
   var isModeActive: Bool = false {
     didSet {
-      if !isModeActive {
-        owedSeparatorApp = nil
-      }
+      owedSeparatorApp = nil
     }
   }
 

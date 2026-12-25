@@ -1,5 +1,6 @@
 import AppKit
 import Defaults
+import KeyboardShortcuts
 import Sauce
 
 class QueueClipboardManager {
@@ -16,6 +17,16 @@ class QueueClipboardManager {
   private static let focusInterval: TimeInterval = 0.2
   // How close a click and an app switch are when the click caused the switch.
   private static let activationInterval: TimeInterval = 0.3
+
+  // The event tap sees these before they act, and they leave the insertion point where it is.
+  private static let ownShortcuts: [KeyboardShortcuts.Name] = [
+    .popup, .queue, .queueClear, .queuePasteAll, .queueToggleSplit, .queueTogglePasteOrder, .queueCycleSeparatorPreset
+  ]
+  // Most ⌘ shortcuts, like copying or switching apps, don't touch the text. These do.
+  private static let editingKeys: [Key] = [
+    .z, .x, .a, .return, .keypadEnter, .delete, .forwardDelete, .home, .end,
+    .leftArrow, .rightArrow, .upArrow, .downArrow
+  ]
 
   private var eventTap: CFMachPort?
   private var runLoopSource: CFRunLoopSource?
@@ -102,15 +113,31 @@ class QueueClipboardManager {
     }
   }
 
+  static func movesInsertionPoint(_ event: CGEvent) -> Bool {
+    if let shortcut = NSEvent(cgEvent: event).flatMap(KeyboardShortcuts.Shortcut.init(event:)),
+       ownShortcuts.contains(where: { $0.shortcut == shortcut }) {
+      return false
+    }
+    guard event.flags.contains(.maskCommand) else {
+      return !event.flags.contains(.maskControl)
+    }
+    let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
+    return editingKeys.contains { keyCode == Sauce.shared.keyCode(for: $0) }
+  }
+
   private func handleKeyDown(_ event: CGEvent) -> Unmanaged<CGEvent>? {
     let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
     let isV = keyCode == Sauce.shared.keyCode(for: .v)
     let isC = keyCode == Sauce.shared.keyCode(for: .c)
 
+    // While the queue window has the keyboard, keys don't reach the app being pasted into.
+    if QueueClipboard.shared.isSeparatorOwed,
+       AppState.shared.appDelegate?.queuePanel.isKeyWindow != true,
+       Self.movesInsertionPoint(event) {
+      QueueClipboard.shared.insertionPointMoved(in: targetApp)
+    }
+
     guard event.flags.contains(.maskCommand) else {
-      if QueueClipboard.shared.isSeparatorOwed, !event.flags.contains(.maskControl) {
-        QueueClipboard.shared.insertionPointMoved(in: targetApp)
-      }
       return Unmanaged.passUnretained(event)
     }
 

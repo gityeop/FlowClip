@@ -1,5 +1,7 @@
 import AppKit
 import Defaults
+import KeyboardShortcuts
+import Sauce
 import XCTest
 @testable import FlowClip
 
@@ -194,6 +196,35 @@ final class QueueTests: QueueTestCase {
     add("b")
 
     XCTAssertEqual(paste(), "b")
+  }
+
+  func testOwedSeparatorFromPastingWithTheWindowClosedIsDroppedOnOpening() {
+    add("a")
+    XCTAssertEqual(queue.takeAll(for: app), "a")
+
+    queue.isModeActive = true
+    add("b")
+
+    XCTAssertEqual(paste(), "b")
+  }
+
+  func testKeysThatMoveTheInsertionPoint() throws {
+    let saved = KeyboardShortcuts.getShortcut(for: .queuePasteAll)
+    defer { KeyboardShortcuts.setShortcut(saved, for: .queuePasteAll) }
+    KeyboardShortcuts.setShortcut(.init(.t, modifiers: [.option, .shift]), for: .queuePasteAll)
+
+    let expected: [(Key, CGEventFlags, Bool)] = [
+      (.b, [], true), (.leftArrow, [], true), (.t, .maskAlternate, true),
+      (.t, [.maskAlternate, .maskShift], false), (.space, .maskControl, false),
+      (.z, .maskCommand, true), (.z, [.maskCommand, .maskShift], true), (.leftArrow, .maskCommand, true),
+      (.c, .maskCommand, false), (.v, .maskCommand, false), (.tab, .maskCommand, false)
+    ]
+    for (key, flags, moves) in expected {
+      let code = Sauce.shared.keyCode(for: key)
+      let event = try XCTUnwrap(CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: true))
+      event.flags = flags
+      XCTAssertEqual(QueueClipboardManager.movesInsertionPoint(event), moves, "\(key) \(flags)")
+    }
   }
 
   func testChoiceFollowsTheTextThatIsPasted() {
