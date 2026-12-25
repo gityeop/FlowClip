@@ -6,6 +6,9 @@ import Defaults
 enum QueueDefaultsMigration {
   static let name = "2026-12-24-queue-pieces"
 
+  private static let presetMigrations = [
+    "2026-02-23-queue-separator-presets", "2026-04-17-queue-separator-preset-modes"
+  ]
   private static let previousWindowSize = NSSize(width: 260, height: 360)
 
   // Has to run before the other queue migrations, because they read these defaults.
@@ -21,6 +24,10 @@ enum QueueDefaultsMigration {
       keepPreviousDefaults(storedKeys: storedKeys)
       keepBareComma()
       growWindow()
+    } else {
+      // There are no presets to convert. Left to run, these would save "no separator" as the first
+      // one, and the preset shortcut would switch away from the separator chosen in the window.
+      presetMigrations.forEach { Defaults[.migrations][$0] = true }
     }
     Defaults[.migrations][name] = true
   }

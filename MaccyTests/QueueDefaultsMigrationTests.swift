@@ -21,6 +21,17 @@ final class QueueDefaultsMigrationTests: QueueTestCase {
     XCTAssertEqual(Defaults[.queueWindowSize], NSSize(width: 344, height: 310))
   }
 
+  func testNewInstallHasNoPresetToCycleTo() {
+    QueueDefaultsMigration.run(isExistingInstall: false, storedKeys: [])
+    XCTAssertEqual(Defaults[.migrations]["2026-02-23-queue-separator-presets"], true)
+    XCTAssertEqual(Defaults[.migrations]["2026-04-17-queue-separator-preset-modes"], true)
+
+    QueueSeparatorChoice.space.select()
+    QueueSeparator.cycleCurrentPreset()
+
+    XCTAssertEqual(QueueSeparator.currentValue, " ")
+  }
+
   func testExistingInstallThatNeverChangedAnythingKeepsItsBehaviour() {
     Defaults[.queueWindowSize] = NSSize(width: 260, height: 360)
 
