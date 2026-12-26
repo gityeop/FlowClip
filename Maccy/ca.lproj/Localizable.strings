@@ -28,3 +28,24 @@
 "system_settings_pane" = "Ajustaments de Privacitat & Seguretat";
 "system_preferences_name" = "Ajustaments del Sistema";
 "system_preferences_pane" = "Ajustaments de Seguretat & Privacitat";
+
+"fc_queue_close" = "Tanca";
+"fc_queue_undo" = "Desfés";
+"fc_queue_order" = "Inverteix l’ordre";
+"fc_queue_newest_first" = "Primer el més nou";
+"fc_queue_oldest_first" = "Primer el més antic";
+"fc_queue_repeat" = "Repeteix";
+"fc_queue_paste_all" = "Enganxa-ho tot";
+"fc_queue_remove" = "Elimina";
+"fc_queue_paste_from_here" = "Enganxa des d’aquí";
+"fc_queue_move_earlier" = "Mou abans";
+"fc_queue_move_later" = "Mou després";
+"fc_queue_next" = "Següent";
+"fc_queue_pasted" = "Enganxat";
+"fc_queue_empty" = "Cua buida";
+"fc_queue_separator" = "Separador";
+"fc_queue_separator_comma" = "Coma";
+"fc_queue_separator_space" = "Espai";
+"fc_queue_separator_tab" = "Tabulador";
+"fc_queue_separator_newline" = "Línia nova";
+"fc_queue_separator_none" = "Cap";

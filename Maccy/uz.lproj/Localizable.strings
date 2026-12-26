@@ -28,3 +28,24 @@
 "system_settings_pane" = "Maxfiylik va Xavfsizlik sozlamalari";
 "system_preferences_name" = "Tizim sozlamalari";
 "system_preferences_pane" = "Xavfsizlik va Maxfiylik sozlamalari";
+
+"fc_queue_close" = "Yopish";
+"fc_queue_undo" = "Bekor qilish";
+"fc_queue_order" = "Tartibni teskari qilish";
+"fc_queue_newest_first" = "Avval yangilari";
+"fc_queue_oldest_first" = "Avval eskilari";
+"fc_queue_repeat" = "Takrorlash";
+"fc_queue_paste_all" = "Hammasini joylash";
+"fc_queue_remove" = "Olib tashlash";
+"fc_queue_paste_from_here" = "Shu yerdan joylash";
+"fc_queue_move_earlier" = "Oldinroqqa surish";
+"fc_queue_move_later" = "Keyinroqqa surish";
+"fc_queue_next" = "Keyingisi";
+"fc_queue_pasted" = "Joylandi";
+"fc_queue_empty" = "Navbat bo‘sh";
+"fc_queue_separator" = "Ajratgich";
+"fc_queue_separator_comma" = "Vergul";
+"fc_queue_separator_space" = "Bo‘shliq";
+"fc_queue_separator_tab" = "Tab";
+"fc_queue_separator_newline" = "Yangi qator";
+"fc_queue_separator_none" = "Yo‘q";

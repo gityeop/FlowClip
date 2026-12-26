@@ -28,3 +28,24 @@
 "system_settings_pane" = "「隱私權與安全性」";
 "system_preferences_name" = "「系統偏好設定」";
 "system_preferences_pane" = "「安全性和隱私權」";
+
+"fc_queue_close" = "關閉";
+"fc_queue_undo" = "還原";
+"fc_queue_order" = "反轉順序";
+"fc_queue_newest_first" = "最新的在前";
+"fc_queue_oldest_first" = "最舊的在前";
+"fc_queue_repeat" = "重複";
+"fc_queue_paste_all" = "全部貼上";
+"fc_queue_remove" = "移除";
+"fc_queue_paste_from_here" = "從這裡開始貼上";
+"fc_queue_move_earlier" = "往前移";
+"fc_queue_move_later" = "往後移";
+"fc_queue_next" = "下一個";
+"fc_queue_pasted" = "已貼上";
+"fc_queue_empty" = "佇列是空的";
+"fc_queue_separator" = "分隔符號";
+"fc_queue_separator_comma" = "逗號";
+"fc_queue_separator_space" = "空格";
+"fc_queue_separator_tab" = "定位字元";
+"fc_queue_separator_newline" = "換行";
+"fc_queue_separator_none" = "無";

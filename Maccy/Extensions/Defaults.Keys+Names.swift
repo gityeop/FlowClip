@@ -1,48 +1,26 @@
 import AppKit
 import Defaults
 
-enum QueueSeparator: String, CaseIterable, Identifiable, CustomStringConvertible, Defaults.Serializable {
+enum QueueSeparator: String, CaseIterable, Identifiable, Defaults.Serializable {
   case none
   case space
+  case tab
   case newline
   case comma
   case custom
 
   static let presetCount = 9
-  static let defaultPresetSlots = [", "] + Array(repeating: "", count: presetCount - 1)
+  static let defaultPresetSlots = Array(repeating: "", count: presetCount)
   static let defaultPresetModes = Array(repeating: QueueSeparator.custom.rawValue, count: presetCount)
 
   var id: Self { self }
 
-  var description: String {
-    switch self {
-    case .none:
-      return NSLocalizedString("None", tableName: "GeneralSettings", comment: "")
-    case .space:
-      return NSLocalizedString("Space", tableName: "GeneralSettings", comment: "")
-    case .newline:
-      return NSLocalizedString("Newline", tableName: "GeneralSettings", comment: "")
-    case .comma:
-      return NSLocalizedString("Comma", tableName: "GeneralSettings", comment: "")
-    case .custom:
-      return NSLocalizedString("Custom", tableName: "GeneralSettings", comment: "")
-    }
+  var value: String? {
+    Self.effectiveValue(for: self, rawPresetValue: Defaults[.customQueueSeparator])
   }
 
-  var value: String? {
-    switch self {
-    case .none:
-      return nil
-    case .space:
-      return " "
-    case .newline:
-      return "\n"
-    case .comma:
-      return ","
-    case .custom:
-      return Self.effectiveValue(for: .custom, rawPresetValue: Defaults[.customQueueSeparator])
-    }
-  }
+  // What currently goes between two items. Empty for no separator.
+  static var currentValue: String { Defaults[.queueSeparator].value ?? "" }
 
   static func normalizedPresetSlots(_ presets: [String]) -> [String] {
     var normalized = Array(presets.prefix(presetCount))
@@ -139,6 +117,57 @@ enum QueueSeparator: String, CaseIterable, Identifiable, CustomStringConvertible
     return normalizedIndex
   }
 
+  // What the text field in Settings shows for a slot, including slots saved as a built-in separator.
+  static func presetText(at index: Int, presets: [String]? = nil, presetModes: [String]? = nil) -> String {
+    let presets = normalizedPresetSlots(presets ?? Defaults[.queueSeparatorPresets])
+    let index = normalizedPresetIndex(index, presets: presets)
+    let mode = presetMode(at: index, presetModes: presetModes)
+    guard mode != .custom else {
+      return presets[index]
+    }
+    return (effectiveValue(for: mode, rawPresetValue: "") ?? "")
+      .replacingOccurrences(of: "\n", with: "\\n")
+      .replacingOccurrences(of: "\t", with: "\\t")
+  }
+
+  static func savePreset(_ text: String, at index: Int) {
+    let index = normalizedPresetIndex(index)
+    guard text != presetText(at: index) else {
+      return
+    }
+    storePreset(text, at: index)
+    Defaults[.queueActiveSeparatorPresetIndex] = index
+    Defaults[.customQueueSeparator] = text
+  }
+
+  static func deletePreset(at index: Int) {
+    let index = normalizedPresetIndex(index)
+    storePreset("", at: index)
+    if index == normalizedPresetIndex(Defaults[.queueActiveSeparatorPresetIndex]) {
+      Defaults[.customQueueSeparator] = ""
+    }
+  }
+
+  // Makes a slot the custom separator the queue window offers. Looking at an empty one changes nothing.
+  static func offerPreset(at index: Int) {
+    let index = normalizedPresetIndex(index)
+    let text = presetText(at: index)
+    guard !text.isEmpty, index != normalizedPresetIndex(Defaults[.queueActiveSeparatorPresetIndex]) else {
+      return
+    }
+    Defaults[.queueActiveSeparatorPresetIndex] = index
+    Defaults[.customQueueSeparator] = text
+  }
+
+  private static func storePreset(_ text: String, at index: Int) {
+    var presets = normalizedPresetSlots(Defaults[.queueSeparatorPresets])
+    var presetModes = normalizedPresetModes(Defaults[.queueSeparatorPresetModes])
+    presets[index] = text
+    presetModes[index] = QueueSeparator.custom.rawValue
+    Defaults[.queueSeparatorPresets] = presets
+    Defaults[.queueSeparatorPresetModes] = presetModes
+  }
+
   @discardableResult
   static func cycleCurrentPreset() -> Int {
     let presets = normalizedPresetSlots(Defaults[.queueSeparatorPresets])
@@ -150,8 +179,9 @@ enum QueueSeparator: String, CaseIterable, Identifiable, CustomStringConvertible
       )
     }
 
+    // Without any presets, leave the separator chosen in the queue window alone.
     guard let firstTarget = cycleTargets.first else {
-      return selectPreset(0)
+      return normalizedPresetIndex(Defaults[.queueActiveSeparatorPresetIndex], presets: presets)
     }
 
     let currentIndex = normalizedPresetIndex(Defaults[.queueActiveSeparatorPresetIndex], presets: presets)
@@ -180,10 +210,12 @@ enum QueueSeparator: String, CaseIterable, Identifiable, CustomStringConvertible
       return nil
     case .space:
       return " "
+    case .tab:
+      return "\t"
     case .newline:
       return "\n"
     case .comma:
-      return ","
+      return Defaults[.queueCommaHasSpace] ? ", " : ","
     case .custom:
       let decodedValue = decodeEscapes(rawPresetValue)
       return decodedValue.isEmpty ? nil : decodedValue
@@ -211,7 +243,7 @@ enum QueueSeparator: String, CaseIterable, Identifiable, CustomStringConvertible
     return "A\(visibleSeparator.isEmpty ? "∅" : visibleSeparator)B"
   }
 
-  private static func visiblePreview(for separator: String, maxLength: Int) -> String {
+  static func visiblePreview(for separator: String, maxLength: Int) -> String {
     let preview = separator
       .replacingOccurrences(of: "\n", with: "⏎")
       .replacingOccurrences(of: "\t", with: "⇥")
@@ -239,7 +271,7 @@ extension Defaults.Keys {
   static let clearOnQuit = Key<Bool>("clearOnQuit", default: false)
   static let clearSystemClipboard = Key<Bool>("clearSystemClipboard", default: false)
   static let clipboardCheckInterval = Key<Double>("clipboardCheckInterval", default: 0.5)
-  static let customQueueSeparator = Key<String>("customQueueSeparator", default: ", ")
+  static let customQueueSeparator = Key<String>("customQueueSeparator", default: "")
   static let queueSeparatorPresets = Key<[String]>(
     "queueSeparatorPresets",
     default: QueueSeparator.defaultPresetSlots
@@ -278,10 +310,11 @@ extension Defaults.Keys {
   static let popupPosition = Key<PopupPosition>("popupPosition", default: .cursor)
   static let popupScreen = Key<Int>("popupScreen", default: 0)
   static let queueCyclePaste = Key<Bool>("queueCyclePaste", default: false)
-  static let queuePasteLifo = Key<Bool>("queuePasteLifo", default: true)
+  static let queuePasteLifo = Key<Bool>("queuePasteLifo", default: false)
   static let queueAutoSplitText = Key<Bool>("queueAutoSplitText", default: false)
   static let queuePopupPosition = Key<PopupPosition>("queuePopupPosition", default: .statusItem)
-  static let queueSeparator = Key<QueueSeparator>("queueSeparator", default: .custom)
+  static let queueSeparator = Key<QueueSeparator>("queueSeparator", default: .none)
+  static let queueCommaHasSpace = Key<Bool>("queueCommaHasSpace", default: true)
   static let previewDelay = Key<Int>("previewDelay", default: 1500)
   static let removeFormattingByDefault = Key<Bool>("removeFormattingByDefault", default: false)
   static let searchMode = Key<Search.Mode>("searchMode", default: .exact)
@@ -296,7 +329,7 @@ extension Defaults.Keys {
   static let sortBy = Key<Sorter.By>("sortBy", default: .lastCopiedAt)
   static let suppressClearAlert = Key<Bool>("suppressClearAlert", default: false)
   static let windowSize = Key<NSSize>("windowSize", default: NSSize(width: 450, height: 800))
-  static let queueWindowSize = Key<NSSize>("queueWindowSize", default: NSSize(width: 260, height: 360))
+  static let queueWindowSize = Key<NSSize>("queueWindowSize", default: NSSize(width: 344, height: 310))
   static let windowPosition = Key<NSPoint>("windowPosition", default: NSPoint(x: 0.5, y: 0.8))
   static let queueWindowPosition = Key<NSPoint>("queueWindowPosition", default: NSPoint(x: 0.5, y: 0.5))
   static let showApplicationIcons = Key<Bool>("showApplicationIcons", default: false)

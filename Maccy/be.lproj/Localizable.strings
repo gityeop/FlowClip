@@ -28,3 +28,24 @@
 "clear_tooltip" = "Ачысціць незамацаваныя элементы.\nВыберыце з ⇧, каб выдаліць усе.";
 "clear_all_tooltip" = "Ачысціць усе элементы.";
 "system_preferences_name" = "Сістэмных наладах";
+
+"fc_queue_close" = "Закрыць";
+"fc_queue_undo" = "Адрабіць";
+"fc_queue_order" = "Адваротны парадак";
+"fc_queue_newest_first" = "Спачатку новыя";
+"fc_queue_oldest_first" = "Спачатку старыя";
+"fc_queue_repeat" = "Паўтараць";
+"fc_queue_paste_all" = "Уставіць усё";
+"fc_queue_remove" = "Выдаліць";
+"fc_queue_paste_from_here" = "Уставіць адсюль";
+"fc_queue_move_earlier" = "Перамясціць раней";
+"fc_queue_move_later" = "Перамясціць пазней";
+"fc_queue_next" = "Наступны";
+"fc_queue_pasted" = "Устаўлена";
+"fc_queue_empty" = "Чарга пустая";
+"fc_queue_separator" = "Раздзяляльнік";
+"fc_queue_separator_comma" = "Коска";
+"fc_queue_separator_space" = "Прабел";
+"fc_queue_separator_tab" = "Табуляцыя";
+"fc_queue_separator_newline" = "Новы радок";
+"fc_queue_separator_none" = "Няма";

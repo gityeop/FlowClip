@@ -28,3 +28,24 @@
 "clear_alert_confirm" = "Șterge";
 "active_screen" = "Ecranul activ";
 "accessibility_alert_comment" = "Acordă acces acestei aplicații în {pane}, aflat în {settings}.\n\nFă clic pe butonul +, selectează Maccy și bifează caseta de selectare de lânga aceasta.";
+
+"fc_queue_close" = "Închide";
+"fc_queue_undo" = "Anulează";
+"fc_queue_order" = "Inversează ordinea";
+"fc_queue_newest_first" = "Cele mai noi întâi";
+"fc_queue_oldest_first" = "Cele mai vechi întâi";
+"fc_queue_repeat" = "Repetă";
+"fc_queue_paste_all" = "Lipește tot";
+"fc_queue_remove" = "Elimină";
+"fc_queue_paste_from_here" = "Lipește de aici";
+"fc_queue_move_earlier" = "Mută mai devreme";
+"fc_queue_move_later" = "Mută mai târziu";
+"fc_queue_next" = "Următorul";
+"fc_queue_pasted" = "Lipit";
+"fc_queue_empty" = "Coadă goală";
+"fc_queue_separator" = "Separator";
+"fc_queue_separator_comma" = "Virgulă";
+"fc_queue_separator_space" = "Spațiu";
+"fc_queue_separator_tab" = "Tab";
+"fc_queue_separator_newline" = "Linie nouă";
+"fc_queue_separator_none" = "Niciunul";

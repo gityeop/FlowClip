@@ -28,3 +28,24 @@
 "preferences_advanced" = "Napredno";
 "format_modifiers_config" = "• Izberite s pritisnjenim %@, da kopirate, počistite oblikovanje in prilepite element.";
 "accessibility_alert_comment" = "Odobrite dostop do te aplikacije v {pane}, ki se nahaja v {settings}.\n\nKliknite gumb +, izberite Maccy in vklopite potrditveno polje poleg njega.";
+
+"fc_queue_close" = "Zapri";
+"fc_queue_undo" = "Razveljavi";
+"fc_queue_order" = "Obrni vrstni red";
+"fc_queue_newest_first" = "Najprej najnovejše";
+"fc_queue_oldest_first" = "Najprej najstarejše";
+"fc_queue_repeat" = "Ponavljaj";
+"fc_queue_paste_all" = "Prilepi vse";
+"fc_queue_remove" = "Odstrani";
+"fc_queue_paste_from_here" = "Prilepi od tukaj";
+"fc_queue_move_earlier" = "Premakni prej";
+"fc_queue_move_later" = "Premakni pozneje";
+"fc_queue_next" = "Naslednje";
+"fc_queue_pasted" = "Prilepljeno";
+"fc_queue_empty" = "Prazna čakalna vrsta";
+"fc_queue_separator" = "Ločilo";
+"fc_queue_separator_comma" = "Vejica";
+"fc_queue_separator_space" = "Presledek";
+"fc_queue_separator_tab" = "Tabulator";
+"fc_queue_separator_newline" = "Nova vrstica";
+"fc_queue_separator_none" = "Brez";

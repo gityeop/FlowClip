@@ -28,3 +28,24 @@
 "clear" = "Wyczyść";
 "accessibility_alert_comment" = "Daj dostęp tej aplikacji w {pane}, w {settings}.\n\nKliknij przycisk +, wybierz Maccy i kliknij przełącznik obok.";
 "clear_alert_comment" = "Nie możesz cofnąć tej akcji.";
+
+"fc_queue_close" = "Zamknij";
+"fc_queue_undo" = "Cofnij";
+"fc_queue_order" = "Odwróć kolejność";
+"fc_queue_newest_first" = "Najpierw najnowsze";
+"fc_queue_oldest_first" = "Najpierw najstarsze";
+"fc_queue_repeat" = "Powtarzaj";
+"fc_queue_paste_all" = "Wklej wszystko";
+"fc_queue_remove" = "Usuń";
+"fc_queue_paste_from_here" = "Wklejaj od tego miejsca";
+"fc_queue_move_earlier" = "Przesuń wcześniej";
+"fc_queue_move_later" = "Przesuń później";
+"fc_queue_next" = "Następny";
+"fc_queue_pasted" = "Wklejono";
+"fc_queue_empty" = "Pusta kolejka";
+"fc_queue_separator" = "Separator";
+"fc_queue_separator_comma" = "Przecinek";
+"fc_queue_separator_space" = "Spacja";
+"fc_queue_separator_tab" = "Tabulator";
+"fc_queue_separator_newline" = "Nowy wiersz";
+"fc_queue_separator_none" = "Brak";

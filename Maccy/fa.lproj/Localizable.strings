@@ -4,3 +4,24 @@
 "about_tooltip" = "اطلاعات بیشتری دربارهٔ برنامه بخوانید.";
 "quit_tooltip" = "خروج از برنامه.";
 "clear" = "پاک کردن";
+
+"fc_queue_close" = "بستن";
+"fc_queue_undo" = "واگرد";
+"fc_queue_order" = "وارونه کردن ترتیب";
+"fc_queue_newest_first" = "ابتدا جدیدترین";
+"fc_queue_oldest_first" = "ابتدا قدیمی‌ترین";
+"fc_queue_repeat" = "تکرار";
+"fc_queue_paste_all" = "چسباندن همه";
+"fc_queue_remove" = "حذف";
+"fc_queue_paste_from_here" = "چسباندن از اینجا";
+"fc_queue_move_earlier" = "انتقال به جلوتر";
+"fc_queue_move_later" = "انتقال به عقب‌تر";
+"fc_queue_next" = "بعدی";
+"fc_queue_pasted" = "چسبانده شد";
+"fc_queue_empty" = "صف خالی";
+"fc_queue_separator" = "جداکننده";
+"fc_queue_separator_comma" = "ویرگول";
+"fc_queue_separator_space" = "فاصله";
+"fc_queue_separator_tab" = "تب";
+"fc_queue_separator_newline" = "خط جدید";
+"fc_queue_separator_none" = "هیچ‌کدام";

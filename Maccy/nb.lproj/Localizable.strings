@@ -28,3 +28,24 @@
 "system_settings_pane" = "Personvern og sikkerhet";
 "system_preferences_name" = "System Valg";
 "system_preferences_pane" = "Sikkerhet & Personvern";
+
+"fc_queue_close" = "Lukk";
+"fc_queue_undo" = "Angre";
+"fc_queue_order" = "Snu rekkefølgen";
+"fc_queue_newest_first" = "Nyeste først";
+"fc_queue_oldest_first" = "Eldste først";
+"fc_queue_repeat" = "Gjenta";
+"fc_queue_paste_all" = "Lim inn alle";
+"fc_queue_remove" = "Fjern";
+"fc_queue_paste_from_here" = "Lim inn herfra";
+"fc_queue_move_earlier" = "Flytt tidligere";
+"fc_queue_move_later" = "Flytt senere";
+"fc_queue_next" = "Neste";
+"fc_queue_pasted" = "Limt inn";
+"fc_queue_empty" = "Tom kø";
+"fc_queue_separator" = "Skilletegn";
+"fc_queue_separator_comma" = "Komma";
+"fc_queue_separator_space" = "Mellomrom";
+"fc_queue_separator_tab" = "Tabulator";
+"fc_queue_separator_newline" = "Ny linje";
+"fc_queue_separator_none" = "Ingen";

@@ -28,3 +28,24 @@
 "system_settings_pane" = "إعدادات الخصوصية والأمان";
 "system_preferences_name" = "تفضيلات النظام";
 "system_preferences_pane" = "تفضيلات الأمان والخصوصية";
+
+"fc_queue_close" = "إغلاق";
+"fc_queue_undo" = "تراجع";
+"fc_queue_order" = "عكس الترتيب";
+"fc_queue_newest_first" = "الأحدث أولاً";
+"fc_queue_oldest_first" = "الأقدم أولاً";
+"fc_queue_repeat" = "تكرار";
+"fc_queue_paste_all" = "لصق الكل";
+"fc_queue_remove" = "إزالة";
+"fc_queue_paste_from_here" = "اللصق من هنا";
+"fc_queue_move_earlier" = "نقل إلى الأمام";
+"fc_queue_move_later" = "نقل إلى الخلف";
+"fc_queue_next" = "التالي";
+"fc_queue_pasted" = "تم اللصق";
+"fc_queue_empty" = "قائمة الانتظار فارغة";
+"fc_queue_separator" = "الفاصل";
+"fc_queue_separator_comma" = "فاصلة";
+"fc_queue_separator_space" = "مسافة";
+"fc_queue_separator_tab" = "علامة جدولة";
+"fc_queue_separator_newline" = "سطر جديد";
+"fc_queue_separator_none" = "بلا";

@@ -28,3 +28,24 @@
 "system_settings_pane" = "Privacy- en Beveiligingsinstellingen";
 "system_preferences_name" = "Systeemvoorkeuren";
 "system_preferences_pane" = "Beveiliging en Privacyvoorkeuren";
+
+"fc_queue_close" = "Sluit";
+"fc_queue_undo" = "Herstel";
+"fc_queue_order" = "Keer volgorde om";
+"fc_queue_newest_first" = "Nieuwste eerst";
+"fc_queue_oldest_first" = "Oudste eerst";
+"fc_queue_repeat" = "Herhaal";
+"fc_queue_paste_all" = "Plak alles";
+"fc_queue_remove" = "Verwijder";
+"fc_queue_paste_from_here" = "Plak vanaf hier";
+"fc_queue_move_earlier" = "Verplaats naar voren";
+"fc_queue_move_later" = "Verplaats naar achteren";
+"fc_queue_next" = "Volgende";
+"fc_queue_pasted" = "Geplakt";
+"fc_queue_empty" = "Lege wachtrij";
+"fc_queue_separator" = "Scheidingsteken";
+"fc_queue_separator_comma" = "Komma";
+"fc_queue_separator_space" = "Spatie";
+"fc_queue_separator_tab" = "Tab";
+"fc_queue_separator_newline" = "Nieuwe regel";
+"fc_queue_separator_none" = "Geen";

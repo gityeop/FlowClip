@@ -28,3 +28,24 @@
 "format_modifiers_config" = "• Selecione com %@ pressionado para copiar, limpar a formatação e colar o item.";
 "accessibility_alert_comment" = "Conceda acesso a este aplicativo em {pane}, localizado em {settings}.\n\nClique + botão, selecione Maccy e ative a caixa de seleção próxima a ele.";
 "system_preferences_name" = "Preferências do Sistema";
+
+"fc_queue_close" = "Fechar";
+"fc_queue_undo" = "Desfazer";
+"fc_queue_order" = "Inverter Ordem";
+"fc_queue_newest_first" = "Mais Recentes Primeiro";
+"fc_queue_oldest_first" = "Mais Antigos Primeiro";
+"fc_queue_repeat" = "Repetir";
+"fc_queue_paste_all" = "Colar Tudo";
+"fc_queue_remove" = "Remover";
+"fc_queue_paste_from_here" = "Colar a Partir Daqui";
+"fc_queue_move_earlier" = "Mover para Antes";
+"fc_queue_move_later" = "Mover para Depois";
+"fc_queue_next" = "Próximo";
+"fc_queue_pasted" = "Colado";
+"fc_queue_empty" = "Fila Vazia";
+"fc_queue_separator" = "Separador";
+"fc_queue_separator_comma" = "Vírgula";
+"fc_queue_separator_space" = "Espaço";
+"fc_queue_separator_tab" = "Tabulação";
+"fc_queue_separator_newline" = "Nova Linha";
+"fc_queue_separator_none" = "Nenhum";

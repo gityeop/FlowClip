@@ -28,3 +28,24 @@
 "accessibility_alert_open" = "Άνοιγμα Προτιμήσεων Συστήματος";
 "screen" = "Οθόνη";
 "system_settings_name" = "Ρυθμίσεις Συστήματος";
+
+"fc_queue_close" = "Κλείσιμο";
+"fc_queue_undo" = "Αναίρεση";
+"fc_queue_order" = "Αντιστροφή σειράς";
+"fc_queue_newest_first" = "Πρώτα τα νεότερα";
+"fc_queue_oldest_first" = "Πρώτα τα παλαιότερα";
+"fc_queue_repeat" = "Επανάληψη";
+"fc_queue_paste_all" = "Επικόλληση όλων";
+"fc_queue_remove" = "Αφαίρεση";
+"fc_queue_paste_from_here" = "Επικόλληση από εδώ";
+"fc_queue_move_earlier" = "Μετακίνηση νωρίτερα";
+"fc_queue_move_later" = "Μετακίνηση αργότερα";
+"fc_queue_next" = "Επόμενο";
+"fc_queue_pasted" = "Επικολλήθηκε";
+"fc_queue_empty" = "Κενή ουρά";
+"fc_queue_separator" = "Διαχωριστικό";
+"fc_queue_separator_comma" = "Κόμμα";
+"fc_queue_separator_space" = "Κενό διάστημα";
+"fc_queue_separator_tab" = "Στηλοθέτης";
+"fc_queue_separator_newline" = "Νέα γραμμή";
+"fc_queue_separator_none" = "Κανένα";

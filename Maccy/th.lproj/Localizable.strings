@@ -28,3 +28,24 @@
 "system_settings_pane" = "ความเป็นส่วนตัวและความปลอดภัย";
 "system_preferences_name" = "การตั้งค่าระบบ";
 "system_preferences_pane" = "ความปลอดภัยและความเป็นส่วนตัว";
+
+"fc_queue_close" = "ปิด";
+"fc_queue_undo" = "เลิกทำ";
+"fc_queue_order" = "กลับลำดับ";
+"fc_queue_newest_first" = "ใหม่สุดก่อน";
+"fc_queue_oldest_first" = "เก่าสุดก่อน";
+"fc_queue_repeat" = "ทำซ้ำ";
+"fc_queue_paste_all" = "วางทั้งหมด";
+"fc_queue_remove" = "เอาออก";
+"fc_queue_paste_from_here" = "วางจากตรงนี้";
+"fc_queue_move_earlier" = "ย้ายไปก่อนหน้า";
+"fc_queue_move_later" = "ย้ายไปทีหลัง";
+"fc_queue_next" = "ถัดไป";
+"fc_queue_pasted" = "วางแล้ว";
+"fc_queue_empty" = "คิวว่าง";
+"fc_queue_separator" = "ตัวคั่น";
+"fc_queue_separator_comma" = "จุลภาค";
+"fc_queue_separator_space" = "เว้นวรรค";
+"fc_queue_separator_tab" = "แท็บ";
+"fc_queue_separator_newline" = "ขึ้นบรรทัดใหม่";
+"fc_queue_separator_none" = "ไม่มี";

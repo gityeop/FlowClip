@@ -28,3 +28,24 @@
 "system_settings_pane" = "Cài đặt bảo mật và quyền riêng tư";
 "system_preferences_name" = "Thiết lập Hệ thống";
 "system_preferences_pane" = "Tùy chọn Bảo mật & Quyền riêng tư";
+
+"fc_queue_close" = "Đóng";
+"fc_queue_undo" = "Hoàn tác";
+"fc_queue_order" = "Đảo thứ tự";
+"fc_queue_newest_first" = "Mới nhất trước";
+"fc_queue_oldest_first" = "Cũ nhất trước";
+"fc_queue_repeat" = "Lặp lại";
+"fc_queue_paste_all" = "Dán tất cả";
+"fc_queue_remove" = "Gỡ bỏ";
+"fc_queue_paste_from_here" = "Dán từ đây";
+"fc_queue_move_earlier" = "Chuyển lên trước";
+"fc_queue_move_later" = "Chuyển ra sau";
+"fc_queue_next" = "Tiếp theo";
+"fc_queue_pasted" = "Đã dán";
+"fc_queue_empty" = "Hàng đợi trống";
+"fc_queue_separator" = "Dấu phân cách";
+"fc_queue_separator_comma" = "Dấu phẩy";
+"fc_queue_separator_space" = "Dấu cách";
+"fc_queue_separator_tab" = "Tab";
+"fc_queue_separator_newline" = "Dòng mới";
+"fc_queue_separator_none" = "Không có";

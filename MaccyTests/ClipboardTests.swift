@@ -28,6 +28,7 @@ class ClipboardTests: XCTestCase {
   let savedIgnoredApps = Defaults[.ignoredApps]
   let savedIgnoredPasteboardTypes = Defaults[.ignoredPasteboardTypes]
   let savedRemoveFormattingByDefault = Defaults[.removeFormattingByDefault]
+  let savedQueuePasteLifo = Defaults[.queuePasteLifo]
   let savedQueueAutoSplitText = Defaults[.queueAutoSplitText]
   let savedQueueSeparator = Defaults[.queueSeparator]
   let savedCustomQueueSeparator = Defaults[.customQueueSeparator]
@@ -39,6 +40,7 @@ class ClipboardTests: XCTestCase {
     super.setUp()
     Defaults[.ignoreAllAppsExceptListed] = false
     Defaults[.ignoreEvents] = false
+    Defaults[.queuePasteLifo] = false
     QueueClipboard.shared.clear()
   }
 
@@ -51,6 +53,7 @@ class ClipboardTests: XCTestCase {
     Defaults[.ignoredApps] = savedIgnoredApps
     Defaults[.ignoredPasteboardTypes] = savedIgnoredPasteboardTypes
     Defaults[.removeFormattingByDefault] = savedRemoveFormattingByDefault
+    Defaults[.queuePasteLifo] = savedQueuePasteLifo
     Defaults[.queueAutoSplitText] = savedQueueAutoSplitText
     Defaults[.queueSeparator] = savedQueueSeparator
     Defaults[.customQueueSeparator] = savedCustomQueueSeparator

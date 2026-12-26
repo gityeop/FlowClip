@@ -28,3 +28,24 @@
 "accessibility_alert_comment" = "Piešķirt piekļuvi šai lietotnei izvelnē {pane}, kas atrodas {settings}.\n\nNoklikšķiniet uz + pogas, atlasiet Maccy un ieslēdziet tai blakus esošo izvēles ķeksīti.";
 "clear_alert_cancel" = "Atcelt";
 "accessibility_alert_message" = "“Maccy” vēlas kontrolēt šo datoru, izmantojot pieejamības līdzekļus.";
+
+"fc_queue_close" = "Aizvērt";
+"fc_queue_undo" = "Atsaukt";
+"fc_queue_order" = "Apgriezt secību";
+"fc_queue_newest_first" = "Vispirms jaunākie";
+"fc_queue_oldest_first" = "Vispirms vecākie";
+"fc_queue_repeat" = "Atkārtot";
+"fc_queue_paste_all" = "Ielīmēt visu";
+"fc_queue_remove" = "Noņemt";
+"fc_queue_paste_from_here" = "Ielīmēt no šejienes";
+"fc_queue_move_earlier" = "Pārvietot agrāk";
+"fc_queue_move_later" = "Pārvietot vēlāk";
+"fc_queue_next" = "Nākamais";
+"fc_queue_pasted" = "Ielīmēts";
+"fc_queue_empty" = "Rinda ir tukša";
+"fc_queue_separator" = "Atdalītājs";
+"fc_queue_separator_comma" = "Komats";
+"fc_queue_separator_space" = "Atstarpe";
+"fc_queue_separator_tab" = "Tabulators";
+"fc_queue_separator_newline" = "Jauna rinda";
+"fc_queue_separator_none" = "Nav";

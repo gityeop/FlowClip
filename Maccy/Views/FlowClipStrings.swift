@@ -38,6 +38,27 @@ enum FlowClipStrings {
   }
   static var queuePositionHelp: String { string("fc_queue_position_help", "Paste order in the queue") }
 
+  static var queueClose: String { string("fc_queue_close", "Close") }
+  static var queueUndo: String { string("fc_queue_undo", "Undo") }
+  static var queueOrder: String { string("fc_queue_order", "Reverse Order") }
+  static var queueNewestFirst: String { string("fc_queue_newest_first", "Newest First") }
+  static var queueOldestFirst: String { string("fc_queue_oldest_first", "Oldest First") }
+  static var queueRepeat: String { string("fc_queue_repeat", "Repeat") }
+  static var queuePasteAll: String { string("fc_queue_paste_all", "Paste All") }
+  static var queueRemove: String { string("fc_queue_remove", "Remove") }
+  static var queuePasteFromHere: String { string("fc_queue_paste_from_here", "Paste from Here") }
+  static var queueMoveEarlier: String { string("fc_queue_move_earlier", "Move Earlier") }
+  static var queueMoveLater: String { string("fc_queue_move_later", "Move Later") }
+  static var queueNext: String { string("fc_queue_next", "Next") }
+  static var queuePasted: String { string("fc_queue_pasted", "Pasted") }
+  static var queueEmpty: String { string("fc_queue_empty", "Empty Queue") }
+  static var queueSeparator: String { string("fc_queue_separator", "Separator") }
+  static var queueSeparatorComma: String { string("fc_queue_separator_comma", "Comma") }
+  static var queueSeparatorSpace: String { string("fc_queue_separator_space", "Space") }
+  static var queueSeparatorTab: String { string("fc_queue_separator_tab", "Tab") }
+  static var queueSeparatorNewline: String { string("fc_queue_separator_newline", "New Line") }
+  static var queueSeparatorNone: String { string("fc_queue_separator_none", "None") }
+
   static var showPreviewPanel: String { string("fc_show_preview_panel", "Show preview panel") }
   static var showItemDetails: String { string("fc_show_item_details", "Show item details (app, time, type)") }
 }

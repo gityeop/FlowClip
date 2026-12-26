@@ -60,3 +60,24 @@
 "fc_number_of_copies" = "복사 횟수";
 "fc_files" = "파일 수";
 "fc_actions" = "작업";
+
+"fc_queue_close" = "닫기";
+"fc_queue_undo" = "되돌리기";
+"fc_queue_order" = "순서 뒤집기";
+"fc_queue_newest_first" = "최근 복사한 것부터";
+"fc_queue_oldest_first" = "먼저 복사한 것부터";
+"fc_queue_repeat" = "반복";
+"fc_queue_paste_all" = "모두 붙여넣기";
+"fc_queue_remove" = "빼기";
+"fc_queue_paste_from_here" = "여기부터 붙여넣기";
+"fc_queue_move_earlier" = "앞으로 이동";
+"fc_queue_move_later" = "뒤로 이동";
+"fc_queue_next" = "다음";
+"fc_queue_pasted" = "붙여넣음";
+"fc_queue_empty" = "빈 큐";
+"fc_queue_separator" = "구분자";
+"fc_queue_separator_comma" = "쉼표";
+"fc_queue_separator_space" = "공백";
+"fc_queue_separator_tab" = "탭";
+"fc_queue_separator_newline" = "줄바꿈";
+"fc_queue_separator_none" = "없음";

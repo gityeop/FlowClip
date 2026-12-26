@@ -28,9 +28,9 @@ Grant FlowClip Accessibility access in System Settings → Privacy & Security, t
 
 1. Open the queue with **⌥⇧V**. Start with an empty queue.
 2. Copy `Seoul` and then `Busan` separately with **⌘C**.
-3. Press **⌘V** twice, moving to a new line between pastes. The default order is newest first, so you get `Busan` then `Seoul`. Choose oldest first to follow the original copy order.
+3. Press **⌘V** twice, moving to a new line between pastes. New installs paste in the order you copied, so you get `Seoul` then `Busan`. The order button in the queue window reverses it. Hover over a button to see the result before you click.
 
-For a list, assign a shortcut to paste all items in Settings and choose a separator. **⌥⇧Delete** clears the queue.
+For a list, choose a separator in the queue window and click the paste-all button, or assign a shortcut to it in Settings. Only text that is still waiting is pasted. Custom separators are typed in Settings. **⌥⇧Delete** clears the queue.
 
 ## Recent changes
 

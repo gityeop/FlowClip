@@ -131,6 +131,26 @@
 		DAFE2DDA268A521B00990986 /* String+Shortened.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFE2DD9268A521A00990986 /* String+Shortened.swift */; };
 		DAFE2DE9268A9B1B00990986 /* HistoryItemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFE2DE8268A9B1B00990986 /* HistoryItemTests.swift */; };
 		DAFEF0B8249D7DEE006029E8 /* KeyboardShortcuts.Name+Shortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFEF0B7249D7DEE006029E8 /* KeyboardShortcuts.Name+Shortcuts.swift */; };
+		440D7D63ACEAA93DD9898B9B /* QueueClipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC9601AB39DD43352071FA6 /* QueueClipboard.swift */; };
+		3344045C821CA4B3EA5644B5 /* QueueTextSplitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDD4B187F1A2EB9C9E45B3D1 /* QueueTextSplitter.swift */; };
+		A33B2638D0709A6C868B020B /* QueueClipboardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8A693A85D1F2E424A08AD86 /* QueueClipboardManager.swift */; };
+		81A58E2EA5C0B3E025CD0D3F /* QueueContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87AC7274BBB413A603E85128 /* QueueContentView.swift */; };
+		9310FA948AE85E2470B0A87A /* QueueArrangement.swift in Sources */ = {isa = PBXBuildFile; fileRef = A32614EE7B61E2D879259566 /* QueueArrangement.swift */; };
+		A7FBDC3F3EDF1B34B606622E /* QueueItemContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8C4618057A921631772E0C4 /* QueueItemContent.swift */; };
+		93148C2B5B702C4CF3006DD0 /* QueueSeparatorChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2899B8BFF8798248F0686DC7 /* QueueSeparatorChoice.swift */; };
+		01E91A112FB09F6428EF6737 /* QueueDefaultsMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD485ECC2B7CAEBCFCD98ED /* QueueDefaultsMigration.swift */; };
+		2B73146DBF97EF206EE0CA16 /* QueueFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7566EAF2C9AD7EB477DBA09 /* QueueFlow.swift */; };
+		F889ADE7DFD07CEB0253B9DB /* QueueGlyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C459E9DAAB30A87AFD73428 /* QueueGlyph.swift */; };
+		AEBDBD68A3964C1912D1DB95 /* QueueStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 592F94CEC21D75DF9E2287BA /* QueueStyle.swift */; };
+		5B3E4DB79497FD09F9AE3761 /* QueueWindowModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4C1F9641E7E73497257998B /* QueueWindowModel.swift */; };
+		EC46EA659F1261EFECC7600C /* QueuePieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7119D2AD83D2485194F40C9 /* QueuePieceView.swift */; };
+		20A9AFBCA48EA0103896D908 /* QueuePiecesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3859DBE05703AD175E19C1C2 /* QueuePiecesView.swift */; };
+		415AB1377C8A32687ECBB2EF /* QueueHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDCB9FC32CFD77CD7A82CAD6 /* QueueHeaderView.swift */; };
+		9EF7DA434510DCE2F605BC3A /* QueuePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59BD5B43751FC3952A95EAF /* QueuePanel.swift */; };
+		66062BC25A169CB9BEB44D9E /* QueueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285D3B95975C771BD3C283DB /* QueueTests.swift */; };
+		4DB537EA8BF8E09790283431 /* QueueFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A6233B460122B8D9B40A4F /* QueueFlowTests.swift */; };
+		E87D4F1A2B86DF80D8A8A244 /* QueueDefaultsMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08DABB6A73D4C15562E22A6B /* QueueDefaultsMigrationTests.swift */; };
+		FEE34D5210D988DFB80F9C41 /* QueueSeparatorSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 082CE32D1235509C6C9674C5 /* QueueSeparatorSettingsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -526,6 +546,26 @@
 		DAFE2DD9268A521A00990986 /* String+Shortened.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Shortened.swift"; sourceTree = "<group>"; };
 		DAFE2DE8268A9B1B00990986 /* HistoryItemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryItemTests.swift; sourceTree = "<group>"; };
 		DAFEF0B7249D7DEE006029E8 /* KeyboardShortcuts.Name+Shortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "KeyboardShortcuts.Name+Shortcuts.swift"; sourceTree = "<group>"; };
+		9AC9601AB39DD43352071FA6 /* QueueClipboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueClipboard.swift; sourceTree = "<group>"; };
+		CDD4B187F1A2EB9C9E45B3D1 /* QueueTextSplitter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueTextSplitter.swift; sourceTree = "<group>"; };
+		E8A693A85D1F2E424A08AD86 /* QueueClipboardManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueClipboardManager.swift; sourceTree = "<group>"; };
+		87AC7274BBB413A603E85128 /* QueueContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueContentView.swift; sourceTree = "<group>"; };
+		A32614EE7B61E2D879259566 /* QueueArrangement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueArrangement.swift; sourceTree = "<group>"; };
+		C8C4618057A921631772E0C4 /* QueueItemContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueItemContent.swift; sourceTree = "<group>"; };
+		2899B8BFF8798248F0686DC7 /* QueueSeparatorChoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueSeparatorChoice.swift; sourceTree = "<group>"; };
+		0DD485ECC2B7CAEBCFCD98ED /* QueueDefaultsMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueDefaultsMigration.swift; sourceTree = "<group>"; };
+		A7566EAF2C9AD7EB477DBA09 /* QueueFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueFlow.swift; sourceTree = "<group>"; };
+		8C459E9DAAB30A87AFD73428 /* QueueGlyph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueGlyph.swift; sourceTree = "<group>"; };
+		592F94CEC21D75DF9E2287BA /* QueueStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueStyle.swift; sourceTree = "<group>"; };
+		E4C1F9641E7E73497257998B /* QueueWindowModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueWindowModel.swift; sourceTree = "<group>"; };
+		C7119D2AD83D2485194F40C9 /* QueuePieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueuePieceView.swift; sourceTree = "<group>"; };
+		3859DBE05703AD175E19C1C2 /* QueuePiecesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueuePiecesView.swift; sourceTree = "<group>"; };
+		BDCB9FC32CFD77CD7A82CAD6 /* QueueHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueHeaderView.swift; sourceTree = "<group>"; };
+		C59BD5B43751FC3952A95EAF /* QueuePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueuePanel.swift; sourceTree = "<group>"; };
+		285D3B95975C771BD3C283DB /* QueueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueTests.swift; sourceTree = "<group>"; };
+		E7A6233B460122B8D9B40A4F /* QueueFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueFlowTests.swift; sourceTree = "<group>"; };
+		08DABB6A73D4C15562E22A6B /* QueueDefaultsMigrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueDefaultsMigrationTests.swift; sourceTree = "<group>"; };
+		082CE32D1235509C6C9674C5 /* QueueSeparatorSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueSeparatorSettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -617,6 +657,29 @@
 			path = MaccyUITests;
 			sourceTree = "<group>";
 		};
+		DBA0EE75243ACA7704772BE2 /* Queue */ = {
+			isa = PBXGroup;
+			children = (
+				A32614EE7B61E2D879259566 /* QueueArrangement.swift */,
+				C8C4618057A921631772E0C4 /* QueueItemContent.swift */,
+				2899B8BFF8798248F0686DC7 /* QueueSeparatorChoice.swift */,
+				0DD485ECC2B7CAEBCFCD98ED /* QueueDefaultsMigration.swift */,
+				A7566EAF2C9AD7EB477DBA09 /* QueueFlow.swift */,
+				8C459E9DAAB30A87AFD73428 /* QueueGlyph.swift */,
+				592F94CEC21D75DF9E2287BA /* QueueStyle.swift */,
+				E4C1F9641E7E73497257998B /* QueueWindowModel.swift */,
+				C7119D2AD83D2485194F40C9 /* QueuePieceView.swift */,
+				3859DBE05703AD175E19C1C2 /* QueuePiecesView.swift */,
+				BDCB9FC32CFD77CD7A82CAD6 /* QueueHeaderView.swift */,
+				C59BD5B43751FC3952A95EAF /* QueuePanel.swift */,
+				9AC9601AB39DD43352071FA6 /* QueueClipboard.swift */,
+				CDD4B187F1A2EB9C9E45B3D1 /* QueueTextSplitter.swift */,
+				E8A693A85D1F2E424A08AD86 /* QueueClipboardManager.swift */,
+				87AC7274BBB413A603E85128 /* QueueContentView.swift */,
+			);
+			path = Queue;
+			sourceTree = "<group>";
+		};
 		DA181178247D150B00066D55 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
@@ -625,6 +688,7 @@
 				DA689FC32C1CF0F00009B887 /* AppearanceSettingsPane.swift */,
 				DA689FCD2C1DEE570009B887 /* AppearanceSettings.strings */,
 				DAA5ACB12C1B3F8800B58513 /* GeneralSettingsPane.swift */,
+				082CE32D1235509C6C9674C5 /* QueueSeparatorSettingsView.swift */,
 				DAA5ACB32C1B803000B58513 /* GeneralSettings.strings */,
 				DA9C3C632C20E1E80056795D /* IgnoreSettingsPane */,
 				DA9C3C442C207AF80056795D /* IgnoreSettingsPane.swift */,
@@ -683,6 +747,9 @@
 				DA360DB21E3DF137005C6F6B /* HistoryTests.swift */,
 				DA1EDE422045B35300479723 /* HistoryDecoratorTests.swift */,
 				DAFE2DE8268A9B1B00990986 /* HistoryItemTests.swift */,
+				285D3B95975C771BD3C283DB /* QueueTests.swift */,
+				E7A6233B460122B8D9B40A4F /* QueueFlowTests.swift */,
+				08DABB6A73D4C15562E22A6B /* QueueDefaultsMigrationTests.swift */,
 				DA384E85232746D800603999 /* SearchTests.swift */,
 				DA696BD12401EEE900DE80CF /* SorterTests.swift */,
 				DA360DB41E3DF137005C6F6B /* Info.plist */,
@@ -767,6 +834,7 @@
 				DA68F91F28BD819E007E2F25 /* Intents */,
 				DA05B50F2C234C1C006980FE /* Models */,
 				DA3BCB902C3EEC1000B01BC1 /* Observables */,
+				DBA0EE75243ACA7704772BE2 /* Queue */,
 				DA181178247D150B00066D55 /* Settings */,
 				DA21AD3C249E85BD003E7C98 /* Sounds */,
 				DA19690C2C3EEF9300258481 /* Views */,
@@ -1018,6 +1086,9 @@
 				DA3CE8001E44A62500B3AA98 /* ClipboardTests.swift in Sources */,
 				DA1EDE432045B35300479723 /* HistoryDecoratorTests.swift in Sources */,
 				DAE2850223225BD90080E394 /* ColorImageTests.swift in Sources */,
+				66062BC25A169CB9BEB44D9E /* QueueTests.swift in Sources */,
+				4DB537EA8BF8E09790283431 /* QueueFlowTests.swift in Sources */,
+				E87D4F1A2B86DF80D8A8A244 /* QueueDefaultsMigrationTests.swift in Sources */,
 				DA384E86232746D800603999 /* SearchTests.swift in Sources */,
 				DA696BD22401EEE900DE80CF /* SorterTests.swift in Sources */,
 				DA360DB31E3DF137005C6F6B /* HistoryTests.swift in Sources */,
@@ -1063,6 +1134,23 @@
 				DAA5ACCA2C1BEE8A00B58513 /* SoftwareUpdater.swift in Sources */,
 				DAA5ACB22C1B3F8800B58513 /* GeneralSettingsPane.swift in Sources */,
 				DA1969122C3F0DD200258481 /* HistoryItemView.swift in Sources */,
+				440D7D63ACEAA93DD9898B9B /* QueueClipboard.swift in Sources */,
+				3344045C821CA4B3EA5644B5 /* QueueTextSplitter.swift in Sources */,
+				A33B2638D0709A6C868B020B /* QueueClipboardManager.swift in Sources */,
+				81A58E2EA5C0B3E025CD0D3F /* QueueContentView.swift in Sources */,
+				9310FA948AE85E2470B0A87A /* QueueArrangement.swift in Sources */,
+				A7FBDC3F3EDF1B34B606622E /* QueueItemContent.swift in Sources */,
+				93148C2B5B702C4CF3006DD0 /* QueueSeparatorChoice.swift in Sources */,
+				01E91A112FB09F6428EF6737 /* QueueDefaultsMigration.swift in Sources */,
+				2B73146DBF97EF206EE0CA16 /* QueueFlow.swift in Sources */,
+				F889ADE7DFD07CEB0253B9DB /* QueueGlyph.swift in Sources */,
+				AEBDBD68A3964C1912D1DB95 /* QueueStyle.swift in Sources */,
+				5B3E4DB79497FD09F9AE3761 /* QueueWindowModel.swift in Sources */,
+				EC46EA659F1261EFECC7600C /* QueuePieceView.swift in Sources */,
+				20A9AFBCA48EA0103896D908 /* QueuePiecesView.swift in Sources */,
+				415AB1377C8A32687ECBB2EF /* QueueHeaderView.swift in Sources */,
+				9EF7DA434510DCE2F605BC3A /* QueuePanel.swift in Sources */,
+				FEE34D5210D988DFB80F9C41 /* QueueSeparatorSettingsView.swift in Sources */,
 				3E9C1BB2396F90D9777CA0BA /* FlowClipStrings.swift in Sources */,
 				937C55E5CAF4F15E4B25D6AC /* ItemActions.swift in Sources */,
 				EDF9734A370131CA973AC3BD /* ActionPanelView.swift in Sources */,

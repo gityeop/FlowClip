@@ -28,3 +28,24 @@
 "system_settings_pane" = "“プライバシーとセキュリティ”";
 "system_preferences_name" = "システム環境設定の";
 "system_preferences_pane" = "“セキュリティとプライバシー”";
+
+"fc_queue_close" = "閉じる";
+"fc_queue_undo" = "取り消す";
+"fc_queue_order" = "順序を逆にする";
+"fc_queue_newest_first" = "新しい順";
+"fc_queue_oldest_first" = "古い順";
+"fc_queue_repeat" = "繰り返す";
+"fc_queue_paste_all" = "すべてペースト";
+"fc_queue_remove" = "取り除く";
+"fc_queue_paste_from_here" = "ここからペースト";
+"fc_queue_move_earlier" = "前に移動";
+"fc_queue_move_later" = "後ろに移動";
+"fc_queue_next" = "次";
+"fc_queue_pasted" = "ペースト済み";
+"fc_queue_empty" = "キューは空です";
+"fc_queue_separator" = "区切り";
+"fc_queue_separator_comma" = "コンマ";
+"fc_queue_separator_space" = "スペース";
+"fc_queue_separator_tab" = "タブ";
+"fc_queue_separator_newline" = "改行";
+"fc_queue_separator_none" = "なし";

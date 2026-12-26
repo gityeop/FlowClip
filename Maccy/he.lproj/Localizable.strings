@@ -28,3 +28,24 @@
 "system_settings_pane" = "הגדרות פרטיות ואבטחה";
 "system_preferences_name" = "העדפות מערכת";
 "system_preferences_pane" = "העדפות אבטחה ופרטיות";
+
+"fc_queue_close" = "סגירה";
+"fc_queue_undo" = "ביטול";
+"fc_queue_order" = "היפוך הסדר";
+"fc_queue_newest_first" = "החדש תחילה";
+"fc_queue_oldest_first" = "הישן תחילה";
+"fc_queue_repeat" = "חזרה";
+"fc_queue_paste_all" = "הדבקת הכול";
+"fc_queue_remove" = "הסרה";
+"fc_queue_paste_from_here" = "הדבקה מכאן";
+"fc_queue_move_earlier" = "הזזה מוקדם יותר";
+"fc_queue_move_later" = "הזזה מאוחר יותר";
+"fc_queue_next" = "הבא";
+"fc_queue_pasted" = "הודבק";
+"fc_queue_empty" = "התור ריק";
+"fc_queue_separator" = "מפריד";
+"fc_queue_separator_comma" = "פסיק";
+"fc_queue_separator_space" = "רווח";
+"fc_queue_separator_tab" = "טאב";
+"fc_queue_separator_newline" = "שורה חדשה";
+"fc_queue_separator_none" = "ללא";

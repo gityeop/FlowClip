@@ -25,12 +25,7 @@
 "Regex" = "Regular expressions";
 "Mixed" = "Mixed";
 "NotificationsAndSounds" = "Notifications and sounds 􀱁";
-"QueuePasteSeparator" = "Queue paste separator:";
-"None" = "None";
-"Space" = "Space";
-"Newline" = "Newline";
-"Comma" = "Comma";
-"Custom" = "Custom";
+"QueuePasteSeparator" = "Custom separator:";
 "CustomSeparatorTooltip" = "You can use escape sequences like \\n (newline), \\t (tab), \\r (carriage return).";
 "QueueSeparatorPreset" = "Preset:";
 "QueueSeparatorSaveToPreset" = "Save to preset %d";

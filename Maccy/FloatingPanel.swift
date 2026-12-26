@@ -43,6 +43,7 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
     statusBarButton: NSStatusBarButton? = nil,
     sizePersistenceKey: Defaults.Key<NSSize> = .windowSize,
     positionPersistenceKey: Defaults.Key<NSPoint> = .windowPosition,
+    hostingSizingOptions: NSHostingSizingOptions? = nil,
     onClose: @escaping () -> Void,
     onEndLiveResize: (() -> Void)? = nil,
     view: () -> Content
@@ -80,11 +81,15 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
     suppressStandardWindowButtons()
 
 
-    contentView = CustomHostingView(
+    let hostingView = CustomHostingView(
       rootView: view()
         // The safe area is ignored because the title bar still interferes with the geometry
         .ignoresSafeArea()
     )
+    if let hostingSizingOptions {
+      hostingView.sizingOptions = hostingSizingOptions
+    }
+    contentView = hostingView
     contentView?.layer?.cornerRadius = Popup.cornerRadius + Popup.horizontalPadding
   }
 

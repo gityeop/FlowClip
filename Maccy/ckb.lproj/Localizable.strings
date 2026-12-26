@@ -28,3 +28,24 @@
 "system_settings_pane" = "رێکخستنەکانی تایبەتێتی و ئاسایش";
 "system_preferences_name" = "هەڵبژاردەکانی سیستەم";
 "system_preferences_pane" = "هەڵبژاردەکانی ئاسایش و تایبەتێti";
+
+"fc_queue_close" = "داخستن";
+"fc_queue_undo" = "گەڕاندنەوە";
+"fc_queue_order" = "پێچەوانەکردنی ڕیزبەندی";
+"fc_queue_newest_first" = "نوێترین لە پێشدا";
+"fc_queue_oldest_first" = "کۆنترین لە پێشدا";
+"fc_queue_repeat" = "دووبارەکردنەوە";
+"fc_queue_paste_all" = "لکاندنی هەموو";
+"fc_queue_remove" = "لابردن";
+"fc_queue_paste_from_here" = "لکاندن لێرەوە";
+"fc_queue_move_earlier" = "بردنە پێشتر";
+"fc_queue_move_later" = "بردنە دواتر";
+"fc_queue_next" = "دواتر";
+"fc_queue_pasted" = "لکێنرا";
+"fc_queue_empty" = "ڕیز بەتاڵە";
+"fc_queue_separator" = "جیاکەرەوە";
+"fc_queue_separator_comma" = "کۆما";
+"fc_queue_separator_space" = "بۆشایی";
+"fc_queue_separator_tab" = "تاب";
+"fc_queue_separator_newline" = "دێڕی نوێ";
+"fc_queue_separator_none" = "هیچ";

@@ -28,3 +28,24 @@
 "system_settings_pane" = "Gizlilik ve Güvenlik";
 "system_preferences_name" = "Sistem Tercihleri";
 "system_preferences_pane" = "Güvenlik ve Gizlilik Tercihleri";
+
+"fc_queue_close" = "Kapat";
+"fc_queue_undo" = "Geri Al";
+"fc_queue_order" = "Sırayı Ters Çevir";
+"fc_queue_newest_first" = "Önce En Yeni";
+"fc_queue_oldest_first" = "Önce En Eski";
+"fc_queue_repeat" = "Yinele";
+"fc_queue_paste_all" = "Tümünü Yapıştır";
+"fc_queue_remove" = "Çıkar";
+"fc_queue_paste_from_here" = "Buradan Yapıştır";
+"fc_queue_move_earlier" = "Öne Taşı";
+"fc_queue_move_later" = "Sona Doğru Taşı";
+"fc_queue_next" = "Sıradaki";
+"fc_queue_pasted" = "Yapıştırıldı";
+"fc_queue_empty" = "Kuyruk Boş";
+"fc_queue_separator" = "Ayırıcı";
+"fc_queue_separator_comma" = "Virgül";
+"fc_queue_separator_space" = "Boşluk";
+"fc_queue_separator_tab" = "Sekme";
+"fc_queue_separator_newline" = "Yeni Satır";
+"fc_queue_separator_none" = "Yok";

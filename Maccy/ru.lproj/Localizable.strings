@@ -28,3 +28,24 @@
 "system_settings_pane" = "«Конфиденциальность и безопасность»";
 "system_preferences_name" = "Системных настройках";
 "system_preferences_pane" = "«Защита и безопасность»";
+
+"fc_queue_close" = "Закрыть";
+"fc_queue_undo" = "Отменить";
+"fc_queue_order" = "Обратный порядок";
+"fc_queue_newest_first" = "Сначала новые";
+"fc_queue_oldest_first" = "Сначала старые";
+"fc_queue_repeat" = "Повторять";
+"fc_queue_paste_all" = "Вставить все";
+"fc_queue_remove" = "Убрать";
+"fc_queue_paste_from_here" = "Вставлять отсюда";
+"fc_queue_move_earlier" = "Переместить раньше";
+"fc_queue_move_later" = "Переместить позже";
+"fc_queue_next" = "Следующий";
+"fc_queue_pasted" = "Вставлено";
+"fc_queue_empty" = "Очередь пуста";
+"fc_queue_separator" = "Разделитель";
+"fc_queue_separator_comma" = "Запятая";
+"fc_queue_separator_space" = "Пробел";
+"fc_queue_separator_tab" = "Табуляция";
+"fc_queue_separator_newline" = "Новая строка";
+"fc_queue_separator_none" = "Нет";
