@@ -6,6 +6,30 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>1.0.28</title>
+      <description>
+        <![CDATA[
+<ul>
+  <li>The queue window now shows items in paste order with their separators, so you can see the result before you paste. Hover over a button to preview what it does.</li>
+  <li>Pick the separator in the queue window: comma, space, tab, new line, none, or your own. A new paste-all button pastes the text still waiting in the queue.</li>
+  <li>Removed the wrong item? An Undo button appears for 9 seconds after you remove items or clear the queue.</li>
+  <li>The last item is no longer followed by an extra separator, unless Repeat is on. Paste All no longer pastes items you have already pasted.</li>
+  <li>Changed: clicking a queue item now makes it the next one ⌘V pastes, instead of pasting it right away. Auto-split is now only in Settings, and ⌥⇧Delete clears the queue by default.</li>
+  <li>Your existing queue settings are kept. Only new installs start with oldest first and no separator.</li>
+</ul>
+        ]]>
+      </description>
+      <pubDate>Tue, 29 Dec 2026 13:09:58 +0900</pubDate>
+      <releaseNotesLink>https://github.com/gityeop/FlowClip/releases/tag/v1.0.28</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure
+        url="https://github.com/gityeop/FlowClip/releases/download/v1.0.28/FlowClip.zip"
+        sparkle:version="29"
+        sparkle:shortVersionString="1.0.28"
+        length="7499877"
+        type="application/octet-stream" />
+    </item>
+    <item>
       <title>1.0.27</title>
       <description>
         <![CDATA[
