@@ -47,24 +47,29 @@ struct QueueContentView: View {
       QueueHeaderView(model: model, palette: palette)
         .frame(height: QueueFlow.headerHeight)
 
-      QueuePiecesView(
-        flow: flow,
-        arrangement: shown,
-        model: model,
-        palette: palette
-      )
-      .frame(height: flow.viewportHeight)
-      .offset(y: QueueFlow.headerHeight)
-      .opacity(isPreview ? 0.62 : 1)
-      .animation(.linear(duration: 0.18), value: isPreview)
+      // Discard the whole list on Clear before the viewport shrinks and clips outgoing pieces.
+      ZStack(alignment: .topLeading) {
+        QueuePiecesView(
+          flow: flow,
+          arrangement: shown,
+          model: model,
+          palette: palette
+        )
+        .frame(height: flow.viewportHeight)
+        .offset(y: QueueFlow.headerHeight)
+        .opacity(isPreview ? 0.62 : 1)
+        .animation(.linear(duration: 0.18), value: isPreview)
 
-      if flow.hasFooter, let ghost = flow.ghost, let returning = shown.returning {
-        QueueGhostView(item: returning, size: ghost.size, palette: palette)
-          .offset(x: ghost.minX, y: ghost.minY)
-          .opacity(isPreview ? 0.62 : 1)
-          .transition(.opacity.animation(.linear(duration: 0.2)))
-          .accessibilityHidden(true)
+        if flow.hasFooter, let ghost = flow.ghost, let returning = shown.returning {
+          QueueGhostView(item: returning, size: ghost.size, palette: palette)
+            .offset(x: ghost.minX, y: ghost.minY)
+            .opacity(isPreview ? 0.62 : 1)
+            .transition(.opacity.animation(.linear(duration: 0.2)))
+            .accessibilityHidden(true)
+        }
       }
+      .id(queue.clearGeneration)
+      .transition(.identity)
 
       pasteAllButton(isEnabled: !arrangement.bulk.isEmpty)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)

@@ -8,6 +8,8 @@ class AppState: Sendable {
   static let shared = AppState()
 
   weak var appDelegate: AppDelegate?
+  // One event monitor for the app, independent of the history view lifetime.
+  let modifierFlags = ModifierFlags()
   var popup: Popup
   var history: History
   var footer: Footer

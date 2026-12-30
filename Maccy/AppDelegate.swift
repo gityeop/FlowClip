@@ -6,6 +6,21 @@ import SwiftUI
 class AppDelegate: NSObject, NSApplicationDelegate {
   var panel: FloatingPanel<ContentView>!
   var queuePanel: QueuePanel!
+  private var historyCleanup: Task<Void, Never>?
+
+  private func historyDidClose() {
+    AppState.shared.popup.reset()
+    historyCleanup?.cancel()
+    // Keep the list warm across quick consecutive pastes.
+    historyCleanup = Task { @MainActor [weak self] in
+      try? await Task.sleep(for: .seconds(5))
+      guard !Task.isCancelled, let panel = self?.panel, !panel.isPresented else { return }
+      panel.contentView = nil
+      for item in AppState.shared.history.all {
+        item.cleanupImages()
+      }
+    }
+  }
 
   @objc
   private lazy var statusItem: NSStatusItem = {
@@ -106,7 +121,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       contentRect: NSRect(origin: .zero, size: Defaults[.windowSize]),
       identifier: Bundle.main.bundleIdentifier ?? "org.p0deje.Maccy",
       statusBarButton: statusItem.button,
-      onClose: { AppState.shared.popup.reset() },
+      onClose: { [weak self] in self?.historyDidClose() },
       onEndLiveResize: {
         if AppState.shared.popup.needsResize {
           AppState.shared.popup.resize(height: AppState.shared.popup.contentHeight)
@@ -114,6 +129,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       }
     ) {
       ContentView()
+    }
+    // Rebuilding the presentation must not fetch and redecorate the history.
+    Task { @MainActor in
+      try? await AppState.shared.history.load()
     }
     panel.isMovableByWindowBackground = false
     panel.extraWidthProvider = { Defaults[.showPreviewPanel] ? Popup.previewColumnWidth : 0 }

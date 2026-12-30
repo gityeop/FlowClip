@@ -77,6 +77,24 @@ class HistoryItemDecoratorTests: XCTestCase {
     XCTAssertEqual(itemDecorator.thumbnailImage!.size, NSSize(width: 40, height: 40))
   }
 
+  func testHistoryImagesCanBeReleasedAndRegenerated() async throws {
+    let item = historyItemDecorator(NSImage(named: "NSApplicationIcon")!)
+    item.sizeImages()
+    XCTAssertNotNil(item.thumbnailImage)
+    XCTAssertNotNil(item.previewImage)
+
+    item.cleanupImages()
+    XCTAssertNil(item.thumbnailImage)
+    XCTAssertNil(item.previewImage)
+
+    item.ensureThumbnailImage()
+    item.ensurePreviewImage()
+    try await item.thumbnailImageGenerationTask?.value
+    try await item.previewImageGenerationTask?.value
+    XCTAssertNotNil(item.thumbnailImage)
+    XCTAssertNotNil(item.previewImage)
+  }
+
   func testCleanupPreviewImageKeepsThumbnail() {
     let image = NSImage(named: "NSApplicationIcon")!
     let itemDecorator = historyItemDecorator(image)

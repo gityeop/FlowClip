@@ -17,7 +17,7 @@
 "Behavior" = "Behavior:";
 "PasteAutomatically" = "Paste automatically";
 "PasteWithoutFormatting" = "Paste without formatting";
-"QueueAutoSplitCopiedText" = "Auto-split copied text into queue items";
+"QueueAutoSplitCopiedText" = "Auto-split existing and new queue text by line";
 "Modifiers" = "Customize the behavior when selecting item:\n• Select with %@ pressed to copy item.\n• Select with %@ pressed to copy and paste item.\n• Select with %@ pressed to copy, clear formatting, and paste item.";
 "Search" = "Search:";
 "Exact" = "Exact";

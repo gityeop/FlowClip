@@ -9,17 +9,50 @@ class QueueClipboard {
   static let undoPeriod: TimeInterval = 9
 
   struct QueueItem: Identifiable, Hashable {
-    let id = UUID()
+    let id: UUID
+    var split: SplitSource?
+    var lineIndices: [Int] = []
     let item: HistoryItem
     let content: QueueItemContent
     var isPasted: Bool = false
     // The history item this was added from, so the history list can show its queue position.
     var sourceID: PersistentIdentifier?
 
-    init(item: HistoryItem, sourceID: PersistentIdentifier? = nil) {
+    init(item: HistoryItem, sourceID: PersistentIdentifier? = nil, id: UUID = UUID()) {
+      self.id = id
       self.item = item
       self.content = QueueItemContent(item)
       self.sourceID = sourceID
+    }
+  }
+
+  // All lines from one copy share its original, including rich text and whitespace.
+  final class SplitSource: Hashable {
+    let id: UUID
+    let original: HistoryItem
+    let lines: [String]
+    let lineIDs: [UUID]
+
+    init(_ entry: QueueItem, lines: [String]) {
+      id = entry.id
+      original = entry.item
+      self.lines = lines
+      lineIDs = lines.map { _ in UUID() }
+    }
+
+    static func == (lhs: SplitSource, rhs: SplitSource) -> Bool { lhs === rhs }
+    func hash(into hasher: inout Hasher) { hasher.combine(id) }
+
+    deinit {
+      original.contents.forEach { $0.deleteStoredValueFile() }
+    }
+  }
+
+  @ObservationIgnored private var splitObservation: Defaults.Observation?
+
+  init() {
+    splitObservation = Defaults.observe(.queueAutoSplitText, options: []) { [weak self] change in
+      self?.applySplit(change.newValue)
     }
   }
 
@@ -30,15 +63,15 @@ class QueueClipboard {
     let trailingSeparator: String?
   }
 
-  // Items taken out together, with what stood before each of them.
-  private struct Removal {
-    let items: [(item: QueueItem, before: [UUID])]
-    let newestFirst: Bool
+  private enum Removal {
+    case single(QueueItem, before: [UUID], newestFirst: Bool)
+    case all([QueueItem], newestFirst: Bool)
   }
 
   // Paste order: pasted items first, then the waiting ones with the next to paste in front.
   private(set) var items: [QueueItem] = []
   private(set) var lastAddedID: UUID?
+  private(set) var clearGeneration = 0
   // Counts pastes that had nothing to paste, so the window can shake its head.
   private(set) var refusals = 0
   // Keys and clicks are only followed while the window is open, so what is owed doesn't outlive
@@ -71,9 +104,10 @@ class QueueClipboard {
 
   func add(_ item: HistoryItem, sourceID: PersistentIdentifier? = nil) {
     let queueItem = QueueItem(item: item, sourceID: sourceID)
+    let additions = Defaults[.queueAutoSplitText] ? expanded(queueItem) : [queueItem]
     let firstPending = items.firstIndex { !$0.isPasted } ?? items.count
-    items.insert(queueItem, at: Defaults[.queuePasteLifo] ? firstPending : items.count)
-    lastAddedID = queueItem.id
+    items.insert(contentsOf: additions, at: Defaults[.queuePasteLifo] ? firstPending : items.count)
+    lastAddedID = Defaults[.queuePasteLifo] ? additions.first?.id : additions.last?.id
   }
 
   var pendingCount: Int {
@@ -95,8 +129,9 @@ class QueueClipboard {
   // and later deletes its items' stored files, so it never holds the history's own item.
   func toggle(_ historyItem: HistoryItem) {
     let id = historyItem.persistentModelID
-    if let existing = items.first(where: { $0.sourceID == id }) {
-      remove(id: existing.id)
+    if contains(historyItem) {
+      items.filter { $0.sourceID == id }.forEach(deleteStoredFiles)
+      items.removeAll { $0.sourceID == id }
       return
     }
 
@@ -109,32 +144,77 @@ class QueueClipboard {
   }
 
   func addFromClipboard(_ item: HistoryItem) {
-    guard Defaults[.queueAutoSplitText] else {
-      add(item)
-      return
-    }
+    add(item)
+  }
 
-    let splitItems = QueueTextSplitter.split(item: item)
-    guard splitItems.count > 1 else {
-      add(item)
-      return
-    }
+  private func applySplit(_ enabled: Bool) {
+    items = enabled ? items.flatMap(expanded) : joined(items)
+  }
 
-    item.contents.forEach { content in
-      content.deleteStoredValueFile()
+  private func expanded(_ entry: QueueItem) -> [QueueItem] {
+    let source: SplitSource
+    var indices: [Int]
+    if let existing = entry.split {
+      source = existing
+      indices = entry.lineIndices
+      if indices.count == 1 { return [entry] }
+      deleteStoredFiles(entry)
+    } else {
+      guard entry.content.kind == .text else { return [entry] }
+      let lines = QueueTextSplitter.split(item: entry.item)
+      guard lines.count > 1 else { return [entry] }
+      source = SplitSource(entry, lines: lines)
+      indices = Array(lines.indices)
     }
+    if Defaults[.queuePasteLifo] { indices.reverse() }
+    return indices.map { index in
+      makeEntry(source, indices: [index], like: entry)
+    }
+  }
 
-    splitItems.forEach { splitText in
-      let queueItem = HistoryItem(contents: [
-        HistoryItemContent(
-          type: NSPasteboard.PasteboardType.string.rawValue,
-          value: Data(splitText.utf8)
-        )
+  private func joined(_ entries: [QueueItem]) -> [QueueItem] {
+    // Keep pasted and waiting lines separate so toggling never repeats a paste.
+    struct Group: Hashable {
+      let id: UUID
+      let pasted: Bool
+    }
+    var groups: [Group: [QueueItem]] = [:]
+    for entry in entries {
+      if let source = entry.split {
+        groups[Group(id: source.id, pasted: entry.isPasted), default: []].append(entry)
+      }
+    }
+    return entries.compactMap { entry in
+      guard let source = entry.split else { return entry }
+      let key = Group(id: source.id, pasted: entry.isPasted)
+      guard let group = groups.removeValue(forKey: key) else { return nil }
+      guard group.count > 1 else { return entry }
+      let indices = group.flatMap(\.lineIndices).sorted()
+      let result = makeEntry(source, indices: indices, like: entry)
+      group.forEach(deleteStoredFiles)
+      return result
+    }
+  }
+
+  private func makeEntry(_ source: SplitSource, indices: [Int], like entry: QueueItem) -> QueueItem {
+    let item: HistoryItem
+    let complete = indices.count == source.lines.count
+    if complete {
+      item = source.original
+    } else {
+      let text = indices.map { source.lines[$0] }.joined(separator: "\n")
+      item = HistoryItem(contents: [
+        HistoryItemContent(type: NSPasteboard.PasteboardType.string.rawValue, value: Data(text.utf8))
       ])
-      queueItem.application = item.application
-      queueItem.title = queueItem.generateTitle()
-      add(queueItem)
+      item.application = source.original.application
+      item.title = item.generateTitle()
     }
+    let id = complete ? source.id : source.lineIDs[indices[0]]
+    var result = QueueItem(item: item, sourceID: entry.sourceID, id: id)
+    result.split = source
+    result.lineIndices = indices
+    result.isPasted = entry.isPasted
+    return result
   }
 
   // MARK: - Pasting
@@ -285,48 +365,54 @@ class QueueClipboard {
   }
 
   func removeWithUndo(id: UUID) {
-    removeWithUndo { $0.id == id }
+    guard let index = items.firstIndex(where: { $0.id == id }) else { return }
+    let before = items[..<index].map(\.id)
+    remember(.single(items.remove(at: index), before: before, newestFirst: Defaults[.queuePasteLifo]))
   }
 
   func clearWithUndo() {
-    removeWithUndo { _ in true }
+    guard !items.isEmpty else { return }
+    clearGeneration += 1
+    // Keep a single copy-on-write snapshot. No per-piece predecessor lists are needed.
+    remember(.all(items, newestFirst: Defaults[.queuePasteLifo]))
+    items = []
     owedSeparatorApp = nil
   }
 
   func undoRemoval() {
-    guard let removal = removals.popLast() else {
-      return
-    }
-    if removals.isEmpty {
-      removalExpiry?.cancel()
-    }
+    guard let removal = removals.popLast() else { return }
+    if removals.isEmpty { removalExpiry?.cancel() }
 
-    let wasReversed = removal.newestFirst != Defaults[.queuePasteLifo]
-    for (item, before) in removal.items {
-      items.insert(item, at: insertionIndex(of: item, after: before, wasReversed: wasReversed))
+    switch removal {
+    case let .single(item, before, newestFirst):
+      let reversed = newestFirst != Defaults[.queuePasteLifo]
+      items.insert(item, at: insertionIndex(of: item, after: before, wasReversed: reversed))
+    case let .all(snapshot, newestFirst):
+      if newestFirst == Defaults[.queuePasteLifo] {
+        items.insert(contentsOf: snapshot, at: 0)
+      } else {
+        items.insert(contentsOf: snapshot.prefix(while: { $0.isPasted }), at: 0)
+        items.append(contentsOf: snapshot.reversed().prefix(while: { !$0.isPasted }))
+      }
     }
     movePastedToFront()
+    applySplit(Defaults[.queueAutoSplitText])
   }
 
-  // Forgets removed items for good and deletes their files.
   func discardRemovals() {
     removalExpiry?.cancel()
     removalExpiry = nil
-    removals.flatMap(\.items).forEach { deleteStoredFiles($0.item) }
+    for removal in removals {
+      switch removal {
+      case let .single(item, _, _): deleteStoredFiles(item)
+      case let .all(snapshot, _): snapshot.forEach(deleteStoredFiles)
+      }
+    }
     removals.removeAll()
   }
 
-  private func removeWithUndo(where isRemoved: (QueueItem) -> Bool) {
-    let removed = items.indices.filter { isRemoved(items[$0]) }.map { index in
-      (item: items[index], before: items[..<index].map(\.id))
-    }
-    guard !removed.isEmpty else {
-      return
-    }
-
-    removals.append(Removal(items: removed, newestFirst: Defaults[.queuePasteLifo]))
-    items.removeAll(where: isRemoved)
-
+  private func remember(_ removal: Removal) {
+    removals.append(removal)
     removalExpiry?.cancel()
     let expiry = DispatchWorkItem { [weak self] in self?.discardRemovals() }
     removalExpiry = expiry
@@ -349,6 +435,7 @@ class QueueClipboard {
   }
 
   private func deleteStoredFiles(_ queueItem: QueueItem) {
+    guard queueItem.item !== queueItem.split?.original else { return }
     queueItem.item.contents.forEach { content in
       content.deleteStoredValueFile()
     }

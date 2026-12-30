@@ -39,6 +39,7 @@ struct QueueFlow: Equatable {
   private static let topInset: CGFloat = 4
 
   private(set) var pieces: [Piece] = []
+  private var maxHalfHeight: CGFloat = 0
   private(set) var marks: [Mark] = []
   // The first item again, after the last one, when the queue repeats.
   private(set) var ghost: CGRect?
@@ -58,8 +59,10 @@ struct QueueFlow: Equatable {
     let lineWidth = width - 2 * Self.horizontalInset
     var line = Line(gap: gap, width: lineWidth)
 
+    pieces.reserveCapacity(arrangement.items.count)
     for (index, item) in arrangement.items.enumerated() {
       let size = QueuePieceMetrics.size(of: item.content, isCompact: gap.breaksLine, maximumWidth: line.pieceWidth)
+      maxHalfHeight = max(maxHalfHeight, size.height / 2)
       let isFollowed = arrangement.isFollowedBySeparator(at: index)
       let leading = index > 0 ? gap.leadingMark : nil
       let placed = line.place(size, leading: leading, trailing: isFollowed ? gap.trailingMark : nil)
@@ -141,18 +144,41 @@ struct QueueFlow: Equatable {
 
   // The piece at a point, or one close enough to be meant.
   func piece(at point: CGPoint, tolerance: CGFloat = 7) -> Piece? {
-    let distances = pieces.map { piece in
+    // Rows share a vertical centre. Skip rows that cannot intersect the pointer's reach.
+    let reach = maxHalfHeight + tolerance
+    var lower = 0
+    var upper = pieces.count
+    while lower < upper {
+      let mid = (lower + upper) / 2
+      if pieces[mid].frame.midY < point.y - reach {
+        lower = mid + 1
+      } else {
+        upper = mid
+      }
+    }
+    var closest: Piece?
+    var distance = tolerance
+    for piece in pieces[lower...] {
       let frame = piece.frame
-      return hypot(
+      if frame.midY > point.y + reach { break }
+      let candidate = hypot(
         max(frame.minX - point.x, 0, point.x - frame.maxX),
         max(frame.minY - point.y, 0, point.y - frame.maxY)
       )
+      if candidate < distance {
+        closest = piece
+        distance = candidate
+        if distance == 0 { break }
+      }
     }
-    guard let closest = distances.indices.min(by: { distances[$0] < distances[$1] }),
-          distances[closest] < tolerance else {
-      return nil
-    }
-    return pieces[closest]
+    return closest
+  }
+
+  // Keep half a viewport ready on either side while scrolling. The full flow
+  // still determines the scroll extent, hit testing and reorder destinations.
+  func renderRange(offset: CGFloat) -> ClosedRange<CGFloat> {
+    let buffer = viewportHeight / 2
+    return (offset - buffer)...(offset + viewportHeight + buffer)
   }
 
   func frame(of id: UUID) -> CGRect? {
@@ -311,14 +337,13 @@ enum QueuePieceMetrics {
       return CGSize(width: min(imageSize.width, maximumWidth), height: imageSize.height)
     }
 
-    let lines = content.text.components(separatedBy: "\n")
     let icon = content.kind == .text ? 0 : iconWidth + iconSpacing
-    let text = lines.map(textWidth).max() ?? 0
-    let isSingleLine = lines.count == 1
+    let text = content.widestLine
+    let isSingleLine = content.lineCount == 1
     let padding: CGFloat = isCompact && isSingleLine ? 4 : 5
     return CGSize(
       width: max(minimumHeight, min(text + icon + 2 * horizontalPadding, maximumWidth)),
-      height: max(isCompact && isSingleLine ? 27 : minimumHeight, CGFloat(lines.count) * lineHeight + 2 * padding)
+      height: max(isCompact && isSingleLine ? 27 : minimumHeight, CGFloat(content.lineCount) * lineHeight + 2 * padding)
     )
   }
 
@@ -327,7 +352,7 @@ enum QueuePieceMetrics {
     guard content.kind != .image else {
       return CGSize(width: ghostImageWidth + imageSize.width, height: imageSize.height)
     }
-    let text = textWidth(content.firstLine)
+    let text = content.firstLineWidth
     return CGSize(
       width: min(text + iconWidth + iconSpacing + 2 * horizontalPadding, maximumWidth),
       height: minimumHeight
@@ -338,7 +363,7 @@ enum QueuePieceMetrics {
     (text as NSString).size(withAttributes: [.font: markFont]).width.rounded(.up) + 9
   }
 
-  private static func textWidth(_ text: String) -> CGFloat {
+  static func textWidth(_ text: String) -> CGFloat {
     // One point to spare, so rounding never turns a fitting text into an ellipsis.
     (text as NSString).size(withAttributes: [.font: font, .kern: kerning]).width.rounded(.up) + 1
   }

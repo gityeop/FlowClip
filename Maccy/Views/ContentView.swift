@@ -4,7 +4,6 @@ import SwiftUI
 
 struct ContentView: View {
   @State private var appState = AppState.shared
-  @State private var modifierFlags = ModifierFlags()
   @State private var scenePhase: ScenePhase = .background
 
   @FocusState private var searchFocused: Bool
@@ -53,13 +52,10 @@ struct ContentView: View {
       .onMouseMove {
         appState.isKeyboardNavigating = false
       }
-      .task {
-        try? await appState.history.load()
-      }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     .environment(appState)
-    .environment(modifierFlags)
+    .environment(appState.modifierFlags)
     .environment(\.scenePhase, scenePhase)
     // FloatingPanel is not a scene, so let's implement custom scenePhase..
     .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) {

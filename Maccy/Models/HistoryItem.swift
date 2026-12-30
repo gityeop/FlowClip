@@ -91,7 +91,7 @@ class HistoryItem {
         !Self.transientTypes.contains(content.type)
       }
       .allSatisfy { content in
-        contents.contains(where: { $0.type == content.type && $0.resolvedValue == content.resolvedValue })
+        contents.contains(where: { $0.matches(content) })
       }
   }
 

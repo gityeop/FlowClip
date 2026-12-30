@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import SwiftData
 
@@ -8,6 +9,39 @@ class HistoryItemContent {
   var type: String = ""
   var value: Data?
   var valueFileName: String?
+
+  // External files are immutable until setValue replaces them. Keep only metadata in memory.
+  @Transient private var storedSize: Int?
+  @Transient private var storedDigest: SHA256.Digest?
+
+  private var byteCount: Int? {
+    if let value { return value.count }
+    if let storedSize { return storedSize }
+    guard let externalValueURL else { return nil }
+    storedSize = try? externalValueURL.resourceValues(forKeys: [.fileSizeKey]).fileSize
+    return storedSize
+  }
+
+  func matches(_ other: HistoryItemContent) -> Bool {
+    guard type == other.type else { return false }
+    if valueFileName == nil && other.valueFileName == nil { return value == other.value }
+    guard byteCount == other.byteCount else { return false }
+    // Read each uncached candidate once. A digest match still needs exact equality.
+    var lhs: Data?
+    var rhs: Data?
+    if valueFileName != nil && other.valueFileName != nil {
+      if storedDigest == nil {
+        lhs = resolvedValue
+        storedDigest = lhs.map { SHA256.hash(data: $0) }
+      }
+      if other.storedDigest == nil {
+        rhs = other.resolvedValue
+        other.storedDigest = rhs.map { SHA256.hash(data: $0) }
+      }
+      guard storedDigest == other.storedDigest else { return false }
+    }
+    return (lhs ?? resolvedValue) == (rhs ?? other.resolvedValue)
+  }
 
   @Relationship
   var item: HistoryItem?
@@ -61,6 +95,7 @@ class HistoryItemContent {
       try data.write(to: fileURL, options: .atomic)
       value = nil
       valueFileName = fileName
+      storedSize = data.count
     } catch {
       value = data
       valueFileName = nil
@@ -68,6 +103,8 @@ class HistoryItemContent {
   }
 
   func deleteStoredValueFile() {
+    storedSize = nil
+    storedDigest = nil
     guard let externalValueURL else {
       valueFileName = nil
       return

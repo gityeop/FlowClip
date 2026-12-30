@@ -873,3 +873,32 @@ class HistoryPinnedReorderTests: XCTestCase {
     return item
   }
 }
+
+@MainActor
+final class HistoryClockTests: XCTestCase {
+  func testClockRefreshesOnOpenAndStopsOnClose() throws {
+    let clock = HistoryClock()
+    XCTAssertNil(clock.timer)
+    clock.setActive(true)
+    let timer = try XCTUnwrap(clock.timer)
+    XCTAssertEqual(timer.timeInterval, 60)
+    clock.setActive(true)
+    XCTAssertTrue(clock.timer === timer)
+    let opened = clock.now
+    timer.fire()
+    XCTAssertGreaterThan(clock.now, opened)
+    clock.setActive(false)
+    XCTAssertFalse(timer.isValid)
+    XCTAssertNil(clock.timer)
+    let stopped = clock.now
+    clock.setActive(true)
+    XCTAssertGreaterThan(clock.now, stopped)
+    clock.setActive(false)
+  }
+
+  func testRelativeTimeUsesSharedReferenceDate() {
+    let date = Date(timeIntervalSince1970: 1000)
+    XCTAssertEqual(RelativeTime.string(for: date, relativeTo: date + 59), FlowClipStrings.justNow)
+    XCTAssertNotEqual(RelativeTime.string(for: date, relativeTo: date + 60), FlowClipStrings.justNow)
+  }
+}

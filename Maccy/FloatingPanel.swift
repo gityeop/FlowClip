@@ -10,6 +10,8 @@ class CustomHostingView<Content: View>: NSHostingView<Content> {
 }
 
 class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
+  private let rootView: Content
+  private let hostingSizingOptions: NSHostingSizingOptions?
   private var didObserveUserLiveResize = false
   private var currentPopupPosition: PopupPosition?
   private var isProgrammaticallyResizing = false
@@ -48,6 +50,8 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
     onEndLiveResize: (() -> Void)? = nil,
     view: () -> Content
   ) {
+    self.rootView = view()
+    self.hostingSizingOptions = hostingSizingOptions
     self.onClose = onClose
     self.onEndLiveResize = onEndLiveResize
     self.sizePersistenceKey = sizePersistenceKey
@@ -79,10 +83,12 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
     titlebarSeparatorStyle = .none
 
     suppressStandardWindowButtons()
+    installContent()
+  }
 
-
+  private func installContent() {
     let hostingView = CustomHostingView(
-      rootView: view()
+      rootView: rootView
         // The safe area is ignored because the title bar still interferes with the geometry
         .ignoresSafeArea()
     )
@@ -102,6 +108,9 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
   }
 
   func open(height: CGFloat, at popupPosition: PopupPosition = Defaults[.popupPosition], makeKey: Bool = true) {
+    if contentView == nil {
+      installContent()
+    }
     currentPopupPosition = popupPosition
     appliedExtraWidth = extraWidthProvider?() ?? 0
     if extraWidthProvider != nil {

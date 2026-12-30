@@ -132,6 +132,7 @@ struct ListItemDetails {
 
 // Second line of a history row: type, pin state, source app and how long ago it was copied.
 struct ListItemMetaLine: View {
+  @Environment(HistoryClock.self) private var clock
   let details: ListItemDetails
   let isSelected: Bool
   let showsAppIcon: Bool
@@ -153,10 +154,8 @@ struct ListItemMetaLine: View {
           .lineLimit(1)
         Text(verbatim: "·")
       }
-      TimelineView(.periodic(from: .now, by: 60)) { _ in
-        Text(verbatim: RelativeTime.string(for: details.date))
-          .lineLimit(1)
-      }
+      Text(verbatim: RelativeTime.string(for: details.date, relativeTo: clock.now))
+        .lineLimit(1)
     }
     .font(.caption)
     .imageScale(.small)
@@ -172,11 +171,11 @@ enum RelativeTime {
     return formatter
   }()
 
-  static func string(for date: Date) -> String {
-    if Date.now.timeIntervalSince(date) < 60 {
+  static func string(for date: Date, relativeTo now: Date) -> String {
+    if now.timeIntervalSince(date) < 60 {
       return FlowClipStrings.justNow
     }
 
-    return formatter.localizedString(for: date, relativeTo: .now)
+    return formatter.localizedString(for: date, relativeTo: now)
   }
 }

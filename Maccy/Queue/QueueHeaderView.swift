@@ -6,6 +6,7 @@ struct QueueHeaderView: View {
   let palette: QueuePalette
 
   @State private var queue = QueueClipboard.shared
+  @Default(.queueAutoSplitText) private var autoSplit
   @Default(.queueCyclePaste) private var repeats
   @Default(.queueSeparator) private var separator
   @Default(.customQueueSeparator) private var customSeparator
@@ -13,20 +14,27 @@ struct QueueHeaderView: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
-    HStack(spacing: 2) {
-      HStack(spacing: 4) {
+    HStack(spacing: 0) {
+      HStack(spacing: 1) {
         closeButton
+        QueueIconButton(
+          control: .autoSplit, glyph: .autoSplit, name: FlowClipStrings.queueAutoSplit, isOn: autoSplit,
+          model: model, palette: palette
+        ) {
+          autoSplit.toggle()
+        }
         if queue.canUndoRemoval {
           undoButton
         }
       }
-      .frame(width: 62, alignment: .leading)
+      .frame(width: 82, alignment: .leading)
 
-      Spacer(minLength: 0)
-      separators
-      Spacer(minLength: 0)
+      GeometryReader { proxy in
+        separators(availableWidth: proxy.size.width)
+          .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
 
-      HStack(spacing: 2) {
+      HStack(spacing: 1) {
         QueueIconButton(
           control: .order, glyph: .order, name: FlowClipStrings.queueOrder, model: model, palette: palette
         ) {
@@ -40,8 +48,22 @@ struct QueueHeaderView: View {
         ) {
           repeats.toggle()
         }
+
+        Group {
+          if !queue.items.isEmpty {
+            QueueIconButton(
+              control: .clear, glyph: .trash, name: FlowClipStrings.queueClear, model: model, palette: palette
+            ) {
+              queue.clearWithUndo()
+            }
+            .transition(.identity)
+          } else {
+            Color.clear
+          }
+        }
+        .frame(width: 26, height: 28)
       }
-      .frame(width: 62, alignment: .trailing)
+      .frame(width: 82, alignment: .trailing)
     }
     .padding(.leading, 7)
     .padding(.trailing, 9)
@@ -87,11 +109,11 @@ struct QueueHeaderView: View {
     QueueSeparatorChoice.builtIn + (QueueSeparatorChoice.customValue == nil ? [] : [.custom])
   }
 
-  private var separators: some View {
+  private func separators(availableWidth: CGFloat) -> some View {
     let choices = choices
     let selection = QueueSeparatorChoice(QueueSeparator.currentValue)
     // A custom separator gets a segment of its own without making the control wider.
-    let width = CGFloat(5 * 36) / CGFloat(choices.count)
+    let width = min(5 * 36, availableWidth - 4) / CGFloat(choices.count)
 
     return HStack(spacing: 0) {
       ForEach(choices, id: \.self) { choice in
@@ -159,7 +181,7 @@ struct QueueIconButton: View {
     } label: {
       QueueGlyph(kind: glyph)
         .foregroundStyle(isOn || isHovered || isProminent ? palette.primary : palette.secondary)
-        .frame(width: 30, height: 28)
+        .frame(width: 26, height: 28)
         .background(isOn || isHovered ? palette.fill : .clear, in: RoundedRectangle(cornerRadius: 8))
         .contentShape(Rectangle())
     }

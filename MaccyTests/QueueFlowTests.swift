@@ -7,6 +7,22 @@ final class QueueFlowTests: QueueTestCase {
     QueueFlow(queue.arrangement, width: width, maximumHeight: maximumHeight)
   }
 
+  func testLongQueueKeepsScrollExtentAndRendersNearbyRows() {
+    use("\n")
+    for index in 0..<100 { queue.add(text("Row \(index)")) }
+    let layout = flow()
+    XCTAssertEqual(layout.pieces.count, 100)
+    XCTAssertTrue(layout.hasFooter)
+    let start = layout.renderRange(offset: 0)
+    let end = layout.renderRange(offset: layout.contentHeight - layout.viewportHeight)
+    XCTAssertTrue(start.contains(layout.pieces[0].frame.midY))
+    XCTAssertFalse(start.contains(layout.pieces[99].frame.midY))
+    XCTAssertFalse(end.contains(layout.pieces[0].frame.midY))
+    XCTAssertTrue(end.contains(layout.pieces[99].frame.midY))
+    let middle = layout.renderRange(offset: layout.contentHeight / 2)
+    XCTAssertTrue(middle.contains(layout.contentHeight / 2 + layout.viewportHeight))
+  }
+
   func testNewlineBreaksTheLine() {
     use(", ")
     add("a", "b", "c")
@@ -93,6 +109,26 @@ final class QueueFlowTests: QueueTestCase {
   // Without this the height chosen by dragging is forgotten.
   func testPanelHearsAboutResizing() {
     XCTAssertTrue(QueuePanel.instancesRespond(to: #selector(NSWindowDelegate.windowWillStartLiveResize(_:))))
+  }
+
+  func testPointerSearchMatchesNearestFrameOnMixedRows() {
+    for index in 0..<30 {
+      queue.add(index % 3 == 0 ? text("a\nb\nc") : text("item \(index)"))
+    }
+    let layout = flow()
+    for y in stride(from: 0, through: Int(layout.contentHeight), by: 9) {
+      for x in stride(from: 0, through: 344, by: 17) {
+        let point = CGPoint(x: x, y: y)
+        let distances = layout.pieces.map { piece in
+          let rect = piece.frame
+          return hypot(max(rect.minX - point.x, 0, point.x - rect.maxX),
+                       max(rect.minY - point.y, 0, point.y - rect.maxY))
+        }
+        let nearest = distances.indices.min { distances[$0] < distances[$1] }!
+        let expected = distances[nearest] < 7 ? layout.pieces[nearest].id : nil
+        XCTAssertEqual(layout.piece(at: point)?.id, expected)
+      }
+    }
   }
 
   func testFindsThePieceUnderThePointer() {
