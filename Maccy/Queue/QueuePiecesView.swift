@@ -31,30 +31,18 @@ struct QueuePiecesView: View {
   var body: some View {
     let bulk = BulkPreview(model.previewedControl == .pasteAll ? arrangement.bulk : [])
     let reduceMotion = reduceMotion
-    let range = flow.renderRange(offset: model.scrollOffset)
-    let limitToViewport = flow.hasFooter && !NSWorkspace.shared.isVoiceOverEnabled
-    // ScrollViewReader needs its targets mounted even when they are far away.
-    let nextID = arrangement.next?.id
-    let addedID = queue.lastAddedID
-    let draggedID = model.drag?.item
-    let pieces = limitToViewport ? flow.pieces.filter { piece in
-      range.overlaps(piece.frame.minY...piece.frame.maxY)
-        || piece.id == nextID || piece.id == addedID || piece.id == draggedID
-    } : flow.pieces
-    let marks = limitToViewport ? flow.marks.filter { mark in
-      range.overlaps(mark.frame.minY...mark.frame.maxY)
-    } : flow.marks
 
     ScrollViewReader { scroller in
       ScrollView {
         QueueFlowLayout(height: flow.contentHeight) {
-          ForEach(marks) { mark in
+          ForEach(flow.marks) { mark in
             markView(mark, bulk: bulk)
               .layoutValue(key: QueueFlowLayout.Frame.self, value: mark.frame)
               .transition(.opacity.animation(.linear(duration: 0.12)))
           }
 
-          ForEach(pieces) { piece in
+          // Mount every piece: scrollTo lands in the wrong place when only the nearby ones exist.
+          ForEach(flow.pieces) { piece in
             pieceView(piece, bulk: bulk)
               .layoutValue(key: QueueFlowLayout.Frame.self, value: piece.frame)
               .transition(QueueMotion.pieceTransition(reduceMotion))
@@ -211,10 +199,10 @@ struct QueuePiecesView: View {
     }
   }
 
-  // A long animated jump would construct every intermediate row just to scroll past it.
+  // Animate only short moves. A far jump goes straight there.
   private func scrollAnimation(to id: UUID) -> Animation? {
     guard let frame = flow.frame(of: id),
-          flow.renderRange(offset: model.scrollOffset).overlaps(frame.minY...frame.maxY) else { return nil }
+          flow.nearbyRange(offset: model.scrollOffset).overlaps(frame.minY...frame.maxY) else { return nil }
     return QueueMotion.settle(reduceMotion)
   }
 

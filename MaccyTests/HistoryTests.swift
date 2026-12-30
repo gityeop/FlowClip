@@ -640,6 +640,15 @@ private final class CountingFloatingPanel<Content: View>: FloatingPanel<Content>
   }
 }
 
+private final class KeyRecordingPanel<Content: View>: FloatingPanel<Content> {
+  var onMakeKey: () -> Void = {}
+
+  override func makeKey() {
+    onMakeKey()
+    super.makeKey()
+  }
+}
+
 class FloatingPanelPersistenceTests: XCTestCase {
   let savedWindowSize = Defaults[.windowSize]
   let savedPopupPosition = Defaults[.popupPosition]
@@ -707,6 +716,29 @@ class FloatingPanelPersistenceTests: XCTestCase {
     }
 
     wait(for: [expectation], timeout: 2)
+  }
+
+  // A search field that appears after the panel becomes key never gets the focus.
+  @MainActor
+  func testReleasedContentAppearsBeforePanelBecomesKey() {
+    var hasAppeared = false
+    var hadAppearedAtMakeKey: Bool?
+    let panel = KeyRecordingPanel(
+      contentRect: NSRect(origin: .zero, size: NSSize(width: 435, height: 423)),
+      identifier: "floating-panel-reopen-test",
+      onClose: {}
+    ) {
+      Color.clear.onAppear { hasAppeared = true }
+    }
+    panel.isReleasedWhenClosed = false
+    panel.onMakeKey = { hadAppearedAtMakeKey = hasAppeared }
+    defer { panel.close() }
+
+    panel.contentView = nil
+    hasAppeared = false
+    panel.open(height: 423)
+
+    XCTAssertEqual(hadAppearedAtMakeKey, true)
   }
 
   func testFloatingPanelSuppressesStandardTrafficLights() {

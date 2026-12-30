@@ -110,6 +110,8 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
   func open(height: CGFloat, at popupPosition: PopupPosition = Defaults[.popupPosition], makeKey: Bool = true) {
     if contentView == nil {
       installContent()
+      // Mount the view before the panel becomes key, or its search field misses the focus.
+      contentView?.layoutSubtreeIfNeeded()
     }
     currentPopupPosition = popupPosition
     appliedExtraWidth = extraWidthProvider?() ?? 0

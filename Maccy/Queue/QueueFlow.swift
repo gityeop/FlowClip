@@ -174,9 +174,8 @@ struct QueueFlow: Equatable {
     return closest
   }
 
-  // Keep half a viewport ready on either side while scrolling. The full flow
-  // still determines the scroll extent, hit testing and reorder destinations.
-  func renderRange(offset: CGFloat) -> ClosedRange<CGFloat> {
+  // What is on screen, plus half a viewport on either side.
+  func nearbyRange(offset: CGFloat) -> ClosedRange<CGFloat> {
     let buffer = viewportHeight / 2
     return (offset - buffer)...(offset + viewportHeight + buffer)
   }
