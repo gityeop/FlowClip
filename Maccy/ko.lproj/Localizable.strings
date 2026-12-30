@@ -62,6 +62,7 @@
 "fc_actions" = "작업";
 
 "fc_queue_close" = "닫기";
+"fc_queue_clear" = "큐 비우기";
 "fc_queue_undo" = "되돌리기";
 "fc_queue_order" = "순서 뒤집기";
 "fc_queue_newest_first" = "최근 복사한 것부터";

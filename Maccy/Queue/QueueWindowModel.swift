@@ -6,6 +6,8 @@ import Observation
 final class QueueWindowModel {
   enum Control: Hashable {
     case close
+    case autoSplit
+    case clear
     case undo
     case separator(QueueSeparatorChoice)
     case order

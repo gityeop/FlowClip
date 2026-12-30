@@ -16,24 +16,45 @@ struct QueuePiecesView: View {
   @State private var isShowingAddedItem = false
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-  private var bulk: [UUID] {
-    model.previewedControl == .pasteAll ? arrangement.bulk.map(\.id) : []
+  private struct BulkPreview: Equatable {
+    let ids: Set<UUID>
+    let first: UUID?
+    let last: UUID?
+
+    init(_ items: [QueueClipboard.QueueItem]) {
+      ids = Set(items.map(\.id))
+      first = items.first?.id
+      last = items.last?.id
+    }
   }
 
   var body: some View {
-    let bulk = bulk
+    let bulk = BulkPreview(model.previewedControl == .pasteAll ? arrangement.bulk : [])
     let reduceMotion = reduceMotion
+    let range = flow.renderRange(offset: model.scrollOffset)
+    let limitToViewport = flow.hasFooter && !NSWorkspace.shared.isVoiceOverEnabled
+    // ScrollViewReader needs its targets mounted even when they are far away.
+    let nextID = arrangement.next?.id
+    let addedID = queue.lastAddedID
+    let draggedID = model.drag?.item
+    let pieces = limitToViewport ? flow.pieces.filter { piece in
+      range.overlaps(piece.frame.minY...piece.frame.maxY)
+        || piece.id == nextID || piece.id == addedID || piece.id == draggedID
+    } : flow.pieces
+    let marks = limitToViewport ? flow.marks.filter { mark in
+      range.overlaps(mark.frame.minY...mark.frame.maxY)
+    } : flow.marks
 
     ScrollViewReader { scroller in
       ScrollView {
         QueueFlowLayout(height: flow.contentHeight) {
-          ForEach(flow.marks) { mark in
+          ForEach(marks) { mark in
             markView(mark, bulk: bulk)
               .layoutValue(key: QueueFlowLayout.Frame.self, value: mark.frame)
               .transition(.opacity.animation(.linear(duration: 0.12)))
           }
 
-          ForEach(flow.pieces) { piece in
+          ForEach(pieces) { piece in
             pieceView(piece, bulk: bulk)
               .layoutValue(key: QueueFlowLayout.Frame.self, value: piece.frame)
               .transition(QueueMotion.pieceTransition(reduceMotion))
@@ -92,17 +113,17 @@ struct QueuePiecesView: View {
 
   // MARK: - Pieces
 
-  private func phase(of piece: QueueFlow.Piece, bulk: [UUID]) -> QueuePieceView.Phase {
+  private func phase(of piece: QueueFlow.Piece, bulk: BulkPreview) -> QueuePieceView.Phase {
     if piece.item.isPasted {
       return .pasted
     }
-    if !bulk.isEmpty {
-      return bulk.contains(piece.id) ? .next : .leftOut
+    if !bulk.ids.isEmpty {
+      return bulk.ids.contains(piece.id) ? .next : .leftOut
     }
     return piece.id == arrangement.next?.id ? .next : .waiting
   }
 
-  private func pieceView(_ piece: QueueFlow.Piece, bulk: [UUID]) -> some View {
+  private func pieceView(_ piece: QueueFlow.Piece, bulk: BulkPreview) -> some View {
     let phase = phase(of: piece, bulk: bulk)
     // The remove button was left where the pointer is, so point out which piece it means.
     let isRemovalTarget = model.hold != nil && model.hoveredItem == piece.id
@@ -140,7 +161,7 @@ struct QueuePiecesView: View {
     return piece.id == arrangement.next?.id ? FlowClipStrings.queueNext : ""
   }
 
-  private func markView(_ mark: QueueFlow.Mark, bulk: [UUID]) -> some View {
+  private func markView(_ mark: QueueFlow.Mark, bulk: BulkPreview) -> some View {
     let isComma = mark.text == ","
 
     return Text(verbatim: mark.text)
@@ -155,8 +176,8 @@ struct QueuePiecesView: View {
   }
 
   // "Paste all" puts separators between the pieces it pastes, and after the last one when repeating.
-  private func isPasted(_ mark: QueueFlow.Mark, bulk: [UUID]) -> Bool {
-    guard let piece = mark.id.piece, bulk.contains(piece) else {
+  private func isPasted(_ mark: QueueFlow.Mark, bulk: BulkPreview) -> Bool {
+    guard let piece = mark.id.piece, bulk.ids.contains(piece) else {
       return false
     }
     return mark.id.isLeading ? piece != bulk.first : piece != bulk.last || arrangement.repeats
@@ -190,11 +211,18 @@ struct QueuePiecesView: View {
     }
   }
 
+  // A long animated jump would construct every intermediate row just to scroll past it.
+  private func scrollAnimation(to id: UUID) -> Animation? {
+    guard let frame = flow.frame(of: id),
+          flow.renderRange(offset: model.scrollOffset).overlaps(frame.minY...frame.maxY) else { return nil }
+    return QueueMotion.settle(reduceMotion)
+  }
+
   private func scrollToNext(_ scroller: ScrollViewProxy) {
     guard !isShowingAddedItem, model.drag == nil, let next = queue.arrangement.next?.id else {
       return
     }
-    withAnimation(QueueMotion.settle(reduceMotion)) {
+    withAnimation(scrollAnimation(to: next)) {
       scroller.scrollTo(next, anchor: UnitPoint(x: 0.5, y: 0.2))
     }
   }
@@ -205,7 +233,7 @@ struct QueuePiecesView: View {
       return
     }
     isShowingAddedItem = true
-    withAnimation(QueueMotion.settle(reduceMotion)) {
+    withAnimation(scrollAnimation(to: added)) {
       scroller.scrollTo(added, anchor: .bottom)
     }
     DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) {
@@ -223,7 +251,7 @@ struct QueuePiecesView: View {
   @ViewBuilder
   private var draggedPiece: some View {
     if let drag = model.drag, let piece = flow.pieces.first(where: { $0.id == drag.item }) {
-      QueuePieceView(piece: piece, phase: phase(of: piece, bulk: []), palette: palette, isLifted: !drag.isSettling)
+      QueuePieceView(piece: piece, phase: phase(of: piece, bulk: BulkPreview([])), palette: palette, isLifted: !drag.isSettling)
         .offset(x: drag.origin.x, y: drag.origin.y)
         .allowsHitTesting(false)
         .accessibilityHidden(true)

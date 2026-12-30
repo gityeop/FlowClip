@@ -5,6 +5,28 @@ import Defaults
 // swiftlint:disable force_try
 @MainActor
 class HistoryItemTests: XCTestCase {
+  func testExternalComparisonTracksSameSizeEditsAndInlineReplacement() {
+    let size = HistoryItemContent.externalStorageThreshold + 1
+    let bytes = Data(repeating: 1, count: size)
+    let first = HistoryItemContent(type: "public.png", value: bytes)
+    let other = HistoryItemContent(type: "public.png", value: Data(repeating: 2, count: size))
+    defer {
+      first.deleteStoredValueFile()
+      other.deleteStoredValueFile()
+    }
+    XCTAssertFalse(first.matches(other))
+    XCTAssertFalse(first.matches(other))
+    other.setValue(bytes)
+    XCTAssertTrue(first.matches(other))
+    XCTAssertTrue(first.matches(other))
+    other.setValue(Data([1]))
+    XCTAssertFalse(first.matches(other))
+    first.setValue(Data([1]))
+    XCTAssertTrue(first.matches(other))
+    other.type = "public.tiff"
+    XCTAssertFalse(first.matches(other))
+  }
+
   func testTitleForString() {
     let title = "foo"
     let item = historyItem(title)

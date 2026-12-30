@@ -39,6 +39,10 @@ enum FlowClipStrings {
   static var queuePositionHelp: String { string("fc_queue_position_help", "Paste order in the queue") }
 
   static var queueClose: String { string("fc_queue_close", "Close") }
+  static var queueAutoSplit: String {
+    String(localized: "QueueAutoSplitCopiedText", table: "GeneralSettings")
+  }
+  static var queueClear: String { string("fc_queue_clear", "Clear Queue") }
   static var queueUndo: String { string("fc_queue_undo", "Undo") }
   static var queueOrder: String { string("fc_queue_order", "Reverse Order") }
   static var queueNewestFirst: String { string("fc_queue_newest_first", "Newest First") }

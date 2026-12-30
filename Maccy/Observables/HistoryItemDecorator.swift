@@ -206,8 +206,12 @@ class HistoryItemDecorator: Identifiable, Hashable { // swiftlint:disable:this t
 
   @MainActor
   func cleanupImages() {
-    cleanupThumbnailImage()
-    cleanupPreviewImage()
+    if thumbnailImage != nil || thumbnailImageGenerationTask != nil {
+      cleanupThumbnailImage()
+    }
+    if previewImage != nil || previewImageGenerationTask != nil {
+      cleanupPreviewImage()
+    }
   }
 
   @MainActor

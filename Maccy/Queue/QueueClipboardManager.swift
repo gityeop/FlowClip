@@ -80,7 +80,7 @@ class QueueClipboardManager {
 
   func stopMonitoring() {
     isInternalPaste = false
-    if let eventTap = eventTap { CGEvent.tapEnable(tap: eventTap, enable: false) }
+    if let eventTap { CFMachPortInvalidate(eventTap) }
     if let runLoopSource = runLoopSource { CFRunLoopRemoveSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes) }
     eventTap = nil
     runLoopSource = nil

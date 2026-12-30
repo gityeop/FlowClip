@@ -12,7 +12,7 @@ class QueueTestCase: XCTestCase {
       return { Defaults[key] = value }
     }
     return [
-      keep(.queuePasteLifo), keep(.queueCyclePaste), keep(.queueSeparator), keep(.customQueueSeparator),
+      keep(.queueAutoSplitText), keep(.queuePasteLifo), keep(.queueCyclePaste), keep(.queueSeparator), keep(.customQueueSeparator),
       keep(.queueCommaHasSpace), keep(.queueSeparatorPresets), keep(.queueSeparatorPresetModes),
       keep(.queueActiveSeparatorPresetIndex), keep(.queueWindowSize), keep(.migrations)
     ]
@@ -23,6 +23,7 @@ class QueueTestCase: XCTestCase {
 
   override func setUp() {
     super.setUp()
+    Defaults[.queueAutoSplitText] = false
     Defaults[.queuePasteLifo] = false
     Defaults[.queueCyclePaste] = false
     Defaults[.queueCommaHasSpace] = true
@@ -74,6 +75,73 @@ class QueueTestCase: XCTestCase {
 
 final class QueueTests: QueueTestCase {
   // MARK: - Order
+
+  func testAutoSplitRestoresExistingAndIncomingCopies() {
+    let first = text("  one\r\n\r\n two  ")
+    queue.addFromClipboard(first)
+    Defaults[.queueAutoSplitText] = true
+    XCTAssertEqual(order, ["one", "two"])
+    queue.addFromClipboard(text("three\nfour"))
+    XCTAssertEqual(order, ["one", "two", "three", "four"])
+    Defaults[.queueAutoSplitText] = false
+    XCTAssertEqual(queue.items.compactMap { $0.item.text }, ["  one\r\n\r\n two  ", "three\nfour"])
+    XCTAssertTrue(queue.items.first?.item === first)
+    Defaults[.queueAutoSplitText] = true
+    XCTAssertEqual(queue.takeAll(for: app), "one, two, three, four")
+  }
+
+  func testSplitKeepsHistoryItemsTogetherAndRespectsOrder() {
+    Defaults[.queuePasteLifo] = true
+    let history = text("a\nb")
+    queue.toggle(history)
+    Defaults[.queueAutoSplitText] = true
+    queue.addFromClipboard(text("c\nd"))
+    XCTAssertEqual(order, ["d", "c", "b", "a"])
+    XCTAssertEqual(queue.pendingPosition(of: history), 3)
+    queue.toggle(history)
+    XCTAssertEqual(order, ["d", "c"])
+    Defaults[.queueAutoSplitText] = false
+    XCTAssertEqual(order, ["c\nd"])
+  }
+
+  func testJoiningDoesNotRepeatPastedOrDeletedLines() {
+    Defaults[.queueAutoSplitText] = true
+    add("a\nb\nc\nd")
+    _ = paste()
+    queue.removeWithUndo(id: id("c"))
+    Defaults[.queueAutoSplitText] = false
+    XCTAssertEqual(waiting, ["b\nd"])
+    queue.undoRemoval()
+    XCTAssertEqual(waiting, ["b\nc\nd"])
+    Defaults[.queueAutoSplitText] = true
+    XCTAssertEqual(waiting, ["b", "c", "d"])
+  }
+
+  func testSplitRetainsStoredOriginalUntilClear() throws {
+    let original = text(String(repeating: "x", count: HistoryItemContent.externalStorageThreshold) + "\nlast")
+    let content = try XCTUnwrap(original.contents.first)
+    queue.add(original)
+    Defaults[.queueAutoSplitText] = true
+    XCTAssertEqual(queue.items.count, 2)
+    XCTAssertTrue(content.hasStoredValueFile)
+    Defaults[.queueAutoSplitText] = false
+    XCTAssertTrue(queue.items.first?.item === original)
+    XCTAssertTrue(content.hasStoredValueFile)
+    queue.clear()
+    XCTAssertFalse(content.hasStoredValueFile)
+  }
+
+  func testUndoClearUsesCurrentSplitSetting() {
+    add("one\ntwo")
+    queue.clearWithUndo()
+    Defaults[.queueAutoSplitText] = true
+    queue.undoRemoval()
+    XCTAssertEqual(order, ["one", "two"])
+    queue.clearWithUndo()
+    Defaults[.queueAutoSplitText] = false
+    queue.undoRemoval()
+    XCTAssertEqual(order, ["one\ntwo"])
+  }
 
   func testPastesInCopyOrder() {
     add("a", "b", "c")
@@ -371,6 +439,19 @@ final class QueueTests: QueueTestCase {
     XCTAssertFalse(queue.canUndoRemoval)
   }
 
+  func testOnlyClearingAVisibleQueueResetsThePieceList() {
+    add("a", "b")
+    let initial = queue.clearGeneration
+    queue.removeWithUndo(id: id("a"))
+    XCTAssertEqual(queue.clearGeneration, initial)
+    queue.clearWithUndo()
+    XCTAssertEqual(queue.clearGeneration, initial + 1)
+    queue.clearWithUndo()
+    queue.undoRemoval()
+    XCTAssertEqual(queue.clearGeneration, initial + 1)
+    XCTAssertEqual(order, ["b"])
+  }
+
   func testUndoRestoresTheFirstItemAndAClearedQueue() {
     add("a", "b", "c")
     paste()
@@ -394,6 +475,17 @@ final class QueueTests: QueueTestCase {
     queue.undoRemoval()
 
     XCTAssertEqual(order, ["c", "b", "a"])
+  }
+
+  func testUndoClearAfterNewCopiesAndReversal() {
+    add("a", "b", "c")
+    paste()
+    queue.clearWithUndo()
+    add("d")
+    queue.reverseOrder()
+    queue.undoRemoval()
+    XCTAssertEqual(order, ["a", "d", "c", "b"])
+    XCTAssertEqual(waiting, ["d", "c", "b"])
   }
 
   func testUndoClearedQueueAfterReversing() {

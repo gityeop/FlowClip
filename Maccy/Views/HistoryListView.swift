@@ -3,10 +3,35 @@ import Defaults
 import SwiftUI
 import UniformTypeIdentifiers
 
+// One clock for both pinned and unpinned rows. Only the relative-time labels observe now.
+@Observable
+final class HistoryClock {
+  private(set) var now = Date.now
+  @ObservationIgnored private(set) var timer: Timer?
+
+  func setActive(_ active: Bool) {
+    if !active {
+      timer?.invalidate()
+      timer = nil
+      return
+    }
+    guard timer == nil else { return }
+    now = .now
+    timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
+      self?.now = .now
+    }
+  }
+
+  deinit {
+    timer?.invalidate()
+  }
+}
+
 struct HistoryListView: View {
   @Binding var searchQuery: String
   @FocusState.Binding var searchFocused: Bool
 
+  @State private var clock = HistoryClock()
   @State private var draggingPinnedItemID: UUID?
   @State private var activePinnedDropIndex: Int?
   @State private var pinnedItemHeights: [UUID: CGFloat] = [:]
@@ -62,6 +87,11 @@ struct HistoryListView: View {
       }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    .environment(clock)
+    .onChange(of: scenePhase == .active && showItemDetails, initial: true) { _, active in
+      clock.setActive(active)
+    }
+    .onDisappear { clock.setActive(false) }
     .onChange(of: draggingPinnedItemID) {
       if draggingPinnedItemID == nil {
         activePinnedDropIndex = nil

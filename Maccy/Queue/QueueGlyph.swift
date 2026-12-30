@@ -4,6 +4,8 @@ import SwiftUI
 // separator symbols look like the gap they make.
 struct QueueGlyph: View {
   enum Kind {
+    case autoSplit
+    case trash
     case order
     case repeats
     case undo
@@ -63,6 +65,17 @@ struct QueueGlyph: View {
   private var strokes: Path {
     Path { path in
       switch kind {
+      case .autoSplit:
+        path.line((2, 7.5), (4.5, 10), (2, 12.5))
+        for y: CGFloat in [5, 10, 15] {
+          path.line((8, y), (17, y))
+        }
+      case .trash:
+        path.line((3.5, 5.5), (16.5, 5.5))
+        path.line((7.5, 5.5), (8, 3), (12, 3), (12.5, 5.5))
+        path.line((5, 5.5), (6, 17), (14, 17), (15, 5.5))
+        path.line((8.3, 8.5), (8.6, 14))
+        path.line((11.7, 8.5), (11.4, 14))
       case .order:
         path.line((7, 15.5), (7, 4.5))
         path.line((4, 7.4), (7, 4.4), (10, 7.4))

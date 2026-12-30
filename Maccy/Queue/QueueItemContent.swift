@@ -14,11 +14,15 @@ struct QueueItemContent: Hashable {
 
   let kind: Kind
   let text: String
+  let lineCount: Int
+  let widestLine: CGFloat
+  let firstLineWidth: CGFloat
   // False for images without text, which "paste all" leaves out.
   let hasText: Bool
 
   init(_ item: HistoryItem) {
-    hasText = Self.pasteText(of: item) != nil
+    let pasteText = Self.pasteText(of: item)
+    hasText = pasteText != nil
 
     if item.hasImageData {
       kind = .image
@@ -27,10 +31,16 @@ struct QueueItemContent: Hashable {
       kind = .file
       text = item.fileURLs.map(\.lastPathComponent).joined(separator: ", ")
     } else {
-      let source = item.previewableText.trimmingCharacters(in: .whitespacesAndNewlines)
+      let source = (pasteText ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
       kind = Self.isLink(source) ? .link : .text
       text = Self.shortened(source)
     }
+
+    // Text and font stay fixed when the pointer, separator or window width changes.
+    let widths = text.components(separatedBy: "\n").map(QueuePieceMetrics.textWidth)
+    lineCount = widths.count
+    widestLine = widths.max() ?? 0
+    firstLineWidth = widths.first ?? 0
   }
 
   // The text "paste all" pastes for an item, or nil if it has none.
