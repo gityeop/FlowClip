@@ -22,6 +22,10 @@ FlowClip is a fork of [Maccy](https://github.com/p0deje/Maccy). The history stor
 | Fill a form | Pick a value from history for each field | Choose oldest or newest first, then paste once per field |
 | Collect a list | Retrieve individual entries | Join text with a newline, a comma or a custom separator |
 
+[![Watch the FlowClip demo showing how to arrange and paste a queue](docs/queue-preview.jpg)](docs/FlowClip-Queue-EN-v2.mp4)
+
+[Watch the queue demo (32 seconds, MP4)](docs/FlowClip-Queue-EN-v2.mp4)
+
 ## Try it with two fields
 
 Grant FlowClip Accessibility access in System Settings → Privacy & Security, then restart the app. Use a blank document for this example.
@@ -30,7 +34,16 @@ Grant FlowClip Accessibility access in System Settings → Privacy & Security, t
 2. Copy `Seoul` and then `Busan` separately with **⌘C**.
 3. Press **⌘V** twice, moving to a new line between pastes. New installs paste in the order you copied, so you get `Seoul` then `Busan`. The order button in the queue window reverses it. Hover over a button to see the result before you click.
 
-For a list, choose a separator in the queue window and click the paste-all button, or assign a shortcut to it in Settings. Only text that is still waiting is pasted. Custom separators are typed in Settings. **⌥⇧Delete** clears the queue.
+### Paste the whole queue
+
+Start with an empty queue (**⌥⇧Delete** clears it). Copy `Apple` first, then `Pear`, each with **⌘C**. Set **Separator** to **Space** and click **Paste All** in a blank document.
+
+| Paste order | Text in the document |
+| --- | --- |
+| **Oldest First** | `Apple Pear` |
+| **Newest First** | `Pear Apple` |
+
+To try the other order, repeat the same two copies in an empty queue, click **Reverse Order**, then use **Paste All** in a fresh document. Only waiting text is pasted. You can set a custom separator and a **Paste All** shortcut in Settings.
 
 ## Recent changes
 
