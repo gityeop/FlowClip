@@ -7,19 +7,19 @@ final class QueueFlowTests: QueueTestCase {
     QueueFlow(queue.arrangement, width: width, maximumHeight: maximumHeight)
   }
 
-  func testLongQueueKeepsScrollExtentAndRendersNearbyRows() {
+  func testNearbyRangeFollowsScrollOffset() {
     use("\n")
     for index in 0..<100 { queue.add(text("Row \(index)")) }
     let layout = flow()
     XCTAssertEqual(layout.pieces.count, 100)
     XCTAssertTrue(layout.hasFooter)
-    let start = layout.renderRange(offset: 0)
-    let end = layout.renderRange(offset: layout.contentHeight - layout.viewportHeight)
+    let start = layout.nearbyRange(offset: 0)
+    let end = layout.nearbyRange(offset: layout.contentHeight - layout.viewportHeight)
     XCTAssertTrue(start.contains(layout.pieces[0].frame.midY))
     XCTAssertFalse(start.contains(layout.pieces[99].frame.midY))
     XCTAssertFalse(end.contains(layout.pieces[0].frame.midY))
     XCTAssertTrue(end.contains(layout.pieces[99].frame.midY))
-    let middle = layout.renderRange(offset: layout.contentHeight / 2)
+    let middle = layout.nearbyRange(offset: layout.contentHeight / 2)
     XCTAssertTrue(middle.contains(layout.contentHeight / 2 + layout.viewportHeight))
   }
 
