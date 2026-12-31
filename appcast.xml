@@ -6,6 +6,27 @@
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
     <item>
+      <title>1.0.29</title>
+      <description>
+        <![CDATA[
+<ul>
+  <li>The auto-split button is back in the queue window. It now also splits text already in the queue, and turning it off joins the lines again.</li>
+  <li>The trash button is back too. It clears the queue, and Undo is there for 9 seconds.</li>
+  <li>Changed: with auto-split on, items you add to the queue from your history are now split by line too.</li>
+</ul>
+        ]]>
+      </description>
+      <pubDate>Thu, 31 Dec 2026 09:01:39 +0900</pubDate>
+      <releaseNotesLink>https://github.com/gityeop/FlowClip/releases/tag/v1.0.29</releaseNotesLink>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure
+        url="https://github.com/gityeop/FlowClip/releases/download/v1.0.29/FlowClip.zip"
+        sparkle:version="30"
+        sparkle:shortVersionString="1.0.29"
+        length="7542448"
+        type="application/octet-stream" />
+    </item>
+    <item>
       <title>1.0.28</title>
       <description>
         <![CDATA[
