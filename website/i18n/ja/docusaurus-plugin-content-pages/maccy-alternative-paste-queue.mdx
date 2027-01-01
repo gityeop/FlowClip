@@ -1,0 +1,66 @@
+---
+title: Maccyの代わりに使える、連続ペースト対応アプリ
+description: FlowClipは、Maccyに順番ペースト用のキューを加えた無料のMac用クリップボード管理アプリです。Maccy、Batch Clipboard、Paste Queue、Pastebotとの違いと価格を出典付きでまとめました。
+hide_table_of_contents: true
+---
+
+import {PasteDemo} from '@site/src/components/home/Demos';
+
+# Maccyの代わりに使える、順番ペースト対応のアプリ
+
+[Maccy](https://maccy.app/)は、コピーの履歴をすばやく呼び出せる無料・オープンソースのクリップボード管理アプリです。[FlowClip](/)はMaccyのフォーク(派生版)です。履歴機能はそのままに、キューを加えました。複数の項目をコピーして、順番にペーストしたり、1つのテキストにつないだりできます。
+
+履歴だけで十分なら、Maccyのほうがシンプルです。FlowClipは、一度に複数の項目を移すことが多い方に向いています。
+
+## FlowClipで加わった機能
+
+| | Maccy | FlowClip |
+| --- | --- | --- |
+| ⇧⌘Cで開く、検索できる履歴 | あり | あり |
+| 項目のピン留め、アプリの除外 | あり | あり |
+| 複数コピーして⌘Vで順番にペースト | なし | あり |
+| コンマ、改行、好きな区切り文字でつなぐ | なし | あり |
+| コピーしたリストを項目ごとに分ける | なし | あり |
+| ライセンス | MIT | MIT |
+
+Maccyはバージョン2.8.0の内容です。Maccyでも、paste stackという似た機能が[プルリクエスト](https://github.com/p0deje/Maccy/pull/1324)で提案されているため、今後変わる可能性があります。
+
+<PasteDemo label="⌘Vを押すたびに、FlowClipのキューの次の項目がメモにペーストされる画面" />
+
+## 順番にペーストできるほかのMacアプリ
+
+| アプリ | 価格 | 順番にペーストする方法 | 対応macOS |
+| --- | --- | --- | --- |
+| [FlowClip](https://github.com/gityeop/FlowClip) | 無料 | キューのウインドウを開いて⌘V | 14以降 |
+| [Batch Clipboard](https://batchclipboard.bananameter.lol/) | 無料。App Store版の追加機能は3.99ドル(買い切り) | ⌃⌘Cでコピーを始め、⌃⌘Vでペースト | 10.15以降 |
+| [Paste Queue](https://apps.apple.com/us/app/paste-queue/id1380017883) | 9.99ドル | 好きなショートカットで1つずつ、または一度に | 14.5以降 |
+| [Pastebot 3](https://tapbots.com/pastebot/) | 39ドル(1年間のアップデート付き)、または月2.99ドル・年24.99ドル | Stackに項目を入れて⌃⌘V | 26以降 |
+
+価格と機能は、2026年12月31日に各公式ページで確認しました。米国での価格のため、日本では異なる場合があります。
+
+## どれを選ぶか
+
+- <strong>Maccy</strong>:履歴だけあればよい方
+- <strong>FlowClip</strong>:Maccyの履歴に加えて、見ながら並べ替えたりつないだりできるキューを無料で使いたい方
+- <strong>Batch Clipboard</strong>:⌘Vはそのままにして、キュー専用のショートカットを使いたい方。このアプリもMaccyから生まれました。
+- <strong>Paste Queue</strong>:App Storeで購入したい方、キューだけのウインドウがほしい方
+- <strong>Pastebot</strong>:ペースト時にテキストを変換するフィルタや、Mac同士のiCloud同期も使いたい方
+
+## Maccyから乗り換える
+
+FlowClipは別のアプリなので、Maccyを削除せずにインストールできます。注意点は2つです。
+
+- どちらも初期設定では<strong>⇧⌘C</strong>で履歴を開きます。片方を終了するか、設定でショートカットを変更してください。
+- FlowClipの履歴は空の状態から始まります。Maccyに保存された履歴は読み込みません。
+
+[FlowClipをダウンロード](https://github.com/gityeop/FlowClip/releases/latest)したら、[複数コピーして順番にペーストする方法](/copy-multiple-items-paste-in-order-mac/)を試してみてください。
+
+## 出典
+
+すべて2026年12月31日に確認しました。
+
+- Maccy:[公式サイト](https://maccy.app/)、[バージョン2.8.0](https://github.com/p0deje/Maccy/releases/tag/2.8.0)、[paste stackのプルリクエスト](https://github.com/p0deje/Maccy/pull/1324)
+- Batch Clipboard:[公式サイト](https://batchclipboard.bananameter.lol/)
+- Paste Queue:[App Storeのページ](https://apps.apple.com/us/app/paste-queue/id1380017883)
+- Pastebot:[機能](https://tapbots.com/pastebot/)、[価格](https://tapbots.com/pastebot/buy/)
+- FlowClip:[README](https://github.com/gityeop/FlowClip#readme)、バージョン1.0.29

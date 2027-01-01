@@ -1,0 +1,80 @@
+{
+  "home.title": {
+    "message": "FlowClip – 連続コピーと順番ペーストができる無料のMac用クリップボードアプリ"
+  },
+  "home.description": {
+    "message": "Mac用の無料クリップボード履歴アプリ。複数の項目を続けてコピーし、⌘Vで順番に、または区切り文字でつないで一度にペーストできます。Maccyベースのオープンソースです。"
+  },
+  "tool.title": {
+    "message": "改行をカンマ区切りに変換・分割するツール"
+  },
+  "tool.description": {
+    "message": "複数行のテキストをカンマ区切りの1行に変換したり、カンマ区切りを改行に戻したりできる無料ツール。タブや好きな区切り文字にも対応し、ブラウザ内だけで処理します。"
+  },
+  "tool.heading": {
+    "message": "改行をカンマ区切りに変換、カンマ区切りを改行に変換"
+  },
+  "tool.lead": {
+    "message": "入力したテキストはこのブラウザ内だけで処理され、送信されません。"
+  },
+  "tool.separator.commaSpace": {
+    "message": "カンマとスペース"
+  },
+  "tool.separator.comma": {
+    "message": "カンマ"
+  },
+  "tool.separator.semicolon": {
+    "message": "セミコロン"
+  },
+  "tool.separator.space": {
+    "message": "スペース"
+  },
+  "tool.separator.tab": {
+    "message": "タブ"
+  },
+  "tool.separator.pipe": {
+    "message": "縦線 |"
+  },
+  "tool.separator.custom": {
+    "message": "カスタム"
+  },
+  "tool.mode.join": {
+    "message": "結合"
+  },
+  "tool.mode.split": {
+    "message": "分割"
+  },
+  "tool.separator": {
+    "message": "区切り文字"
+  },
+  "tool.custom.label": {
+    "message": "カスタムの区切り文字"
+  },
+  "tool.input": {
+    "message": "テキスト"
+  },
+  "tool.output": {
+    "message": "結果"
+  },
+  "tool.option.trim": {
+    "message": "前後の空白を削除"
+  },
+  "tool.option.skipEmpty": {
+    "message": "空の項目を除く"
+  },
+  "tool.option.quote": {
+    "message": "区切り文字を含む項目を引用符で囲む"
+  },
+  "tool.option.keepQuoted": {
+    "message": "引用符で囲まれた部分は分割しない"
+  },
+  "tool.copied": {
+    "message": "コピーしました"
+  },
+  "tool.copy": {
+    "message": "結果をコピー"
+  },
+  "tool.flowclip": {
+    "message": "Macなら、FlowClipを使うと、コピーした項目を区切り文字でつないでペーストできます。"
+  }
+}

@@ -1,0 +1,66 @@
+---
+title: 붙여넣기 대기열이 있는 Maccy 대안
+description: FlowClip은 Maccy에 붙여넣기 대기열을 더한 무료 맥 클립보드 앱입니다. Maccy, Batch Clipboard, Paste Queue, Pastebot과의 차이와 가격을 출처와 함께 정리했습니다.
+hide_table_of_contents: true
+---
+
+import {PasteDemo} from '@site/src/components/home/Demos';
+
+# 붙여넣기 대기열이 있는 Maccy 대안
+
+[Maccy](https://maccy.app/)는 복사한 기록을 빠르게 꺼내 쓰는 무료 오픈소스 맥 클립보드 앱입니다. [FlowClip](/)은 Maccy의 포크입니다. 기록 기능은 그대로 두고 대기열을 더했습니다. 여러 개를 복사한 뒤 순서대로 붙여넣거나 하나의 텍스트로 이어 붙일 수 있습니다.
+
+기록만 필요하다면 Maccy가 더 단순합니다. FlowClip은 한 번에 여러 항목을 자주 옮기는 분께 맞습니다.
+
+## FlowClip에 더해진 것
+
+| | Maccy | FlowClip |
+| --- | --- | --- |
+| ⇧⌘C로 여는 검색 가능한 기록 | 있음 | 있음 |
+| 항목 고정, 앱 제외 | 있음 | 있음 |
+| 여러 개 복사한 뒤 ⌘V로 순서대로 붙여넣기 | 없음 | 있음 |
+| 쉼표·줄바꿈·직접 정한 구분자로 이어 붙이기 | 없음 | 있음 |
+| 복사한 목록을 항목별로 나누기 | 없음 | 있음 |
+| 라이선스 | MIT | MIT |
+
+Maccy는 2.8.0 버전 기준입니다. Maccy에도 paste stack이라는 비슷한 기능이 [풀 리퀘스트](https://github.com/p0deje/Maccy/pull/1324)로 제안되어 있어 앞으로 달라질 수 있습니다.
+
+<PasteDemo label="⌘V를 누를 때마다 FlowClip 대기열의 다음 항목이 메모에 붙는 화면" />
+
+## 순서대로 붙여넣는 다른 맥 앱
+
+| 앱 | 가격 | 순서대로 붙여넣는 방법 | 필요한 macOS |
+| --- | --- | --- | --- |
+| [FlowClip](https://github.com/gityeop/FlowClip) | 무료 | 대기열 창을 열고 ⌘V | 14 이상 |
+| [Batch Clipboard](https://batchclipboard.bananameter.lol/) | 무료. App Store 버전의 추가 기능은 3.99달러(1회 결제) | ⌃⌘C로 복사를 시작하고 ⌃⌘V로 붙여넣기 | 10.15 이상 |
+| [Paste Queue](https://apps.apple.com/us/app/paste-queue/id1380017883) | 9.99달러 | 직접 정한 단축키로 하나씩 또는 한 번에 | 14.5 이상 |
+| [Pastebot 3](https://tapbots.com/pastebot/) | 39달러(1년 업데이트 포함) 또는 월 2.99달러, 연 24.99달러 | Stack에 항목을 담고 ⌃⌘V | 26 이상 |
+
+가격과 기능은 2026년 12월 31일에 각 공식 페이지에서 확인했습니다. 미국 가격이므로 한국에서는 다를 수 있습니다.
+
+## 어떤 앱이 맞을까요?
+
+- <strong>Maccy</strong>: 복사 기록만 있으면 충분할 때
+- <strong>FlowClip</strong>: Maccy의 기록에 더해, 눈으로 보면서 순서를 바꾸고 이어 붙일 수 있는 대기열을 무료로 쓰고 싶을 때
+- <strong>Batch Clipboard</strong>: ⌘V는 그대로 두고 대기열 전용 단축키를 따로 쓰고 싶을 때. 이 앱도 Maccy에서 출발했습니다.
+- <strong>Paste Queue</strong>: App Store에서 구매하고 싶고, 대기열만 다루는 창이 필요할 때
+- <strong>Pastebot</strong>: 붙여넣으면서 텍스트를 바꾸는 필터와 맥끼리의 iCloud 동기화도 필요할 때
+
+## Maccy에서 옮겨 오기
+
+FlowClip은 별도 앱이라 Maccy를 지우지 않고 설치할 수 있습니다. 두 가지만 알아 두세요.
+
+- 두 앱 모두 기본 단축키 <strong>⇧⌘C</strong>로 기록을 엽니다. 둘 중 하나를 종료하거나 설정에서 단축키를 바꾸세요.
+- FlowClip의 기록은 빈 상태로 시작합니다. Maccy에 저장된 기록은 가져오지 않습니다.
+
+[FlowClip을 내려받은 뒤](https://github.com/gityeop/FlowClip/releases/latest) [여러 개를 복사해 순서대로 붙여넣는 방법](/copy-multiple-items-paste-in-order-mac/)을 따라 해 보세요.
+
+## 출처
+
+모두 2026년 12월 31일에 확인했습니다.
+
+- Maccy: [공식 사이트](https://maccy.app/), [2.8.0 버전](https://github.com/p0deje/Maccy/releases/tag/2.8.0), [paste stack 풀 리퀘스트](https://github.com/p0deje/Maccy/pull/1324)
+- Batch Clipboard: [공식 사이트](https://batchclipboard.bananameter.lol/)
+- Paste Queue: [App Store 페이지](https://apps.apple.com/us/app/paste-queue/id1380017883)
+- Pastebot: [기능](https://tapbots.com/pastebot/), [가격](https://tapbots.com/pastebot/buy/)
+- FlowClip: [README](https://github.com/gityeop/FlowClip#readme), 1.0.29 버전

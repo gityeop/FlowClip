@@ -1,0 +1,66 @@
+---
+title: Maccy Alternative with a Paste Queue for Mac
+description: FlowClip is a free fork of Maccy that adds a paste queue. How it differs from Maccy, Batch Clipboard, Paste Queue and Pastebot, with prices and sources.
+hide_table_of_contents: true
+---
+
+import {PasteDemo} from '@site/src/components/home/Demos';
+
+# A Maccy alternative with a paste queue
+
+[Maccy](https://maccy.app/) is a free, open source clipboard manager that keeps your copy history close at hand. [FlowClip](/) is a fork of Maccy. It keeps that history and adds a queue: copy several items, then paste them in order or join them into one text.
+
+If history is all you need, Maccy is the simpler choice. FlowClip is for people who often move several items at a time.
+
+## What FlowClip adds
+
+| | Maccy | FlowClip |
+| --- | --- | --- |
+| Searchable history, opened with ⇧⌘C | Yes | Yes |
+| Pinned items and ignored apps | Yes | Yes |
+| Copy several items, then paste them in order with ⌘V | No | Yes |
+| Join copied items with a comma, new line or your own separator | No | Yes |
+| Split a copied list into separate items | No | Yes |
+| License | MIT | MIT |
+
+The Maccy column describes version 2.8.0. A similar feature, called a paste stack, is proposed in an [open pull request](https://github.com/p0deje/Maccy/pull/1324), so this may change.
+
+<PasteDemo label="Each ⌘V pastes the next item from the FlowClip queue into a note" />
+
+## Other Mac apps that paste in order
+
+| App | Price | How it pastes in order | Requires |
+| --- | --- | --- | --- |
+| [FlowClip](https://github.com/gityeop/FlowClip) | Free | ⌘V while the queue window is open | macOS 14 |
+| [Batch Clipboard](https://batchclipboard.bananameter.lol/) | Free. One-time US$3.99 for extra features in the App Store version | ⌃⌘C to start copying, ⌃⌘V to paste | macOS 10.15 |
+| [Paste Queue](https://apps.apple.com/us/app/paste-queue/id1380017883) | US$9.99 | One by one or all at once, with shortcuts you choose | macOS 14.5 |
+| [Pastebot 3](https://tapbots.com/pastebot/) | US$39 with a year of updates, or US$2.99 a month or US$24.99 a year | Add items to a Stack, then ⌃⌘V | macOS 26 |
+
+Prices and features were checked on the linked official pages on December 31, 2026. Prices are for the US and can differ in your country.
+
+## Which one fits
+
+- **Maccy** if you want a history and nothing else.
+- **FlowClip** if you want Maccy's history and a queue you can see, reorder and join, for free.
+- **Batch Clipboard** if you want separate shortcuts for the queue and leave ⌘V alone. It also began as a version of Maccy.
+- **Paste Queue** if you prefer to buy from the App Store and want a window for the queue alone.
+- **Pastebot** if you also want filters that change text as you paste, and iCloud sync between Macs.
+
+## Switching from Maccy
+
+FlowClip is a separate app, so you can install it without removing Maccy. Two things to know:
+
+- Both apps open their history with **⇧⌘C** by default. Quit one of them, or change its shortcut in Settings.
+- FlowClip starts with an empty history. It doesn't import what Maccy has saved.
+
+[Download FlowClip](https://github.com/gityeop/FlowClip/releases/latest), then follow the guide to [copying several items and pasting them in order](/copy-multiple-items-paste-in-order-mac/).
+
+## Sources
+
+All checked on December 31, 2026.
+
+- Maccy: [official site](https://maccy.app/), [version 2.8.0](https://github.com/p0deje/Maccy/releases/tag/2.8.0), [paste stack pull request](https://github.com/p0deje/Maccy/pull/1324)
+- Batch Clipboard: [official site](https://batchclipboard.bananameter.lol/)
+- Paste Queue: [App Store page](https://apps.apple.com/us/app/paste-queue/id1380017883)
+- Pastebot: [features](https://tapbots.com/pastebot/), [prices](https://tapbots.com/pastebot/buy/)
+- FlowClip: [README](https://github.com/gityeop/FlowClip#readme), version 1.0.29

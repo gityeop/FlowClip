@@ -1,0 +1,75 @@
+---
+title: Mehrere Dinge kopieren und einfügen am Mac
+description: So kopierst du am Mac mehrere Texte oder Bilder und fügst sie in derselben Reihenfolge ein – einzeln oder alle auf einmal. Kostenlos, Schritt für Schritt.
+hide_table_of_contents: true
+---
+
+import {PasteDemo} from '@site/src/components/home/Demos';
+
+# Am Mac mehrere Dinge kopieren und der Reihe nach einfügen
+
+Mit ⌘V fügt der Mac nur das ein, was du zuletzt kopiert hast. Wenn du erst mehrere Dinge kopieren und sie danach in derselben Reihenfolge einfügen willst, brauchst du eine Warteschlange. [FlowClip](/) ist ein kostenloser Open-Source-Zwischenablage-Manager, der genau das kann:
+
+1. Öffne die Warteschlange mit **⌥⇧V**.
+2. Kopiere jedes Element mit **⌘C**.
+3. Drücke für jedes Element einmal **⌘V**. Sie erscheinen in der Reihenfolge, in der du sie kopiert hast.
+
+<PasteDemo label="Jedes ⌘V fügt das nächste Element aus der FlowClip-Warteschlange in eine Notiz ein" />
+
+## Was macOS selbst kann
+
+Neuere macOS-Versionen speichern einen Verlauf der Zwischenablage in Spotlight. Drücke **⌘Leertaste** und dann **⌘4**, wähle ein Element, drücke **⌘C** und füge es ein ([Anleitung von Apple](https://support.apple.com/de-de/guide/mac-help/mchl40d5b86b/mac)). Das ist praktisch, um etwas wiederzufinden, das du vorhin kopiert hast. Bei fünf Formularfeldern wiederholst du diese Schritte aber fünfmal.
+
+## FlowClip einrichten
+
+FlowClip läuft ab macOS 14. [Lade es von GitHub](https://github.com/gityeop/FlowClip/releases/latest) oder installiere es mit Homebrew:
+
+```sh
+brew tap gityeop/flowclip
+brew install --cask flowclip
+```
+
+Erlaube FlowClip danach unter **Systemeinstellungen → Datenschutz & Sicherheit → Bedienungshilfen** und starte die App neu. Ohne diese Berechtigung kann sie nichts in andere Apps einfügen.
+
+## Ein Formular Feld für Feld ausfüllen
+
+Angenommen, du willst Name, E-Mail-Adresse und Telefonnummer aus einem Dokument in ein Formular übertragen.
+
+1. Öffne die Warteschlange mit **⌥⇧V**.
+2. Kopiere im Dokument Name, E-Mail-Adresse und Telefonnummer jeweils mit **⌘C**.
+3. Klicke in das erste Feld und drücke **⌘V**. Wechsle ins nächste Feld und drücke wieder **⌘V**.
+
+Lass das Trennzeichen für Formulare auf **Ohne**. So ist es nach einer Neuinstallation eingestellt. Bei jeder anderen Einstellung fügt FlowClip zwischen den Elementen auch das Trennzeichen ein.
+
+## Die Reihenfolge ändern
+
+- Ziehe ein wartendes Element an eine andere Stelle.
+- Klicke auf ein Element, um ab dort weiter einzufügen.
+- Klicke auf **Reihenfolge umkehren**, um mit dem neuesten Element zu beginnen.
+
+## Alles auf einmal einfügen
+
+**Alle einsetzen** verbindet den wartenden Text und fügt ihn in einem Schritt ein. Wenn du erst `Apfel` und dann `Birne` kopiert hast, erhältst du:
+
+| Trennzeichen | Ergebnis |
+| --- | --- |
+| Komma | `Apfel, Birne` |
+| Leerzeichen | `Apfel Birne` |
+| Neue Zeile | `Apfel` und `Birne` in getrennten Zeilen |
+
+In den Einstellungen kannst du auch ein eigenes Trennzeichen festlegen.
+
+## Eine Liste Zeile für Zeile einfügen
+
+Wenn du schon eine Liste hast, musst du nicht jede Zeile einzeln kopieren. Schalte im Fenster der Warteschlange das automatische Aufteilen ein und kopiere die ganze Liste. Jede Zeile wird zu einem eigenen Element.
+
+Willst du eine Liste nur einmal umformatieren, geht das direkt im Browser mit dem [Werkzeug zum Verbinden und Aufteilen](/join-split-lines/).
+
+## Gut zu wissen
+
+- **⌘V folgt der Warteschlange nur, solange ihr Fenster offen ist.** Schließe es, um wieder normal einzufügen.
+- **Was du bei offenem Fenster kopierst, landet in der Warteschlange** und nicht im Verlauf der Zwischenablage.
+- **Bilder und Dateien** kannst du einzeln einfügen. **Alle einsetzen** lässt Bilder ohne Text aus.
+- **⌥⇧Rückschritttaste** leert die Warteschlange.
+
+FlowClip basiert auf Maccy. Wenn du Maccy nutzt, lies, [worin sich die beiden unterscheiden](/maccy-alternative-paste-queue/).

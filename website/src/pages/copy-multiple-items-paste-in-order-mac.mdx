@@ -1,0 +1,75 @@
+---
+title: Copy Multiple Items and Paste in Order on Mac
+description: How to copy several things on a Mac and paste them one by one in the same order, or all at once with commas or new lines. Free, with step-by-step instructions.
+hide_table_of_contents: true
+---
+
+import {PasteDemo} from '@site/src/components/home/Demos';
+
+# How to copy multiple items and paste them in order on a Mac
+
+A Mac's ⌘V pastes only the last thing you copied. To copy several items first and paste them in the same order afterwards, you need a paste queue. [FlowClip](/) is a free, open source clipboard manager that adds one:
+
+1. Press **⌥⇧V** to open the queue.
+2. Copy each item with **⌘C**.
+3. Press **⌘V** once for each item. They come out in the order you copied them.
+
+<PasteDemo label="Each ⌘V pastes the next item from the FlowClip queue into a note" />
+
+## What macOS can do on its own
+
+Recent versions of macOS keep a clipboard history in Spotlight. Press **⌘Space**, then **⌘4**, pick an item, press **⌘C** and paste it ([Apple's instructions](https://support.apple.com/guide/mac-help/mchl40d5b86b/mac)). That works well for getting back one thing you copied earlier. For five form fields, you repeat those steps five times.
+
+## Set up FlowClip
+
+FlowClip needs macOS 14 or later. [Download it from GitHub](https://github.com/gityeop/FlowClip/releases/latest), or install it with Homebrew:
+
+```sh
+brew tap gityeop/flowclip
+brew install --cask flowclip
+```
+
+Then allow FlowClip in **System Settings → Privacy & Security → Accessibility** and restart the app. It needs this permission to paste into other apps.
+
+## Fill in a form field by field
+
+Say you need to move a name, an email address and a phone number from a document into a form.
+
+1. Open the queue with **⌥⇧V**.
+2. In the document, copy the name, the email address and the phone number, each with **⌘C**.
+3. Click the first field and press **⌘V**. Move to the next field and press **⌘V** again.
+
+Keep the separator set to **None** for forms, which is the setting on a new install. With any other separator, FlowClip also pastes that separator between items.
+
+## Change what comes next
+
+- Drag a waiting item to move it.
+- Click an item to continue pasting from there.
+- Click **Reverse Order** to paste the newest item first.
+
+## Paste everything at once
+
+**Paste All** joins the waiting text and pastes it in one go. If you copied `Apple` and then `Pear`, you get:
+
+| Separator | Result |
+| --- | --- |
+| Comma | `Apple, Pear` |
+| Space | `Apple Pear` |
+| New Line | `Apple` and `Pear` on separate lines |
+
+You can also set your own separator in Settings.
+
+## Paste a list line by line
+
+If you already have a list, you don't have to copy each line. Turn on auto-split in the queue window and copy the whole list. Each line becomes its own item in the queue.
+
+If you only need to reformat a list once, the [join and split tool](/join-split-lines/) does it in your browser.
+
+## Good to know
+
+- **⌘V follows the queue only while its window is open.** Close the window to paste normally again.
+- **Copies made while the window is open go to the queue**, not to your clipboard history.
+- **Images and files** can be pasted one by one. **Paste All** leaves out images that contain no text.
+- **⌥⇧Delete** clears the queue.
+
+FlowClip is based on Maccy. If you use Maccy today, see [how the two compare](/maccy-alternative-paste-queue/).

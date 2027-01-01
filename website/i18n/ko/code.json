@@ -1,0 +1,80 @@
+{
+  "home.title": {
+    "message": "FlowClip – 여러 개 복사해 순서대로 붙여넣는 무료 맥 클립보드 앱"
+  },
+  "home.description": {
+    "message": "맥에서 복사한 기록을 찾고, 여러 개를 복사해 ⌘V로 순서대로 붙여넣거나 한 번에 이어 붙이세요. Maccy를 바탕으로 만든 무료 오픈소스 클립보드 앱입니다."
+  },
+  "tool.title": {
+    "message": "줄바꿈을 쉼표로 바꾸기 · 텍스트 나누기"
+  },
+  "tool.description": {
+    "message": "여러 줄을 쉼표로 이어 한 줄로 만들거나, 쉼표로 구분된 텍스트를 줄별로 나누는 무료 도구입니다. 탭이나 원하는 구분자도 쓸 수 있고 브라우저 안에서만 처리합니다."
+  },
+  "tool.heading": {
+    "message": "줄바꿈을 쉼표로 합치기, 쉼표를 줄바꿈으로 나누기"
+  },
+  "tool.lead": {
+    "message": "입력한 텍스트는 이 브라우저 안에서만 처리되며 어디에도 전송되지 않습니다."
+  },
+  "tool.separator.commaSpace": {
+    "message": "쉼표와 공백"
+  },
+  "tool.separator.comma": {
+    "message": "쉼표"
+  },
+  "tool.separator.semicolon": {
+    "message": "세미콜론"
+  },
+  "tool.separator.space": {
+    "message": "공백"
+  },
+  "tool.separator.tab": {
+    "message": "탭"
+  },
+  "tool.separator.pipe": {
+    "message": "세로줄 |"
+  },
+  "tool.separator.custom": {
+    "message": "직접 입력"
+  },
+  "tool.mode.join": {
+    "message": "합치기"
+  },
+  "tool.mode.split": {
+    "message": "나누기"
+  },
+  "tool.separator": {
+    "message": "구분자"
+  },
+  "tool.custom.label": {
+    "message": "직접 입력한 구분자"
+  },
+  "tool.input": {
+    "message": "텍스트"
+  },
+  "tool.output": {
+    "message": "결과"
+  },
+  "tool.option.trim": {
+    "message": "앞뒤 공백 제거"
+  },
+  "tool.option.skipEmpty": {
+    "message": "빈 항목 제외"
+  },
+  "tool.option.quote": {
+    "message": "구분자가 든 항목은 따옴표로 묶기"
+  },
+  "tool.option.keepQuoted": {
+    "message": "따옴표 안의 텍스트는 나누지 않기"
+  },
+  "tool.copied": {
+    "message": "복사했습니다"
+  },
+  "tool.copy": {
+    "message": "결과 복사"
+  },
+  "tool.flowclip": {
+    "message": "맥에서는 FlowClip으로 복사한 항목들을 구분자로 이어 바로 붙여넣을 수 있습니다."
+  }
+}

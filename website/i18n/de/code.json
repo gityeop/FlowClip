@@ -1,0 +1,80 @@
+{
+  "home.title": {
+    "message": "FlowClip – Kostenloser Zwischenablage-Manager für den Mac"
+  },
+  "home.description": {
+    "message": "Kostenloser Zwischenablage-Manager für den Mac. Kopiere mehrere Dinge und füge sie mit ⌘V der Reihe nach oder alle auf einmal ein. Open Source."
+  },
+  "tool.title": {
+    "message": "Zeilen mit Komma verbinden oder Text aufteilen"
+  },
+  "tool.description": {
+    "message": "Zeilenumbrüche durch Komma ersetzen oder kommagetrennten Text wieder in Zeilen aufteilen. Mit Semikolon, Tabulator oder eigenem Trennzeichen, direkt im Browser."
+  },
+  "tool.heading": {
+    "message": "Zeilen mit Komma verbinden oder Text aufteilen"
+  },
+  "tool.lead": {
+    "message": "Dein Text wird nur in diesem Browser verarbeitet und nie hochgeladen."
+  },
+  "tool.separator.commaSpace": {
+    "message": "Komma und Leerzeichen"
+  },
+  "tool.separator.comma": {
+    "message": "Komma"
+  },
+  "tool.separator.semicolon": {
+    "message": "Semikolon"
+  },
+  "tool.separator.space": {
+    "message": "Leerzeichen"
+  },
+  "tool.separator.tab": {
+    "message": "Tabulator"
+  },
+  "tool.separator.pipe": {
+    "message": "Senkrechter Strich |"
+  },
+  "tool.separator.custom": {
+    "message": "Eigenes"
+  },
+  "tool.mode.join": {
+    "message": "Verbinden"
+  },
+  "tool.mode.split": {
+    "message": "Aufteilen"
+  },
+  "tool.separator": {
+    "message": "Trennzeichen"
+  },
+  "tool.custom.label": {
+    "message": "Eigenes Trennzeichen"
+  },
+  "tool.input": {
+    "message": "Dein Text"
+  },
+  "tool.output": {
+    "message": "Ergebnis"
+  },
+  "tool.option.trim": {
+    "message": "Leerzeichen am Rand entfernen"
+  },
+  "tool.option.skipEmpty": {
+    "message": "Leere Einträge auslassen"
+  },
+  "tool.option.quote": {
+    "message": "Einträge mit Trennzeichen in Anführungszeichen setzen"
+  },
+  "tool.option.keepQuoted": {
+    "message": "Text in Anführungszeichen nicht aufteilen"
+  },
+  "tool.copied": {
+    "message": "Kopiert"
+  },
+  "tool.copy": {
+    "message": "Ergebnis kopieren"
+  },
+  "tool.flowclip": {
+    "message": "Am Mac kann FlowClip kopierte Elemente beim Einfügen direkt mit einem Trennzeichen verbinden."
+  }
+}

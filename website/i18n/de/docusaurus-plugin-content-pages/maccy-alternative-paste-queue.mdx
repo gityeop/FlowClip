@@ -1,0 +1,66 @@
+---
+title: Maccy-Alternative mit Warteschlange für den Mac
+description: FlowClip ist ein kostenloser Fork von Maccy mit einer Warteschlange zum Einfügen. Vergleich mit Maccy, Batch Clipboard, Paste Queue und Pastebot.
+hide_table_of_contents: true
+---
+
+import {PasteDemo} from '@site/src/components/home/Demos';
+
+# Eine Maccy-Alternative mit Warteschlange
+
+[Maccy](https://maccy.app/) ist ein kostenloser Open-Source-Zwischenablage-Manager, der deinen Kopierverlauf griffbereit hält. [FlowClip](/) ist ein Fork von Maccy. Der Verlauf bleibt, dazu kommt eine Warteschlange: Kopiere mehrere Elemente und füge sie der Reihe nach ein oder verbinde sie zu einem Text.
+
+Wenn dir der Verlauf reicht, ist Maccy die einfachere Wahl. FlowClip ist für alle, die oft mehrere Dinge auf einmal übertragen.
+
+## Was FlowClip ergänzt
+
+| | Maccy | FlowClip |
+| --- | --- | --- |
+| Durchsuchbarer Verlauf mit ⇧⌘C | Ja | Ja |
+| Elemente anheften, Apps ignorieren | Ja | Ja |
+| Mehrere Elemente kopieren und mit ⌘V der Reihe nach einfügen | Nein | Ja |
+| Elemente mit Komma, neuer Zeile oder eigenem Trennzeichen verbinden | Nein | Ja |
+| Eine kopierte Liste in einzelne Elemente aufteilen | Nein | Ja |
+| Lizenz | MIT | MIT |
+
+Die Angaben zu Maccy gelten für Version 2.8.0. Dort wird eine ähnliche Funktion namens Paste Stack in einem [offenen Pull Request](https://github.com/p0deje/Maccy/pull/1324) vorgeschlagen. Das kann sich also ändern.
+
+<PasteDemo label="Jedes ⌘V fügt das nächste Element aus der FlowClip-Warteschlange in eine Notiz ein" />
+
+## Weitere Mac-Apps, die der Reihe nach einfügen
+
+| App | Preis | So fügst du der Reihe nach ein | Ab macOS |
+| --- | --- | --- | --- |
+| [FlowClip](https://github.com/gityeop/FlowClip) | Kostenlos | ⌘V bei offenem Fenster der Warteschlange | 14 |
+| [Batch Clipboard](https://batchclipboard.bananameter.lol/) | Kostenlos. Zusatzfunktionen der App-Store-Version einmalig 3,99 US-$ | Mit ⌃⌘C das Kopieren starten, mit ⌃⌘V einfügen | 10.15 |
+| [Paste Queue](https://apps.apple.com/us/app/paste-queue/id1380017883) | 9,99 US-$ | Einzeln oder alles auf einmal, mit eigenen Kurzbefehlen | 14.5 |
+| [Pastebot 3](https://tapbots.com/pastebot/) | 39 US-$ mit einem Jahr Updates oder 2,99 US-$ im Monat bzw. 24,99 US-$ im Jahr | Elemente in einen Stack legen, dann ⌃⌘V | 26 |
+
+Preise und Funktionen wurden am 31. Dezember 2026 auf den verlinkten offiziellen Seiten geprüft. Es sind US-Preise, in deinem Land können sie abweichen.
+
+## Welche App passt zu dir?
+
+- **Maccy**, wenn du nur einen Verlauf willst.
+- **FlowClip**, wenn du den Verlauf von Maccy und dazu eine sichtbare Warteschlange willst, die du kostenlos sortieren und verbinden kannst.
+- **Batch Clipboard**, wenn ⌘V unverändert bleiben soll und du eigene Kurzbefehle für die Warteschlange möchtest. Auch diese App ist aus Maccy entstanden.
+- **Paste Queue**, wenn du lieber im App Store kaufst und ein Fenster nur für die Warteschlange willst.
+- **Pastebot**, wenn du außerdem Filter brauchst, die Text beim Einfügen ändern, und iCloud-Sync zwischen Macs.
+
+## Von Maccy umsteigen
+
+FlowClip ist eine eigene App. Du kannst sie installieren, ohne Maccy zu löschen. Zwei Dinge solltest du wissen:
+
+- Beide Apps öffnen ihren Verlauf standardmäßig mit **⇧⌘C**. Beende eine davon oder ändere ihren Kurzbefehl in den Einstellungen.
+- FlowClip beginnt mit einem leeren Verlauf. Die Einträge aus Maccy werden nicht übernommen.
+
+[Lade FlowClip](https://github.com/gityeop/FlowClip/releases/latest) und folge dann der Anleitung, um [mehrere Dinge zu kopieren und der Reihe nach einzufügen](/copy-multiple-items-paste-in-order-mac/).
+
+## Quellen
+
+Alle geprüft am 31. Dezember 2026.
+
+- Maccy: [offizielle Website](https://maccy.app/), [Version 2.8.0](https://github.com/p0deje/Maccy/releases/tag/2.8.0), [Pull Request zum Paste Stack](https://github.com/p0deje/Maccy/pull/1324)
+- Batch Clipboard: [offizielle Website](https://batchclipboard.bananameter.lol/)
+- Paste Queue: [Seite im App Store](https://apps.apple.com/us/app/paste-queue/id1380017883)
+- Pastebot: [Funktionen](https://tapbots.com/pastebot/), [Preise](https://tapbots.com/pastebot/buy/)
+- FlowClip: [README](https://github.com/gityeop/FlowClip#readme), Version 1.0.29
